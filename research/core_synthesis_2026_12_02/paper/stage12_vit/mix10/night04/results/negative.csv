@@ -1,0 +1,5 @@
+cohort_sent,cohort_s,cohort_lost_s,cohort_l,cohort_normal,spill,calibration,threshold,active,sent,normal,covered_positive,files_normal
+1085,474,92,10,252,0,original,5.416084257,5,5,5,0,5
+1178,499,74,15,287,0,matched,5.1894008759,8,8,8,0,8
+1085,474,92,10,252,1,original,5.416084257,68,69,3,66,3
+151,65,420,0,68,1,matched,7.6359694405,6,6,0,6,0

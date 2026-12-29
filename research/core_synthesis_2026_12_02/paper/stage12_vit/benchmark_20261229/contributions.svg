@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 450" width="940" height="450" role="img" aria-labelledby="title desc">
+<title id="title">TSB-AD-U · sources of the gap to J14</title>
+<desc id="desc">Each group contributes its mean VUS-PR difference multiplied by its fraction of 350 files. A positive value favors the external method. These results use different reference information.</desc>
+<rect width="940" height="450" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192937">
+<text x="24" y="34" font-size="22" text-anchor="start" font-weight="700">TSB-AD-U   /   Where the VUS-PR difference comes from</text>
+<text x="24" y="61" font-size="14" text-anchor="start" font-weight="400">External method minus local J14  ·  weighted contributions in percentage points  ·  350 files</text>
+<rect x="27" y="83" width="16" height="14" fill="#007e86"/>
+<text x="51" y="96" font-size="14" text-anchor="start" font-weight="400">UCR (70)</text>
+<rect x="191" y="83" width="16" height="14" fill="#bc5805"/>
+<text x="215" y="96" font-size="14" text-anchor="start" font-weight="400">YAHOO (30)</text>
+<rect x="355" y="83" width="16" height="14" fill="#575aae"/>
+<text x="379" y="96" font-size="14" text-anchor="start" font-weight="400">Other (250)</text>
+<text x="901" y="98" font-size="15" text-anchor="end" font-weight="700">Net</text>
+<path d="M304 122 V374" stroke="#dbe3ea" stroke-width="1.2"/>
+<text x="304" y="394" font-size="13" text-anchor="middle" font-weight="400">-1</text>
+<path d="M405 122 V374" stroke="#516377" stroke-width="1.2"/>
+<text x="405" y="394" font-size="13" text-anchor="middle" font-weight="400">0</text>
+<path d="M506 122 V374" stroke="#dbe3ea" stroke-width="1.2"/>
+<text x="506" y="394" font-size="13" text-anchor="middle" font-weight="400">1</text>
+<path d="M607 122 V374" stroke="#dbe3ea" stroke-width="1.2"/>
+<text x="607" y="394" font-size="13" text-anchor="middle" font-weight="400">2</text>
+<path d="M708 122 V374" stroke="#dbe3ea" stroke-width="1.2"/>
+<text x="708" y="394" font-size="13" text-anchor="middle" font-weight="400">3</text>
+<path d="M809 122 V374" stroke="#dbe3ea" stroke-width="1.2"/>
+<text x="809" y="394" font-size="13" text-anchor="middle" font-weight="400">4</text>
+<text x="24" y="150" font-size="14" text-anchor="start" font-weight="400">TopoVoid-0.2B-Acoustic</text>
+<rect x="405.00" y="134" width="196.69" height="22" fill="#007e86"><title>UCR +1.947</title></rect>
+<rect x="601.69" y="134" width="48.17" height="22" fill="#bc5805"><title>YAHOO +0.477</title></rect>
+<rect x="649.86" y="134" width="118.35" height="22" fill="#575aae"><title>Other +1.172</title></rect>
+<text x="900" y="150" font-size="15" text-anchor="end" font-weight="700">+3.596</text>
+<text x="24" y="191" font-size="14" text-anchor="start" font-weight="400">DualRefKNN</text>
+<rect x="405.00" y="175" width="180.71" height="22" fill="#007e86"><title>UCR +1.789</title></rect>
+<rect x="585.71" y="175" width="39.10" height="22" fill="#bc5805"><title>YAHOO +0.387</title></rect>
+<rect x="624.81" y="175" width="26.59" height="22" fill="#575aae"><title>Other +0.263</title></rect>
+<text x="900" y="191" font-size="15" text-anchor="end" font-weight="700">+2.440</text>
+<text x="24" y="232" font-size="14" text-anchor="start" font-weight="400">DR-kNN</text>
+<rect x="283.76" y="216" width="121.24" height="22" fill="#007e86"><title>UCR -1.200</title></rect>
+<rect x="405.00" y="216" width="27.31" height="22" fill="#bc5805"><title>YAHOO +0.270</title></rect>
+<rect x="432.31" y="216" width="319.37" height="22" fill="#575aae"><title>Other +3.162</title></rect>
+<text x="900" y="232" font-size="15" text-anchor="end" font-weight="700">+2.232</text>
+<text x="24" y="273" font-size="14" text-anchor="start" font-weight="400">MSGeomAD</text>
+<rect x="393.09" y="257" width="11.91" height="22" fill="#007e86"><title>UCR -0.118</title></rect>
+<rect x="405.00" y="257" width="53.96" height="22" fill="#bc5805"><title>YAHOO +0.534</title></rect>
+<rect x="458.96" y="257" width="21.07" height="22" fill="#575aae"><title>Other +0.209</title></rect>
+<text x="900" y="273" font-size="15" text-anchor="end" font-weight="700">+0.625</text>
+<text x="24" y="314" font-size="14" text-anchor="start" font-weight="400">Syntropic-MP</text>
+<rect x="314.24" y="298" width="90.76" height="22" fill="#007e86"><title>UCR -0.899</title></rect>
+<rect x="405.00" y="298" width="70.15" height="22" fill="#bc5805"><title>YAHOO +0.695</title></rect>
+<rect x="271.40" y="298" width="42.83" height="22" fill="#575aae"><title>Other -0.424</title></rect>
+<text x="900" y="314" font-size="15" text-anchor="end" font-weight="700">-0.628</text>
+<text x="24" y="355" font-size="14" text-anchor="start" font-weight="400">TiFAD</text>
+<rect x="314.24" y="339" width="90.76" height="22" fill="#007e86"><title>UCR -0.899</title></rect>
+<rect x="405.00" y="339" width="59.24" height="22" fill="#bc5805"><title>YAHOO +0.587</title></rect>
+<rect x="236.73" y="339" width="77.51" height="22" fill="#575aae"><title>Other -0.767</title></rect>
+<text x="900" y="355" font-size="15" text-anchor="end" font-weight="700">-1.079</text>
+<text x="24" y="430" font-size="13" text-anchor="start" font-weight="400">All six external entries use a training prefix. Local results are from exposed development data.</text>
+</g></svg>

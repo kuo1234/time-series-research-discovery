@@ -1,0 +1,46 @@
+{
+  "arms": [
+    "D",
+    "E2",
+    "G_OPEN",
+    "G_HARD",
+    "G_HALF",
+    "G_LOCK",
+    "BLOCK",
+    "LOW",
+    "NORMAL",
+    "SHIFT",
+    "ALT",
+    "ALT_FIX",
+    "RAW_POOL",
+    "POOL",
+    "ADD1",
+    "RAWADD1",
+    "ADD2",
+    "RAWADD2",
+    "ADD5",
+    "RAWADD5",
+    "ADD10",
+    "RAWADD10"
+  ],
+  "baseline": "21da430acb5e0f14b7b5dc659d6f7f6f042f20c4",
+  "code": {
+    "PLAN.md": "68de734f8cf63d66010dcdba5d47588d9f75bac86206ccf8507f2d4c49d4f4ce",
+    "pipeline.py": "ad08418dd5cfb6714cec411bf2f863724ab0ca3b965cfa515a8e4086dc42b9d6",
+    "rules.py": "8407fda9cdc5d9efd3c3a66b0cb93441ba2bf6256ac651216a870ee5aa041cef",
+    "world.py": "948dfa80ce703fa4c61647ecacf600a48d450fe2bb2c52168a9caaba2453ecae"
+  },
+  "public": "b8c7002c4f46212f9f32d7298298bebbd86fef10",
+  "stages": [
+    128,
+    128,
+    8192,
+    32768
+  ],
+  "versions": [
+    "3.12.14",
+    "2.3.5",
+    "1.17.0"
+  ],
+  "workers": 4
+}

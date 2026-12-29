@@ -1,0 +1,58 @@
+{
+  "night05/extra.json": {
+    "git_blob": "002d0498da1c878b79d5d538719ca125d576fa21",
+    "sha256": "62bc41e2020ceed1a3c0a4b8e52c3ae7091b9f1142cb56ac740ea50a014ed0b5"
+  },
+  "night05/summary.json": {
+    "git_blob": "0008991d904cd8d2beac6a854d835f39d7cd8b7b",
+    "sha256": "c02b6d0fc89887072174a870bc4519fd8eca2f8c5ccf69fcb45e5364359e8ff8"
+  },
+  "night06/diagnostic.json": {
+    "git_blob": "ce55a7fb5ed7c3f26f2799f277e7eebc73bf38e9",
+    "sha256": "ce02ab2d08b1024367368acc86ae328ca878c42f56de19b97cbca9a56f45a29c"
+  },
+  "night06/reserve.json": {
+    "git_blob": "64479fc87731a958998e3bf29e82039317676d59",
+    "sha256": "75c48dd423f24d414e42c5164f98ef8c7195744f99867b188a098794037cf1e4"
+  },
+  "night06/summary.json": {
+    "git_blob": "fc7f2222f4738cd74cb130effbb906ee7773cdf7",
+    "sha256": "c42cea67a3b3b1017cf372a7fac1eee71f5075de5097263765908a1e3874efc4"
+  },
+  "night07/splits.json": {
+    "git_blob": "940736deb4e91bbca97ef157f0141316c10944b9",
+    "sha256": "b24134bf892380b35601ddee4260580e3033c03946a28fa6c17d60e61401cb2f"
+  },
+  "night07/summary.json": {
+    "git_blob": "61c9954d2be048a7e84a14f9670a768afeae2d27",
+    "sha256": "fcc2a4eb6112f7541d7f4e8fb0aee8c8fedc633b2e1db49724bf0d351bce3d76"
+  },
+  "night08/attribution.json": {
+    "git_blob": "574e9c64cdefac9aa4ff3c59bcf1fb0c0f8f3249",
+    "sha256": "a6dd5539bf8422d1bde7e76d8d82f499a4545a75f8a93458c49a735f4f893736"
+  },
+  "night08/audit.json": {
+    "git_blob": "c65942d58a18d3bfd5b12630eedb60794fd0c46b",
+    "sha256": "7994469d2a2e0bab303a8ef6f2a762a4bdcb893ce4a53b28241d63cee30709a7"
+  },
+  "night08/pins.json": {
+    "git_blob": "09c4d5cd3caad2525e632ad8d1851fb59e6424db",
+    "sha256": "53bc4be6cf0104630eb9e184f00cba7de070f35e21b0fc95309994d7f27d4d1d"
+  },
+  "night08/summary.json": {
+    "git_blob": "325ec08f010792532ec9ab317dd2a4f16ce39150",
+    "sha256": "ea4ade0b4373af2bb9cf97e91c27e2f5650459c4883a0b0ae375a58466cfacc4"
+  },
+  "night09/matched.json": {
+    "git_blob": "5c79d118429b279e6a08337d497b936da1c2a457",
+    "sha256": "becbb5dad31e4ddec45a14b51548cf2252632dd696577c2f84f4f9daf6b14874"
+  },
+  "night09/simulation.json": {
+    "git_blob": "0f450c87721f3720b1f3feaef928cfdbc41d09dd",
+    "sha256": "dcdae337d82229c245be0c43264aba281f004bc387b4725060d3c9cb684514e8"
+  },
+  "night09/summary.json": {
+    "git_blob": "9807eec1cc870b77d52283e98d293e319dd2cc69",
+    "sha256": "be11415aafff0045488ca535d33a08ff66ccc516da040440eeeab63cc8441cb9"
+  }
+}

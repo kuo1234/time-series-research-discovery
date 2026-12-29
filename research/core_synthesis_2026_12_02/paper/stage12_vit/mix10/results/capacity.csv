@@ -1,0 +1,11 @@
+case,K,old_spare,mixed_spare,max_mixed,old_four,mixed_four,strong_four,old_gain,old_clean,mixed_gain,mixed_clean,old_far4,mixed_far4,mixed_far,strong_clean,two_per_cell,no_cell_cap
+single,15,3,4,8,3,4,3,3,3,4,4,3,3,4,1,4,4
+dense,13,1,2,6,1,4,1,1,1,3,3,1,2,2,1,3,3
+plateau,16,4,4,9,4,4,1,3,3,3,3,4,4,4,1,3,3
+long_edge,15,3,4,8,3,4,4,2,2,4,4,3,3,4,3,4,4
+two_in_long,16,4,5,9,4,4,2,3,3,3,3,4,4,5,0,4,4
+weak_view,13,1,2,6,1,4,3,1,1,3,3,1,2,2,1,3,3
+short_donor,15,3,3,8,3,4,3,1,1,1,1,3,3,3,1,1,1
+discordant,16,4,5,9,4,4,3,4,4,4,4,4,4,5,1,4,4
+clutter,13,1,2,6,1,4,3,0,0,2,2,1,2,2,2,2,2
+noisy,15,3,3,8,3,4,3,2,2,2,2,3,3,3,1,2,2

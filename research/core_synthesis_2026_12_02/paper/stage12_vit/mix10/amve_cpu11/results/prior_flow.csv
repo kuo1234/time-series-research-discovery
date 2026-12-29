@@ -1,0 +1,6 @@
+panel,flow,files,sent,normal,empty,normal5,clean_active,silent,repeat,repeat_short_only,spill,long,short,single,gain_long,loss_long,gain_short,loss_short,gain_single,loss_single,new_fp,before_sent,before_normal,before_empty,before_normal5,before_clean_active,before_silent,before_repeat,before_repeat_short_only,before_spill,before_long,before_short,before_single
+prior,kept,4228,4228,3,3,15,1,1,23,23,0,4170,32,0,0,0,0,0,0,0,0,4228,3,3,15,1,1,23,23,0,4170,32,0
+prior,local,51,51,6,6,30,0,0,0,0,0,45,0,0,2,4,0,0,0,0,6,51,2,2,10,0,0,2,2,0,47,0,0
+prior,released,7489,0,0,0,0,0,0,0,0,0,0,0,0,0,325,0,10,0,0,0,7489,52,50,258,21,3,7102,6128,0,325,10,0
+prior,received,605,605,26,26,130,9,3,1,1,0,562,16,0,562,0,16,0,0,0,26,0,0,0,0,0,0,0,0,0,0,0,0
+prior,silent,20395,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

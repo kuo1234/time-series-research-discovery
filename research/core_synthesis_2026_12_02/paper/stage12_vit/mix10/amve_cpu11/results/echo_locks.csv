@@ -1,0 +1,2 @@
+panel,versions,clean,centers,windows,old_s,old_i,old_l,miss_s,miss_l,miss_i,old_clean,head_long,longpool_long,fullpool_long,head_short,longpool_short,fullpool_short,head_single,longpool_single,fullpool_single,other_long_if_repeat,other_short_if_repeat,before,after,after_l,after_s,after_i,old_points_lost,legacy_hits_lost
+echo,8192,2048,27574,11190,7193,298,2577,2048,1435,486,996,1306,1420,1424,25,168,543,0,1,56,0,208,ce2843687d6f699deb3b608c2ad98dfdc2a9b9a7d779f10d5bbeb5494d3436ee,ce2843687d6f699deb3b608c2ad98dfdc2a9b9a7d779f10d5bbeb5494d3436ee,3780,7219,298,0,0

@@ -1,0 +1,78 @@
+{
+  "E": "EXPLORATORY_UNEQUAL_K",
+  "H": "INTERFACE_OK",
+  "JOIN": "NOT_RUN",
+  "L1": "PROPOSAL_ONLY",
+  "L2": "NO_GO",
+  "R1": "NO_GO",
+  "R1_order": {
+    "M2": "NOT_STABLE",
+    "N0": "NOT_REACHED",
+    "W2_L4": "NOT_REACHED"
+  },
+  "R2": "EXPLORATORY_ONLY",
+  "R3": "STOP_DEV_ONLY",
+  "R4": "FRAME_CONFOUNDED_DEV_ONLY",
+  "STRESS3": "DESCRIPTIVE_ONLY",
+  "VLM": "NOT_RUN",
+  "alarm": "NO_GO",
+  "baseline": "M2-P0",
+  "exposure": "All REAL panels previously exposed; no independent real holdout",
+  "implementation": "8b5f9aa45039768f03076adfe159fe6ea8f07c99",
+  "jobs": {
+    "B0": "DONE",
+    "CACHE": "DONE",
+    "DEV": "DONE",
+    "E": "DONE",
+    "FREEZE": "DONE",
+    "H": "DONE",
+    "L1": "DONE",
+    "L2": "DONE",
+    "OLD": "DONE",
+    "PACK": "DONE",
+    "R1": "DONE",
+    "R2": "DONE",
+    "R3": "DEV3_ONLY",
+    "R4": "DEV3_ONLY",
+    "SCORE": "DONE",
+    "SEAL": "DONE",
+    "STRESS": "DONE",
+    "SYN": "DONE"
+  },
+  "passed_total": {
+    "H": [
+      6,
+      6
+    ],
+    "L1": [
+      34,
+      36
+    ],
+    "L2": [
+      19,
+      28
+    ],
+    "alarm": [
+      70,
+      96
+    ],
+    "primary": [
+      0,
+      1
+    ],
+    "transfer": [
+      11,
+      13
+    ]
+  },
+  "primary": {
+    "delta": 0.004517983305998952,
+    "hi": 0.01209077710412363,
+    "lo": -0.0022622713436064533,
+    "stable": false,
+    "worst": 0.002997946537676155
+  },
+  "run": "vp3-8b5f9aa45039",
+  "status": "REVIEW_REQUIRED",
+  "transfer": "NO_GO"
+}

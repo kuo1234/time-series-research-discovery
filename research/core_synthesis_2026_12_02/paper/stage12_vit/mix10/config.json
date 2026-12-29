@@ -1,0 +1,22 @@
+{
+  "study": "MIX10-CLOUD-v1",
+  "seed": 4218431,
+  "repeat": 200,
+  "length": 1800,
+  "primary": "COVER",
+  "cases": ["single", "dense", "plateau", "long_edge", "two_in_long", "weak_view", "short_donor", "discordant", "clutter", "noisy"],
+  "stress": ["base", "shift", "flat", "decorrelate"],
+  "fixed": ["D", "RAW", "AGREE", "BRAID", "GAIN", "TWO", "COVER", "NO_RUN", "NO_SHARP", "NO_PATCH", "OPEN", "ONE", "TWO_GUARD", "RIDGE", "FAR", "BRIDGE"],
+  "plus": ["RAW", "TWO_ORDER", "BRAID", "COVER_ORDER", "FAR"],
+  "matched": ["RAW", "GAIN", "TWO", "COVER", "BRIDGE", "TWO_GUARD", "RIDGE"],
+  "gate": 0.99,
+  "ridge_floor": 0.78,
+  "connect": 6,
+  "income_offset": 0.50,
+  "sharp_bonus": 0.40,
+  "old_strength": 0.50,
+  "old_sharp": 0.45,
+  "repeat_penalty": 0.95,
+  "rescue_cost": 0.12,
+  "stop": "positive net short; zero lost long and short; no file with more normal centers; beat matched random mean and RAW at equal exchange counts. Development only."
+}

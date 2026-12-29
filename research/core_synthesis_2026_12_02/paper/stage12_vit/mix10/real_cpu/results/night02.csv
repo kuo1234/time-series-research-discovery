@@ -1,0 +1,5 @@
+panel,arm,all_subsets,fixed_count,as_good,compatible_selections,compatible_quotas,possible_denominators,published_quota_n,quota_as_good,quota_mean,invariant
+MIX10-B,KEEP_CONSENSUS,256,28,1,1,1,6,6,1,44.0,1
+MIX10-B,KEEP_PIX,256,56,5,5,3,4|12,4,2,43.5,0
+SINGLE10,KEEP_CONSENSUS,256,28,6,5,5,2,2,1,51.5,1
+SINGLE10,KEEP_PIX,256,8,1,1,1,2,2,1,51.5,1

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 508" role="img">
+<title>CPU12. Near neighbours recovered, then rejected. False positives depend on background.</title>
+<rect width="1100" height="508" rx="12" fill="#f4f7fa"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172e45">
+<text x="34" y="41" font-size="26" font-weight="700" text-anchor="start" fill="#172e45">What survived selection?</text>
+<text x="615" y="30" font-size="16" font-weight="700" text-anchor="start" fill="#526786">CPU11 area gate</text>
+<rect x="583" y="18" width="22" height="12" rx="2" fill="#526786"/>
+<text x="615" y="52" font-size="16" font-weight="700" text-anchor="start" fill="#00796e">CPU12 split + dynamic gate</text>
+<rect x="583" y="40" width="22" height="12" rx="2" fill="#00796e"/>
+<text x="34" y="98" font-size="20" font-weight="700" text-anchor="start" fill="#172e45">Second event, 4-point gap</text>
+<text x="34" y="123" font-size="14" font-weight="400" text-anchor="start" fill="#172e45">288 eligible pairs  /  128 injected per batch</text>
+<text x="34" y="170" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Eligible</text>
+<rect x="144" y="153" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="153" width="310.00" height="12" rx="2" fill="#526786"/>
+<text x="498" y="165" font-size="15" font-weight="700" text-anchor="end" fill="#526786">288</text>
+<rect x="144" y="172" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="172" width="310.00" height="12" rx="2" fill="#00796e"/>
+<text x="498" y="184" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">288</text>
+<text x="34" y="226" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">In pool</text>
+<rect x="144" y="209" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="209" width="175.45" height="12" rx="2" fill="#526786"/>
+<text x="498" y="221" font-size="15" font-weight="700" text-anchor="end" fill="#526786">163</text>
+<rect x="144" y="228" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="228" width="310.00" height="12" rx="2" fill="#00796e"/>
+<text x="498" y="240" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">288</text>
+<text x="34" y="282" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">After veto</text>
+<rect x="144" y="265" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="265" width="29.06" height="12" rx="2" fill="#526786"/>
+<text x="498" y="277" font-size="15" font-weight="700" text-anchor="end" fill="#526786">27</text>
+<rect x="144" y="284" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="284" width="308.92" height="12" rx="2" fill="#00796e"/>
+<text x="498" y="296" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">287</text>
+<text x="34" y="338" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">First pick</text>
+<rect x="144" y="321" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="321" width="29.06" height="12" rx="2" fill="#526786"/>
+<text x="498" y="333" font-size="15" font-weight="700" text-anchor="end" fill="#526786">27</text>
+<rect x="144" y="340" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="340" width="293.85" height="12" rx="2" fill="#00796e"/>
+<text x="498" y="352" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">273</text>
+<text x="34" y="394" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Paid</text>
+<rect x="144" y="377" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="377" width="7.53" height="12" rx="2" fill="#526786"/>
+<text x="498" y="389" font-size="15" font-weight="700" text-anchor="end" fill="#526786">7</text>
+<rect x="144" y="396" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="144" y="396" width="0.00" height="12" rx="2" fill="#00796e"/>
+<text x="498" y="408" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">0</text>
+<text x="574" y="98" font-size="20" font-weight="700" text-anchor="start" fill="#172e45">Extra false positives</text>
+<text x="574" y="123" font-size="14" font-weight="400" text-anchor="start" fill="#172e45">4,096 normal files per setting  /  32 batches</text>
+<text x="574" y="170" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Standard</text>
+<rect x="684" y="153" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="153" width="0.00" height="12" rx="2" fill="#526786"/>
+<text x="1038" y="165" font-size="15" font-weight="700" text-anchor="end" fill="#526786">0</text>
+<rect x="684" y="172" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="172" width="0.00" height="12" rx="2" fill="#00796e"/>
+<text x="1038" y="184" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">0</text>
+<text x="574" y="226" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Random</text>
+<rect x="684" y="209" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="209" width="129.81" height="12" rx="2" fill="#526786"/>
+<text x="1038" y="221" font-size="15" font-weight="700" text-anchor="end" fill="#526786">67</text>
+<rect x="684" y="228" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="228" width="3.88" height="12" rx="2" fill="#00796e"/>
+<text x="1038" y="240" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">2</text>
+<text x="574" y="282" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Rare shift</text>
+<rect x="684" y="265" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="265" width="106.56" height="12" rx="2" fill="#526786"/>
+<text x="1038" y="277" font-size="15" font-weight="700" text-anchor="end" fill="#526786">55</text>
+<rect x="684" y="284" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="284" width="38.75" height="12" rx="2" fill="#00796e"/>
+<text x="1038" y="296" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">20</text>
+<text x="574" y="338" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Mixed</text>
+<rect x="684" y="321" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="321" width="261.56" height="12" rx="2" fill="#526786"/>
+<text x="1038" y="333" font-size="15" font-weight="700" text-anchor="end" fill="#526786">135</text>
+<rect x="684" y="340" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="340" width="166.62" height="12" rx="2" fill="#00796e"/>
+<text x="1038" y="352" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">86</text>
+<text x="574" y="394" font-size="15" font-weight="700" text-anchor="start" fill="#172e45">Double</text>
+<rect x="684" y="377" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="377" width="310.00" height="12" rx="2" fill="#526786"/>
+<text x="1038" y="389" font-size="15" font-weight="700" text-anchor="end" fill="#526786">160</text>
+<rect x="684" y="396" width="310" height="12" rx="2" fill="#dfe6ee"/>
+<rect x="684" y="396" width="310.00" height="12" rx="2" fill="#00796e"/>
+<text x="1038" y="408" font-size="15" font-weight="700" text-anchor="end" fill="#00796e">160</text>
+<path d="M34 438 H1065" stroke="#b8c5d4"/>
+<text x="34" y="468" font-size="16" font-weight="700" text-anchor="start" fill="#172e45">The fine split recovers 273 correct first choices, but all fail the gate.</text>
+<text x="34" y="491" font-size="15" font-weight="400" text-anchor="start" fill="#172e45">Both methods leave all original locations untouched. The double-platform shift exhausts every available seat.</text>
+</g></svg>

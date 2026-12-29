@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="525" viewBox="0 0 1080 525" role="img">
+<title>Allocation of the original optional budget on fresh synthetic data</title>
+<rect width="1080" height="525" rx="10" fill="#f7f9fc"/>
+<g font-family="Arial, sans-serif" fill="#12263d">
+<text x="35" y="46" text-anchor="start" font-size="26" font-weight="700">What happens to the 11,841 optional slots?</text>
+<text x="35" y="76" text-anchor="start" font-size="16" font-weight="400">Fresh synthetic panel   /   32,768 versions   /   all original D and G_HARD positions preserved</text>
+<text x="630" y="124" text-anchor="middle" font-size="15" font-weight="700">New hits</text>
+<rect x="583" y="133" width="94" height="5" rx="2" fill="#09756d"/>
+<text x="750" y="124" text-anchor="middle" font-size="15" font-weight="700">Repeated</text>
+<rect x="703" y="133" width="94" height="5" rx="2" fill="#8c65bd"/>
+<text x="870" y="124" text-anchor="middle" font-size="15" font-weight="700">Normal</text>
+<rect x="823" y="133" width="94" height="5" rx="2" fill="#d4582b"/>
+<text x="990" y="124" text-anchor="middle" font-size="15" font-weight="700">Unused</text>
+<rect x="943" y="133" width="94" height="5" rx="2" fill="#dfe5ee"/>
+<text x="35" y="176" text-anchor="start" font-size="17" font-weight="400">CPU10 BANK</text>
+<rect x="216.000" y="159" width="132.983" height="24" fill="#09756d"/>
+<text x="630" y="176" text-anchor="middle" font-size="17" font-weight="400">4,645</text>
+<rect x="348.983" y="159" width="203.984" height="24" fill="#8c65bd"/>
+<text x="750" y="176" text-anchor="middle" font-size="17" font-weight="400">7,125</text>
+<rect x="552.967" y="159" width="2.033" height="24" fill="#d4582b"/>
+<text x="870" y="176" text-anchor="middle" font-size="17" font-weight="400">71</text>
+<rect x="555.000" y="159" width="0.000" height="24" fill="#dfe5ee"/>
+<text x="990" y="176" text-anchor="middle" font-size="17" font-weight="400">0</text>
+<text x="35" y="232" text-anchor="start" font-size="17" font-weight="400">Exchange only</text>
+<rect x="216.000" y="215" width="141.085" height="24" fill="#09756d"/>
+<text x="630" y="232" text-anchor="middle" font-size="17" font-weight="400">4,928</text>
+<rect x="357.085" y="215" width="195.939" height="24" fill="#8c65bd"/>
+<text x="750" y="232" text-anchor="middle" font-size="17" font-weight="400">6,844</text>
+<rect x="553.025" y="215" width="1.975" height="24" fill="#d4582b"/>
+<text x="870" y="232" text-anchor="middle" font-size="17" font-weight="400">69</text>
+<rect x="555.000" y="215" width="0.000" height="24" fill="#dfe5ee"/>
+<text x="990" y="232" text-anchor="middle" font-size="17" font-weight="400">0</text>
+<text x="35" y="288" text-anchor="start" font-size="17" font-weight="400">Drop overlap</text>
+<rect x="216.000" y="271" width="132.554" height="24" fill="#09756d"/>
+<text x="630" y="288" text-anchor="middle" font-size="17" font-weight="400">4,630</text>
+<rect x="348.554" y="271" width="3.063" height="24" fill="#8c65bd"/>
+<text x="750" y="288" text-anchor="middle" font-size="17" font-weight="400">107</text>
+<rect x="351.617" y="271" width="1.861" height="24" fill="#d4582b"/>
+<text x="870" y="288" text-anchor="middle" font-size="17" font-weight="400">65</text>
+<rect x="353.478" y="271" width="201.522" height="24" fill="#dfe5ee"/>
+<text x="990" y="288" text-anchor="middle" font-size="17" font-weight="400">7,039</text>
+<text x="35" y="344" text-anchor="start" font-size="17" font-weight="700">CPU11 capped</text>
+<rect x="216.000" y="327" width="140.083" height="24" fill="#09756d"/>
+<text x="630" y="344" text-anchor="middle" font-size="17" font-weight="700">4,893</text>
+<rect x="356.083" y="327" width="1.002" height="24" fill="#8c65bd"/>
+<text x="750" y="344" text-anchor="middle" font-size="17" font-weight="700">35</text>
+<rect x="357.085" y="327" width="0.973" height="24" fill="#d4582b"/>
+<text x="870" y="344" text-anchor="middle" font-size="17" font-weight="700">34</text>
+<rect x="358.059" y="327" width="196.941" height="24" fill="#dfe5ee"/>
+<text x="990" y="344" text-anchor="middle" font-size="17" font-weight="700">6,879</text>
+<text x="35" y="400" text-anchor="start" font-size="17" font-weight="400">Force full budget</text>
+<rect x="216.000" y="383" width="164.361" height="24" fill="#09756d"/>
+<text x="630" y="400" text-anchor="middle" font-size="17" font-weight="400">5,741</text>
+<rect x="380.361" y="383" width="3.092" height="24" fill="#8c65bd"/>
+<text x="750" y="400" text-anchor="middle" font-size="17" font-weight="400">108</text>
+<rect x="383.453" y="383" width="171.547" height="24" fill="#d4582b"/>
+<text x="870" y="400" text-anchor="middle" font-size="17" font-weight="400">5,992</text>
+<rect x="555.000" y="383" width="0.000" height="24" fill="#dfe5ee"/>
+<text x="990" y="400" text-anchor="middle" font-size="17" font-weight="400">0</text>
+<path d="M35 438H1045" stroke="#bacad9"/>
+<text x="35" y="470" text-anchor="start" font-size="16" font-weight="400">New hits are precise centers on previously missed events. Repeated centers land on events already hit.</text>
+<text x="35" y="497" text-anchor="start" font-size="16" font-weight="400">Exchange only keeps the total fixed. The capped policy can leave low-confidence slots unused.</text>
+</g></svg>

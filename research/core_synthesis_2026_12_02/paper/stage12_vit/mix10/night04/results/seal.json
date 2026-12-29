@@ -1,0 +1,31 @@
+{
+  "batches_sha256": "6ae3edc9b64651d32a0e88d0cc8de9c9b744ba956f4b79c0c6e2f21adc31c9d9",
+  "calibration_sha256": "f6c865bde8c3ff841c639218bc77d11f12f27cf687d8224b218a7d6cc56d995f",
+  "code": {
+    "PLAN.md": "4e02b4fab4b0c524d823f5a24cb7dfc368f971f57ba93a90ec842c21ef5aead7",
+    "blind.py": "cb279a5952d6676ff19d18e37f3981b5b2f93a4bdd318f6843c71196de573c3f"
+  },
+  "design_sha256": "791d36997575e7b887694a7f342b8fef95e8f421df39a5fd766e907cefdcad7a",
+  "files": 1000,
+  "prediction_sha256": "3a0e0ab2f7739883009fec37a0cc2d10cdafe2981335f2d607cee48ef3f75345",
+  "quotas_sha256": "ca6c922ecf197f69a04427a0931e3d96482f55af1533b5063aa3fe5775d6594a",
+  "sent": {
+    "D": 0,
+    "E2_FIXED": 2000,
+    "E2_GATE": 939,
+    "E4_FULL": 2000,
+    "E4_GATE": 1142,
+    "FIVE": 2000,
+    "I4_FULL": 2000,
+    "I4_GATE": 1005,
+    "U_FLOOR": 2000,
+    "U_FULL": 2000,
+    "U_GATE": 1085
+  },
+  "thresholds": {
+    "E2": 5.416084257,
+    "E4": 5.416084257,
+    "I4": 6.5352144159,
+    "U": 5.416084257
+  }
+}

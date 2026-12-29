@@ -1,0 +1,217 @@
+method,panel,metric,delta,low,high,min_drop_family,max_drop_family,block_deltas,root_up,root_down
+primary,nominal,long,106,28.0,191.0,-10,127,58 48,57,100
+primary,nominal,short,13,1.0,26.0,4,15,13 0,9,3
+primary,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+primary,nominal,normal,-17,-40.0,5.0,-23,2,-6 -11,6,14
+primary,nominal,normal5,-85,-200.0,25.0,-115,10,-30 -55,6,14
+primary,nominal,silent,-2,-6.0,2.0,-2,0,0 -2,1,3
+primary,nominal,sent,-3413,-3608.0,-3219.0,-3244,-2700,-1669 -1744,2,252
+primary,nominal,repeat,-3515,-3682.0,-3346.0,-3311,-2839,-1734 -1781,0,247
+primary,nominal,clean_active,-7,-17.0,3.0,-9,0,-3 -4,6,13
+paid.fine.area5,nominal,long,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,short,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,normal,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,normal5,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,sent,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,repeat,0,0.0,0.0,0,0,0 0,0,0
+paid.fine.area5,nominal,clean_active,0,0.0,0.0,0,0,0 0,0,0
+save.fine.area5,nominal,long,-4,-10.0,0.0,-4,0,-2 -2,0,3
+save.fine.area5,nominal,short,0,0.0,0.0,0,0,0 0,0,0
+save.fine.area5,nominal,single,0,0.0,0.0,0,0,0 0,0,0
+save.fine.area5,nominal,normal,-1,-3.0,0.0,-1,0,-1 0,0,1
+save.fine.area5,nominal,normal5,-5,-15.0,0.0,-5,0,-5 0,0,1
+save.fine.area5,nominal,silent,0,0.0,0.0,0,0,0 0,0,0
+save.fine.area5,nominal,sent,-3403,-3562.0,-3243.0,-3199,-2789,-1682 -1721,0,247
+save.fine.area5,nominal,repeat,-3398,-3556.0,-3238.0,-3194,-2788,-1679 -1719,0,247
+save.fine.area5,nominal,clean_active,-1,-3.0,0.0,-1,0,-1 0,0,1
+primary,scale,long,16,-23.0,56.0,-7,26,16,35,49
+primary,scale,short,-1,-12.0,10.0,-4,1,-1,5,6
+primary,scale,single,0,0.0,0.0,0,0,0,0,0
+primary,scale,normal,-2579,-2860.025,-2302.0,-2455,-1991,-2579,0,128
+primary,scale,normal5,-12887,-14292.1,-11503.0,-12267,-9947,-12887,0,128
+primary,scale,silent,-568,-671.0,-471.0,-568,-335,-568,0,105
+primary,scale,sent,-4492,-4809.025,-4183.0,-4181,-3644,-4492,0,128
+primary,scale,repeat,-1928,-2023.0,-1836.0,-1769,-1598,-1928,0,128
+primary,scale,clean_active,-1086,-1212.0,-962.0,-1035,-830,-1086,0,128
+paid.fine.area5,scale,long,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,scale,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,scale,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,scale,normal,2,0.0,6.0,0,2,2,1,0
+paid.fine.area5,scale,normal5,10,0.0,30.0,0,10,10,1,0
+paid.fine.area5,scale,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,scale,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,scale,repeat,-2,-6.0,0.0,-2,0,-2,0,1
+paid.fine.area5,scale,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,scale,long,-15,-26.0,-6.0,-15,-11,-15,0,11
+save.fine.area5,scale,short,-1,-3.0,0.0,-1,0,-1,0,1
+save.fine.area5,scale,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,scale,normal,-406,-472.0,-343.0,-393,-293,-406,0,102
+save.fine.area5,scale,normal5,-2024,-2351.05,-1709.9750000000004,-1959,-1459,-2024,0,102
+save.fine.area5,scale,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,scale,sent,-2048,-2186.0,-1914.0,-1912,-1666,-2048,0,128
+save.fine.area5,scale,repeat,-1626,-1733.025,-1520.0,-1538,-1353,-1626,0,127
+save.fine.area5,scale,clean_active,-153,-187.0,-121.0,-153,-94,-153,0,71
+primary,broad,long,-19,-62.0,25.0,-24,-8,-19,37,51
+primary,broad,short,-4,-13.0,4.0,-6,-2,-4,3,5
+primary,broad,single,0,0.0,0.0,0,0,0,0,0
+primary,broad,normal,-3585,-3730.0,-3440.9750000000004,-3310,-2998,-3585,0,128
+primary,broad,normal5,-17916,-18642.025,-17194.975,-16543,-14982,-17916,0,128
+primary,broad,silent,-726,-827.0,-626.0,-726,-496,-726,0,107
+primary,broad,sent,-5495,-5650.0,-5339.0,-4985,-4682,-5495,0,128
+primary,broad,repeat,-1887,-1972.0,-1802.0,-1727,-1566,-1887,0,128
+primary,broad,clean_active,-1491,-1553.0,-1428.0,-1382,-1235,-1491,0,128
+paid.fine.area5,broad,long,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,normal,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,normal5,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,repeat,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,broad,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,broad,long,-21,-31.0,-13.0,-21,-14,-21,0,19
+save.fine.area5,broad,short,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,broad,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,broad,normal,-1257,-1373.0,-1136.0,-1208,-1002,-1257,0,125
+save.fine.area5,broad,normal5,-6279,-6860.025,-5678.0,-6036,-5005,-6279,0,125
+save.fine.area5,broad,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,broad,sent,-2841,-2993.025,-2686.0,-2610,-2321,-2841,0,128
+save.fine.area5,broad,repeat,-1563,-1658.0,-1467.0,-1462,-1301,-1563,0,128
+save.fine.area5,broad,clean_active,-508,-565.0,-450.0,-505,-385,-508,0,110
+primary,decoy,long,-34,-70.0,3.0,-46,-16,-34,28,54
+primary,decoy,short,-1,-11.0,9.0,-4,1,-1,8,8
+primary,decoy,single,0,0.0,0.0,0,0,0,0,0
+primary,decoy,normal,1200,929.0,1469.0,856,1309,1200,87,37
+primary,decoy,normal5,6006,4651.975,7351.0,4286,6551,6006,87,37
+primary,decoy,silent,447,361.0,532.0,327,452,447,65,11
+primary,decoy,sent,-741,-1057.025,-434.97500000000036,-899,-331,-741,54,73
+primary,decoy,repeat,-1906,-2010.0,-1803.0,-1758,-1578,-1906,0,128
+primary,decoy,clean_active,269,146.0,388.0,162,362,269,77,47
+paid.fine.area5,decoy,long,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,decoy,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,decoy,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,decoy,normal,2,0.0,6.0,0,2,2,1,0
+paid.fine.area5,decoy,normal5,10,0.0,30.0,0,10,10,1,0
+paid.fine.area5,decoy,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,decoy,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,decoy,repeat,-2,-6.0,0.0,-2,0,-2,0,1
+paid.fine.area5,decoy,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,decoy,long,-18,-30.0,-8.0,-18,-12,-18,0,13
+save.fine.area5,decoy,short,-1,-3.0,0.0,-1,0,-1,0,1
+save.fine.area5,decoy,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,decoy,normal,-603,-692.0,-519.0,-577,-447,-603,0,111
+save.fine.area5,decoy,normal5,-3009,-3454.0,-2589.0,-2879,-2229,-3009,0,111
+save.fine.area5,decoy,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,decoy,sent,-2356,-2514.0,-2203.9750000000004,-2177,-1923,-2356,0,128
+save.fine.area5,decoy,repeat,-1734,-1841.0,-1628.0,-1614,-1448,-1734,0,128
+save.fine.area5,decoy,clean_active,-274,-321.025,-230.0,-269,-197,-274,0,101
+primary,inverted,long,-2023,-2152.0,-1892.0,-1895,-1648,-2023,0,128
+primary,inverted,short,-35,-50.0,-21.0,-35,-27,-35,1,21
+primary,inverted,single,0,0.0,0.0,0,0,0,0,0
+primary,inverted,normal,1760,1465.0,2052.0,1266,1812,1760,105,21
+primary,inverted,normal5,8811,7335.975,10269.05,6341,9069,8811,105,21
+primary,inverted,silent,451,364.975,538.0,330,456,451,65,11
+primary,inverted,sent,-1099,-1437.0,-767.0,-1215,-635,-1099,45,81
+primary,inverted,repeat,-801,-917.0,-692.0,-793,-563,-801,0,106
+primary,inverted,clean_active,273,150.0,393.0,165,366,273,77,47
+paid.fine.area5,inverted,long,1,0.0,3.0,0,1,1,1,0
+paid.fine.area5,inverted,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,inverted,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,inverted,normal,0,-3.0,3.0,-1,1,0,1,1
+paid.fine.area5,inverted,normal5,0,-15.0,15.0,-5,5,0,1,1
+paid.fine.area5,inverted,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,inverted,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,inverted,repeat,-1,-3.0,0.0,-1,0,-1,0,1
+paid.fine.area5,inverted,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,inverted,long,-34,-49.0,-20.0,-32,-27,-34,1,24
+save.fine.area5,inverted,short,-1,-3.0,0.0,-1,0,-1,0,1
+save.fine.area5,inverted,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,inverted,normal,-606,-696.0,-522.0,-587,-449,-606,0,111
+save.fine.area5,inverted,normal5,-3028,-3478.05,-2608.0,-2933,-2243,-3028,0,111
+save.fine.area5,inverted,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,inverted,sent,-1379,-1543.025,-1223.9750000000004,-1347,-1061,-1379,0,120
+save.fine.area5,inverted,repeat,-738,-842.0,-640.0,-730,-530,-738,0,106
+save.fine.area5,inverted,clean_active,-274,-321.025,-230.0,-269,-197,-274,0,101
+primary,unknown,long,-28,-73.0,17.0,-38,-14,-28,38,60
+primary,unknown,short,5,-1.0,12.0,2,6,5,6,2
+primary,unknown,single,0,0.0,0.0,0,0,0,0,0
+primary,unknown,normal,-1152,-1317.0,-990.0,-1087,-925,-1152,14,111
+primary,unknown,normal5,-5753,-6576.0,-4943.975,-5428,-4618,-5753,14,111
+primary,unknown,silent,-3,-57.0,50.0,-36,63,-3,48,37
+primary,unknown,sent,-2992,-3180.0,-2810.0,-2719,-2503,-2992,0,128
+primary,unknown,repeat,-1817,-1911.0,-1722.9750000000004,-1671,-1514,-1817,0,127
+primary,unknown,clean_active,-594,-664.0,-526.0,-563,-474,-594,6,116
+paid.fine.area5,unknown,long,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,unknown,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,unknown,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,unknown,normal,14,5.0,24.0,9,14,14,8,0
+paid.fine.area5,unknown,normal5,70,25.0,120.0,45,70,70,8,0
+paid.fine.area5,unknown,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,unknown,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,unknown,repeat,-14,-24.0,-5.0,-14,-9,-14,0,8
+paid.fine.area5,unknown,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,unknown,long,-11,-18.0,-5.0,-11,-7,-11,0,10
+save.fine.area5,unknown,short,-1,-3.0,0.0,-1,0,-1,0,1
+save.fine.area5,unknown,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,unknown,normal,-1288,-1382.0,-1195.9750000000004,-1191,-1074,-1288,0,127
+save.fine.area5,unknown,normal5,-6435,-6904.025,-5973.0,-5952,-5366,-6435,0,127
+save.fine.area5,unknown,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,unknown,sent,-2950,-3096.025,-2810.0,-2663,-2459,-2950,0,128
+save.fine.area5,unknown,repeat,-1650,-1747.0,-1553.0,-1518,-1376,-1650,0,127
+save.fine.area5,unknown,clean_active,-541,-587.0,-498.0,-508,-443,-541,0,125
+primary,twins2,long,823,743.0,904.0,688,750,823,121,3
+primary,twins2,short,0,0.0,0.0,0,0,0,0,0
+primary,twins2,single,0,0.0,0.0,0,0,0,0,0
+primary,twins2,normal,-9,-21.0,-1.0,-9,-4,-9,0,4
+primary,twins2,normal5,-45,-105.0,-5.0,-45,-20,-45,0,4
+primary,twins2,silent,0,0.0,0.0,0,0,0,0,0
+primary,twins2,sent,-3372,-3505.0,-3234.0,-3108,-2894,-3372,0,128
+primary,twins2,repeat,-4186,-4307.0,-4059.0,-3792,-3598,-4186,0,128
+primary,twins2,clean_active,-3,-7.0,0.0,-3,-1,-3,0,3
+paid.fine.area5,twins2,long,19,6.0,34.0,12,19,19,8,0
+paid.fine.area5,twins2,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,normal,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2,repeat,-19,-34.0,-6.0,-19,-12,-19,0,8
+paid.fine.area5,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,long,16,4.0,31.0,11,16,16,7,1
+save.fine.area5,twins2,short,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,normal,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,normal5,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2,sent,-4105,-4229.0,-3975.0,-3711,-3519,-4105,0,128
+save.fine.area5,twins2,repeat,-4121,-4246.0,-3991.0,-3727,-3533,-4121,0,128
+save.fine.area5,twins2,clean_active,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,long,1041,957.0,1124.0249999999996,865,949,1041,126,0
+primary,twins2gain,short,2,0.0,5.0,1,2,2,2,0
+primary,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+primary,twins2gain,normal,-1398,-1556.025,-1241.0,-1339,-1095,-1398,0,127
+primary,twins2gain,normal5,-6990,-7780.025,-6210.0,-6695,-5469,-6990,0,127
+primary,twins2gain,silent,-461,-571.0,-357.0,-461,-228,-461,0,81
+primary,twins2gain,sent,-4628,-4815.0,-4439.0,-4179,-3882,-4628,0,128
+primary,twins2gain,repeat,-4273,-4369.0,-4178.0,-3797,-3707,-4273,0,128
+primary,twins2gain,clean_active,-1058,-1195.0,-922.0,-1019,-802,-1058,0,127
+paid.fine.area5,twins2gain,long,219,178.0,263.0,182,205,219,69,0
+paid.fine.area5,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2gain,normal,3,0.0,9.0,0,3,3,1,0
+paid.fine.area5,twins2gain,normal5,15,0.0,45.0,0,15,15,1,0
+paid.fine.area5,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2gain,sent,0,0.0,0.0,0,0,0,0,0
+paid.fine.area5,twins2gain,repeat,-222,-266.0,-181.0,-208,-182,-222,0,70
+paid.fine.area5,twins2gain,clean_active,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2gain,long,189,146.0,234.0,153,178,189,65,6
+save.fine.area5,twins2gain,short,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2gain,single,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2gain,normal,-169,-201.0,-138.0,-169,-130,-169,0,81
+save.fine.area5,twins2gain,normal5,-847,-1007.0,-694.9750000000004,-847,-652,-847,0,82
+save.fine.area5,twins2gain,silent,0,0.0,0.0,0,0,0,0,0
+save.fine.area5,twins2gain,sent,-3988,-4103.0,-3877.0,-3544,-3448,-3988,0,128
+save.fine.area5,twins2gain,repeat,-4008,-4114.0,-3905.9750000000004,-3553,-3459,-4008,0,128
+save.fine.area5,twins2gain,clean_active,-155,-182.0,-129.0,-155,-119,-155,0,79

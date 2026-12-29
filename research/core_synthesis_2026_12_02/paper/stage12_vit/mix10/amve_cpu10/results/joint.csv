@@ -1,0 +1,11 @@
+resample,draws,metric,low,median,high,lower,tied,higher
+normal_only,2000,long,4232.0,4407.5,4529.0,0,0,2000
+normal_only,2000,normal,-143.0,-30.0,68.0,1465,9,526
+normal_only,2000,normal5,-717.0,-152.0,340.0,1470,4,526
+normal_only,2000,clean_active,-70.025,-18.0,24.0,1638,27,335
+normal_only,2000,sent,10174.875,10655.0,11039.074999999999,0,0,2000
+normal_and_test,2000,long,4136.0,4400.0,4632.025,0,0,2000
+normal_and_test,2000,normal,-155.025,-28.0,77.02499999999986,1422,13,565
+normal_and_test,2000,normal5,-780.0,-142.5,386.0,1431,6,563
+normal_and_test,2000,clean_active,-77.0,-17.0,29.0,1569,27,404
+normal_and_test,2000,sent,10097.975,10648.0,11104.05,0,0,2000

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
+<title id="title">兩種誤報成本的變化方向不同</title><desc id="desc">純空警報率下降。正常點誤標率點估計上升，其配對差區間跨零。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">兩種誤報成本的變化方向不同</text>
+<text x="32" y="83" font-size="21" text-anchor="start" font-weight="400" fill="#465a6b">U350　Bi 平滑，固定 α = 0.1，警報不合併。兩欄各自從零起算。</text>
+<line x1="550.0000" y1="111" x2="550.0000" y2="451" stroke="#d5dfe3" stroke-width="1"/>
+<text x="32" y="139" font-size="24" text-anchor="start" font-weight="700" fill="#152f44">純空警報／萬點</text>
+<text x="32" y="175" font-size="19" text-anchor="start" font-weight="400" fill="#465a6b">分母　全部樣本點 18,160,361</text>
+<text x="32" y="221" font-size="21" text-anchor="start" font-weight="700" fill="#465a6b">N0</text>
+<text x="110" y="221" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">1,551 段</text>
+<text x="523" y="221" font-size="22" text-anchor="end" font-weight="700" fill="#465a6b">0.854058</text>
+<rect x="32" y="233" width="491.0000" height="15" fill="#f2f6f8"/>
+<rect x="32" y="233" width="419.3424" height="15" fill="#465a6b"/>
+<text x="32" y="302" font-size="21" text-anchor="start" font-weight="700" fill="#146783">M2</text>
+<text x="110" y="302" font-size="20" text-anchor="start" font-weight="400" fill="#146783">960 段</text>
+<text x="523" y="302" font-size="22" text-anchor="end" font-weight="700" fill="#146783">0.528624</text>
+<rect x="32" y="314" width="491.0000" height="15" fill="#f2f6f8"/>
+<rect x="32" y="314" width="259.5543" height="15" fill="#146783"/>
+<text x="32" y="355" font-size="17" text-anchor="start" font-weight="400" fill="#465a6b">0</text>
+<text x="523" y="355" font-size="17" text-anchor="end" font-weight="400" fill="#465a6b">1</text>
+<text x="32" y="399" font-size="21" text-anchor="start" font-weight="700" fill="#152f44">M2 − N0　−0.325 段／萬點</text>
+<text x="32" y="435" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">95% 區間［−0.650, −0.118］</text>
+<text x="569" y="139" font-size="24" text-anchor="start" font-weight="700" fill="#152f44">正常點誤標率</text>
+<text x="569" y="175" font-size="19" text-anchor="start" font-weight="400" fill="#465a6b">分母　全部正常點 17,351,908</text>
+<text x="569" y="221" font-size="21" text-anchor="start" font-weight="700" fill="#465a6b">N0</text>
+<text x="647" y="221" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">1,394,394 點</text>
+<text x="1060" y="221" font-size="22" text-anchor="end" font-weight="700" fill="#465a6b">8.0360%</text>
+<rect x="569" y="233" width="491.0000" height="15" fill="#f2f6f8"/>
+<rect x="569" y="233" width="394.5661" height="15" fill="#465a6b"/>
+<text x="569" y="302" font-size="21" text-anchor="start" font-weight="700" fill="#146783">M2</text>
+<text x="647" y="302" font-size="20" text-anchor="start" font-weight="400" fill="#146783">1,488,905 點</text>
+<text x="1060" y="302" font-size="22" text-anchor="end" font-weight="700" fill="#146783">8.5806%</text>
+<rect x="569" y="314" width="491.0000" height="15" fill="#f2f6f8"/>
+<rect x="569" y="314" width="421.3095" height="15" fill="#146783"/>
+<text x="569" y="355" font-size="17" text-anchor="start" font-weight="400" fill="#465a6b">0</text>
+<text x="1060" y="355" font-size="17" text-anchor="end" font-weight="400" fill="#465a6b">10%</text>
+<text x="569" y="399" font-size="21" text-anchor="start" font-weight="700" fill="#152f44">M2 − N0　+0.545 百分點</text>
+<text x="569" y="435" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">95% 區間［−0.252, +1.161］</text>
+</g></svg>

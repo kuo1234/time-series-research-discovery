@@ -1,0 +1,5 @@
+case,root,version,length,events,D,protected,candidate,send,ref,ref_send
+saved,5120,22,600,"[(13, 16), (369, 579)]","(14, 42)",[],417,True,469,False
+loss_vs_new,5321,3,600,"[(13, 16), (180, 184), (299, 360)]","(14, 42)",[180],326,False,326,True
+clean_error,5135,36,600,[],"(14, 42)",[561],482,True,482,False
+duplicate,5120,34,600,"[(230, 530)]","(14, 42)",[380],496,True,496,False

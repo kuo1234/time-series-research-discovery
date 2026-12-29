@@ -1,0 +1,38 @@
+{
+  "cal": {
+    "shards": 8,
+    "wall_seconds": 9.814663446999475,
+    "worker_cpu_seconds": 37.075,
+    "largest_worker_rss_KiB": 43812
+  },
+  "dev": {
+    "shards": 8,
+    "wall_seconds": 39.50993662700057,
+    "worker_cpu_seconds": 141.617,
+    "largest_worker_rss_KiB": 47180
+  },
+  "new": {
+    "shards": 32,
+    "wall_seconds": 156.037080393,
+    "worker_cpu_seconds": 580.23,
+    "largest_worker_rss_KiB": 49152
+  },
+  "shift": {
+    "shards": 8,
+    "wall_seconds": 38.96906611200029,
+    "worker_cpu_seconds": 140.468,
+    "largest_worker_rss_KiB": 48000
+  },
+  "old": {
+    "shards": 32,
+    "wall_seconds": 153.61166902500008,
+    "worker_cpu_seconds": 572.445,
+    "largest_worker_rss_KiB": 48388
+  },
+  "extras": {
+    "null_seconds": 40.00340711699937,
+    "transport_seconds": 42.43231238199951,
+    "integrity_single_seconds": 17.09756971800016,
+    "last_seconds": 68.02027354799975
+  }
+}

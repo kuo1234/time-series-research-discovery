@@ -1,0 +1,6 @@
+panel,replay,moves,gain,gain_i,normal_delta,random_mean,ge,raw_delta,loo_D,loo_RAW,passed
+MIX10,1,4,4,0,0,0.005,0,1,1,0,0
+MIX10-B,1,8,7,0,-8,0.02,0,4,1,0,0
+MIX10-C,0,5,1,0,-1,0.045,9,1,0,0,0
+SINGLE10,1,7,2,2,-2,0.445,13,1,1,0,0
+SINGLE10-B,0,3,0,0,0,0.055,200,0,0,0,0

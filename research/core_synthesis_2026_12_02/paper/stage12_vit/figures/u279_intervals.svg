@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="693" viewBox="0 0 1100 693" role="img" aria-labelledby="title desc">
+<title id="title">M2 相對 N0 的排名與固定門檻 F1 差值</title><desc id="desc">兩個子集的排名區間均高於零。REST150 的兩種固定門檻 F1 區間均跨零。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">M2 相對 N0 的排名與固定門檻 F1 差值</text>
+<text x="32" y="82" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">點為配對差值，線為來源整群重抽的 95% 區間。作者程式版全相交 F1 固定 α = 0.1。</text>
+<text x="1066" y="129" font-size="19" text-anchor="end" font-weight="400" fill="#465a6b">差值［下界，上界］</text>
+<text x="318.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">-0.1</text>
+<path d="M318.0 143 V625" stroke="#d5dfe3" stroke-width="1"/>
+<text x="413.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">0.0</text>
+<path d="M413.0 143 V625" stroke="#152f44" stroke-width="1.6"/>
+<text x="508.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">0.1</text>
+<path d="M508.0 143 V625" stroke="#d5dfe3" stroke-width="1"/>
+<text x="603.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">0.2</text>
+<path d="M603.0 143 V625" stroke="#d5dfe3" stroke-width="1"/>
+<text x="698.0" y="129" font-size="17" text-anchor="middle" font-weight="400" fill="#465a6b">0.3</text>
+<path d="M698.0 143 V625" stroke="#d5dfe3" stroke-width="1"/>
+<text x="28" y="209" font-size="18" text-anchor="start" font-weight="700" fill="#152f44">原分 VUS-PR</text>
+<text x="28" y="239" font-size="17" text-anchor="start" font-weight="400" fill="#465a6b">檔案等權</text>
+<text x="291" y="181" font-size="18" text-anchor="end" font-weight="400" fill="#146783">Old129</text>
+<path d="M449.82 175 H706.83 M449.82 169 v12 M706.83 169 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="588.77" cy="175" r="6" fill="#146783"/>
+<text x="1066" y="181" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.1850 ［+0.0388, +0.3093］</text>
+<text x="291" y="229" font-size="18" text-anchor="end" font-weight="400" fill="#146783">REST150</text>
+<path d="M454.58 223 H597.72 M454.58 217 v12 M597.72 217 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="529.70" cy="223" r="6" fill="#146783"/>
+<text x="1066" y="229" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.1228 ［+0.0438, +0.1944］</text>
+<text x="291" y="277" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">U279</text>
+<path d="M468.05 271 H634.55 M468.05 265 v12 M634.55 265 v12" stroke="#152f44" stroke-width="2.4"/>
+<circle cx="557.01" cy="271" r="6" fill="#152f44"/>
+<text x="1066" y="277" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">+0.1516 ［+0.0579, +0.2332］</text>
+<text x="28" y="375" font-size="18" text-anchor="start" font-weight="700" fill="#152f44">Bi 固定 F1</text>
+<text x="28" y="405" font-size="17" text-anchor="start" font-weight="400" fill="#465a6b">來源等權</text>
+<path d="M28 305 H1070" stroke="#d5dfe3"/>
+<text x="291" y="347" font-size="18" text-anchor="end" font-weight="400" fill="#146783">Old129</text>
+<path d="M471.69 341 H667.37 M471.69 335 v12 M667.37 335 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="559.83" cy="341" r="6" fill="#146783"/>
+<text x="1066" y="347" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.1546 ［+0.0618, +0.2678］</text>
+<text x="291" y="395" font-size="18" text-anchor="end" font-weight="400" fill="#146783">REST150</text>
+<path d="M320.87 389 H549.60 M320.87 383 v12 M549.60 383 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="448.65" cy="389" r="6" fill="#146783"/>
+<text x="1066" y="395" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.0375 ［-0.0970, +0.1438］</text>
+<text x="291" y="443" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">U279</text>
+<path d="M377.28 437 H546.22 M377.28 431 v12 M546.22 431 v12" stroke="#152f44" stroke-width="2.4"/>
+<circle cx="467.15" cy="437" r="6" fill="#152f44"/>
+<text x="1066" y="443" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">+0.0570 ［-0.0376, +0.1402］</text>
+<text x="28" y="541" font-size="18" text-anchor="start" font-weight="700" fill="#152f44">CAP240 固定 F1</text>
+<text x="28" y="571" font-size="17" text-anchor="start" font-weight="400" fill="#465a6b">來源等權</text>
+<path d="M28 471 H1070" stroke="#d5dfe3"/>
+<text x="291" y="513" font-size="18" text-anchor="end" font-weight="400" fill="#146783">Old129</text>
+<path d="M471.69 507 H667.37 M471.69 501 v12 M667.37 501 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="559.83" cy="507" r="6" fill="#146783"/>
+<text x="1066" y="513" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.1546 ［+0.0618, +0.2678］</text>
+<text x="291" y="561" font-size="18" text-anchor="end" font-weight="400" fill="#146783">REST150</text>
+<path d="M393.97 555 H628.87 M393.97 549 v12 M628.87 549 v12" stroke="#146783" stroke-width="2.4"/>
+<circle cx="511.24" cy="555" r="6" fill="#146783"/>
+<text x="1066" y="561" font-size="18" text-anchor="end" font-weight="400" fill="#146783">+0.1034 ［-0.0200, +0.2272］</text>
+<text x="291" y="609" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">U279</text>
+<path d="M423.42 603 H587.55 M423.42 597 v12 M587.55 597 v12" stroke="#152f44" stroke-width="2.4"/>
+<circle cx="505.33" cy="603" r="6" fill="#152f44"/>
+<text x="1066" y="609" font-size="18" text-anchor="end" font-weight="700" fill="#152f44">+0.0972 ［+0.0110, +0.1837］</text>
+<text x="32" y="665" font-size="18" text-anchor="start" font-weight="400" fill="#465a6b">各列均取自同一批封存。U279 包含兩個子集，區間按各自的來源結構估計。</text>
+</g></svg>

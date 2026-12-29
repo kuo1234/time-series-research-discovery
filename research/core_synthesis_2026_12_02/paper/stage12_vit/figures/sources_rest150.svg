@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1080" viewBox="0 0 1100 1080" role="img" aria-labelledby="title desc">
+<title id="title">REST150　DONLY 原位與 LOCK2 的逐來源比較</title><desc id="desc">各來源的命中數、正常峰及其分母。保留持平、退步及無事件的欄位。</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Noto Sans CJK TC, Microsoft JhengHei, PingFang TC, sans-serif">
+<text x="32" y="46" font-size="29" text-anchor="start" font-weight="700" fill="#152f44">REST150　DONLY 原位與 LOCK2 的逐來源比較</text>
+<text x="32" y="82" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">每格上列為原位 → 精修，下列為共同分母。短事件含單點，密集雙中按事件對計。</text>
+<text x="32" y="118" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">正常峰越少越好，分母為全部樣本點。其餘四欄命中越多越好。</text>
+<rect x="32" y="143" width="28.0000" height="22" fill="#dbf0f2"/>
+<text x="72" y="162" font-size="19" text-anchor="start" font-weight="400" fill="#152f44">改善</text>
+<rect x="205" y="143" width="28.0000" height="22" fill="#fff0d8"/>
+<text x="245" y="162" font-size="19" text-anchor="start" font-weight="400" fill="#152f44">退步</text>
+<rect x="378" y="143" width="28.0000" height="22" fill="#f2f6f8"/>
+<text x="418" y="162" font-size="19" text-anchor="start" font-weight="400" fill="#152f44">持平</text>
+<text x="551" y="163" font-size="20" text-anchor="start" font-weight="400" fill="#465a6b">—</text>
+<text x="591" y="162" font-size="19" text-anchor="start" font-weight="400" fill="#152f44">不適用　分母為零</text>
+<text x="32" y="215" font-size="20" text-anchor="start" font-weight="700" fill="#152f44">來源</text>
+<text x="274" y="215" font-size="20" text-anchor="middle" font-weight="700" fill="#152f44">短事件</text>
+<text x="450" y="215" font-size="20" text-anchor="middle" font-weight="700" fill="#152f44">其中單點</text>
+<text x="626" y="215" font-size="20" text-anchor="middle" font-weight="700" fill="#152f44">長事件</text>
+<text x="802" y="215" font-size="20" text-anchor="middle" font-weight="700" fill="#152f44">密集雙中</text>
+<text x="978" y="215" font-size="20" text-anchor="middle" font-weight="700" fill="#152f44">正常峰</text>
+<line x1="32.0000" y1="230" x2="1066.0000" y2="230" stroke="#d5dfe3" stroke-width="1"/>
+<text x="32" y="269" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">CATSv2</text>
+<text x="274" y="269" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="269" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="234" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="257" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">2 → 2</text>
+<text x="626" y="280" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 19</text>
+<text x="802" y="269" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="234" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="257" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">0 → 0</text>
+<text x="978" y="280" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 300,000</text>
+<text x="32" y="328" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">Daphnet</text>
+<text x="274" y="328" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="328" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="293" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="316" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">1 → 1</text>
+<text x="626" y="339" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 6</text>
+<text x="802" y="328" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="293" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="316" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">12 → 12</text>
+<text x="978" y="339" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 38,774</text>
+<text x="32" y="387" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">Exathlon</text>
+<text x="274" y="387" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="387" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="352" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="375" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">93 → 93</text>
+<text x="626" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 93</text>
+<text x="802" y="387" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="352" width="172.0000" height="56" fill="#dbf0f2"/>
+<text x="978" y="375" font-size="19" text-anchor="middle" font-weight="700" fill="#146783">123 → 120</text>
+<text x="978" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 1,324,295</text>
+<text x="32" y="446" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">IOPS</text>
+<rect x="188" y="411" width="172.0000" height="56" fill="#dbf0f2"/>
+<text x="274" y="434" font-size="19" text-anchor="middle" font-weight="700" fill="#146783">105 → 111</text>
+<text x="274" y="457" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 354</text>
+<text x="450" y="446" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="411" width="172.0000" height="56" fill="#dbf0f2"/>
+<text x="626" y="434" font-size="19" text-anchor="middle" font-weight="700" fill="#146783">15 → 16</text>
+<text x="626" y="457" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 34</text>
+<rect x="716" y="411" width="172.0000" height="56" fill="#dbf0f2"/>
+<text x="802" y="434" font-size="19" text-anchor="middle" font-weight="700" fill="#146783">29 → 33</text>
+<text x="802" y="457" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 97</text>
+<rect x="892" y="411" width="172.0000" height="56" fill="#dbf0f2"/>
+<text x="978" y="434" font-size="19" text-anchor="middle" font-weight="700" fill="#146783">208 → 201</text>
+<text x="978" y="457" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 991,326</text>
+<text x="32" y="505" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">LTDB</text>
+<text x="274" y="505" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="505" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="470" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="493" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">55 → 55</text>
+<text x="626" y="516" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 1,038</text>
+<text x="802" y="505" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="470" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="493" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">91 → 91</text>
+<text x="978" y="516" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 800,000</text>
+<text x="32" y="564" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">MGAB</text>
+<rect x="188" y="529" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="274" y="552" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">13 → 13</text>
+<text x="274" y="575" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 77</text>
+<text x="450" y="564" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="626" y="564" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="802" y="564" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="529" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="552" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">368 → 368</text>
+<text x="978" y="575" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 780,000</text>
+<text x="32" y="623" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">MITDB</text>
+<text x="274" y="623" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="623" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="588" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="611" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">36 → 36</text>
+<text x="626" y="634" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 548</text>
+<text x="802" y="623" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="588" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="611" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">60 → 60</text>
+<text x="978" y="634" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 4,400,000</text>
+<text x="32" y="682" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">OPPORTUNITY</text>
+<text x="274" y="682" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="682" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="647" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="670" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">14 → 14</text>
+<text x="626" y="693" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 14</text>
+<text x="802" y="682" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="647" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="670" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">69 → 69</text>
+<text x="978" y="693" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 221,736</text>
+<text x="32" y="741" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">Power</text>
+<text x="274" y="741" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="741" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="706" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="729" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">1 → 1</text>
+<text x="626" y="752" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 4</text>
+<text x="802" y="741" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="706" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="729" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">26 → 26</text>
+<text x="978" y="752" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 35,040</text>
+<text x="32" y="800" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">SED</text>
+<text x="274" y="800" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="800" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="765" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="788" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">16 → 16</text>
+<text x="626" y="811" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 23</text>
+<text x="802" y="800" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="765" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="788" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">17 → 17</text>
+<text x="978" y="811" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 39,999</text>
+<text x="32" y="859" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">SMD</text>
+<rect x="188" y="824" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="274" y="847" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">4 → 4</text>
+<text x="274" y="870" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 20</text>
+<text x="450" y="859" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="824" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="847" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">41 → 41</text>
+<text x="626" y="870" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 43</text>
+<text x="802" y="859" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="824" width="172.0000" height="56" fill="#fff0d8"/>
+<text x="978" y="847" font-size="19" text-anchor="middle" font-weight="700" fill="#913e21">299 → 300</text>
+<text x="978" y="870" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 671,393</text>
+<text x="32" y="918" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">SVDB</text>
+<text x="274" y="918" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="918" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="883" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="906" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">128 → 128</text>
+<text x="626" y="929" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 641</text>
+<text x="802" y="918" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="883" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="906" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">205 → 205</text>
+<text x="978" y="929" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 3,016,800</text>
+<text x="32" y="977" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">SWaT</text>
+<text x="274" y="977" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<text x="450" y="977" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="540" y="942" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="965" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">4 → 4</text>
+<text x="626" y="988" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 27</text>
+<text x="802" y="977" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="942" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="965" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">29 → 29</text>
+<text x="978" y="988" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 419,919</text>
+<text x="32" y="1036" font-size="17" text-anchor="start" font-weight="700" fill="#152f44">UCR</text>
+<rect x="188" y="1001" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="274" y="1024" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">0 → 0</text>
+<text x="274" y="1047" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 3</text>
+<rect x="364" y="1001" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="450" y="1024" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">0 → 0</text>
+<text x="450" y="1047" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 2</text>
+<rect x="540" y="1001" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="626" y="1024" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">20 → 20</text>
+<text x="626" y="1047" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 26</text>
+<text x="802" y="1036" font-size="20" text-anchor="middle" font-weight="400" fill="#465a6b">—</text>
+<rect x="892" y="1001" width="172.0000" height="56" fill="#f2f6f8"/>
+<text x="978" y="1024" font-size="19" text-anchor="middle" font-weight="400" fill="#152f44">573 → 573</text>
+<text x="978" y="1047" font-size="16" text-anchor="middle" font-weight="400" fill="#465a6b">／ 3,414,128</text>
+</g></svg>

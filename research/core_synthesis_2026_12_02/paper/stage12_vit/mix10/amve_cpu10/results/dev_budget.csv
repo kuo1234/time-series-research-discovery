@@ -1,0 +1,9 @@
+panel,mode,percent,sent,normal,empty,normal5,clean_active,repeat,spill,long,short,single,ref_sent,ref_normal,ref_empty,ref_normal5,ref_clean_active,ref_repeat,ref_spill,ref_long,ref_short,ref_single,gain_long,lost_long,gain_short,lost_short,gain_single,lost_single,up,five_up
+dev,forced,1,64,0,0,0,0,42,0,22,0,0,64,0,0,0,0,61,0,3,0,0,22,3,0,0,0,0,0,0
+dev,refuse,1,64,0,0,0,0,42,0,22,0,0,64,0,0,0,0,61,0,3,0,0,22,3,0,0,0,0,0,0
+dev,forced,2,192,0,0,0,0,123,0,69,0,0,192,15,15,75,4,159,0,16,2,0,69,16,0,2,0,0,0,0
+dev,refuse,2,192,0,0,0,0,123,0,69,0,0,189,13,13,65,4,158,0,16,2,0,69,16,0,2,0,0,0,0
+dev,forced,5,506,0,0,0,0,310,0,196,0,0,506,110,110,550,42,298,0,91,7,0,188,83,0,7,0,0,0,0
+dev,refuse,5,506,0,0,0,0,310,0,196,0,0,309,32,32,160,15,231,0,43,3,0,194,41,0,3,0,0,0,0
+dev,forced,10,1044,0,0,0,0,632,0,412,0,0,1044,392,392,1960,152,438,0,202,12,0,362,152,0,12,0,0,0,0
+dev,refuse,10,1044,0,0,0,0,632,0,412,0,0,312,34,34,170,16,231,0,44,3,0,400,32,0,3,0,0,0,0

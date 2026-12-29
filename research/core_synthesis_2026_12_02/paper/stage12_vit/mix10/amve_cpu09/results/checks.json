@@ -1,0 +1,222 @@
+{
+  "geometry": {
+    "examples": {
+      "k3_long_lost": {
+        "long": [
+          0,
+          3
+        ],
+        "n": 4,
+        "new": [
+          3
+        ],
+        "old": [
+          0
+        ],
+        "single": 0
+      },
+      "k3_single_only": {
+        "long": null,
+        "n": 3,
+        "new": [
+          1
+        ],
+        "old": [
+          0
+        ],
+        "single": 0
+      },
+      "k61_long_lost": {
+        "long": [
+          0,
+          61
+        ],
+        "n": 62,
+        "new": [
+          61
+        ],
+        "old": [
+          0
+        ],
+        "single": 0
+      },
+      "k61_single_only": {
+        "long": null,
+        "n": 61,
+        "new": [
+          1
+        ],
+        "old": [
+          0
+        ],
+        "single": 0
+      }
+    },
+    "totals": {
+      "k3_cases": 87360,
+      "k3_long_lost": 5869,
+      "k3_single_lost_possible": 17064,
+      "k3_single_only": 11195,
+      "k61_cases": 7813,
+      "k61_long_lost": 122,
+      "k61_single_lost_possible": 7442,
+      "k61_single_only": 7320
+    }
+  },
+  "metamorphic": {
+    "count": {
+      "clone_check_ADD10": 71,
+      "clone_check_ADD5": 54,
+      "clone_check_POOL": 138,
+      "clone_check_RAWADD10": 77,
+      "clone_check_RAWADD5": 44,
+      "clone_check_RAW_POOL": 138,
+      "clone_check_tests": 1024,
+      "duplicate_ADD10": 15,
+      "duplicate_ADD5": 5,
+      "duplicate_POOL": 142,
+      "duplicate_RAWADD10": 17,
+      "duplicate_RAWADD5": 5,
+      "duplicate_RAW_POOL": 142,
+      "duplicate_tests": 1024,
+      "other_length_noise_ADD10": 78,
+      "other_length_noise_ADD2": 16,
+      "other_length_noise_ADD5": 40,
+      "other_length_noise_POOL": 328,
+      "other_length_noise_RAWADD10": 76,
+      "other_length_noise_RAWADD2": 6,
+      "other_length_noise_RAWADD5": 40,
+      "other_length_noise_RAW_POOL": 328,
+      "other_length_noise_tests": 1024,
+      "permutation_tests": 1024,
+      "replacement_ADD10": 95,
+      "replacement_ADD5": 46,
+      "replacement_POOL": 374,
+      "replacement_RAWADD10": 92,
+      "replacement_RAWADD5": 50,
+      "replacement_RAW_POOL": 374,
+      "replacement_tests": 1024
+    },
+    "first": {
+      "ADD10": [
+        "replacement",
+        1,
+        [
+          11009,
+          11145,
+          6161,
+          7969
+        ],
+        [
+          11009,
+          11145
+        ]
+      ],
+      "ADD2": [
+        "other_length_noise",
+        55,
+        [
+          7177,
+          11596
+        ],
+        [
+          7177,
+          11596,
+          9712
+        ]
+      ],
+      "ADD5": [
+        "replacement",
+        1,
+        [
+          11009,
+          11145,
+          6161
+        ],
+        [
+          11009,
+          11145
+        ]
+      ],
+      "POOL": [
+        "replacement",
+        2,
+        [
+          2618,
+          2944,
+          2844,
+          2899
+        ],
+        [
+          2618,
+          2944,
+          2844
+        ]
+      ],
+      "RAWADD10": [
+        "replacement",
+        1,
+        [
+          11009,
+          11145,
+          6161,
+          7969
+        ],
+        [
+          11009,
+          11145
+        ]
+      ],
+      "RAWADD2": [
+        "other_length_noise",
+        295,
+        [
+          11555,
+          9136
+        ],
+        [
+          11555,
+          9136,
+          9288
+        ]
+      ],
+      "RAWADD5": [
+        "replacement",
+        1,
+        [
+          11009,
+          11145,
+          6161
+        ],
+        [
+          11009,
+          11145
+        ]
+      ],
+      "RAW_POOL": [
+        "replacement",
+        2,
+        [
+          2618,
+          2944,
+          2844,
+          2899
+        ],
+        [
+          2618,
+          2944,
+          2844
+        ]
+      ]
+    },
+    "per_file_methods_changed": 0
+  },
+  "rejects": {
+    "corrupt": 1,
+    "duplicate_key": 1,
+    "extra": 1,
+    "missing": 1,
+    "partial": 1,
+    "wrong_index": 1
+  }
+}

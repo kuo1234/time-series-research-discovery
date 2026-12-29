@@ -1,0 +1,75 @@
+{
+  "baselines": [
+    "HARD",
+    "E2",
+    "ALT",
+    "A4"
+  ],
+  "code": {
+    "PLAN.md": "f5d4ea3da8a2beb71734d953563dcb11a7e011300f310f2baf5e21eb02953427",
+    "predict.py": "82c09bc8685aad9e32bf352651926b840b89536bfc1069b11c29d496f623153b",
+    "select_arm.py": "22e334f98aa9f83bac26db31e3b31d82fd1df5cdaa924811b8ba57e2bf91ab37"
+  },
+  "groups": [
+    "ALL",
+    "LEN",
+    "NOISE"
+  ],
+  "methods": [
+    "FILE",
+    "BANK",
+    "SHRINK",
+    "LOW",
+    "LEAVE",
+    "TEXTURE",
+    "ANCHOR",
+    "BOUNDED",
+    "LOWER",
+    "TILE",
+    "SLOPE",
+    "RING"
+  ],
+  "old": {
+    "LOCK.json": "aa9d16cd368c5ad9052fcfa24d7e4584879751d3e2906dba24b38fa64a138690",
+    "replicate.py": "019583c5e5087e11cc5d5f04a6b424893f4851ef4702ca7a8fbe1c58dfc42692",
+    "results/replica_seal.json": "2fee6465db277fb2410ffda6f94d81c2c6b8ccd543e7f53af4af25923e949bc2",
+    "results/seal.json": "52ddcae4927bbbcba60abb82bcf61b06b42d432b5558abd9282f259d45b0c90f"
+  },
+  "panels": {
+    "cal": [
+      101,
+      1024,
+      2048
+    ],
+    "dev": [
+      102,
+      4096,
+      128
+    ],
+    "new": [
+      103,
+      5120,
+      512
+    ],
+    "old": [
+      3,
+      0,
+      512
+    ],
+    "shift": [
+      104,
+      6144,
+      128
+    ]
+  },
+  "parent": "d1249beee9100d0a0014f8df23c85341ec2adefd",
+  "risk_per_1000": [
+    0,
+    1,
+    5,
+    10,
+    20,
+    50,
+    100
+  ]
+}
