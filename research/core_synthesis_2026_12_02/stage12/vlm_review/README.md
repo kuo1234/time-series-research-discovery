@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋 v4 定位重讀、v5 底圖配對重算、v6 疊圖及格轉框反例。
 
+## REL5｜H v1.1 複審與四線視覺審查
+
+[本輪入口](rel5_visual_review_plan/README.md) · [複審](rel5_visual_review_plan/REVIEW.md) · [原機 CPU](rel5_visual_review_plan/CPU.md) · [GPU 題面](rel5_visual_review_plan/GPU.md) · [同額驗收](rel5_visual_review_plan/ACCEPTANCE.md) · [回傳](rel5_visual_review_plan/RETURN.md) · [計畫 ZIP](vlm_rel5_visual_review_plan_v1.zip) · [SHA-256](vlm_rel5_visual_review_plan_v1.zip.sha256)
+
+H v1.1 在已曝光歷史資料的讀格為 101/120。遠距換點新增 7 個單點、丟失 10 個，保留原 CTX。REL5 分開驗候選位置、正常窗拒答、多峰關係與五點精修。這是原機執行計畫，結果待回傳。
+
 ## REL4 自主找點 H 與 E0 複審
 
 [詳細審查](rel4_h_review/README.md) · [公開統計重算](rel4_h_review/audit.txt) · [原機 CPU 補查](rel4_h_review/REPLAY.md) · [盲重播](rel4_h_review/replay.py) · [跨面板驗收](rel4_h_review/gate.py)
