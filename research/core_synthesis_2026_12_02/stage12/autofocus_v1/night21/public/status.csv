@@ -1,0 +1,28 @@
+version,panel,arm,reference,mode,policy,n,missing,status,gate,reason
+21.1,Full822,Z21,O,Z0,paid,822,0,STOP,location,net;sources;leave;normal;repeat;dense;single;d0_single;short2;d0_short2
+21.1,Full822,P21,J14,NONE,native,822,0,STOP,increment,floor;New472;New248;NoYAHOO;NoUCR
+21.1,Full822,P21,J14,NONE,native,822,0,STOP,stable,floor;New472;New248;NoYAHOO;NoUCR;ci;leave;U350;pure_short;pure_long;mixed;AP;Standard-F1
+21.1,Full822,P21,J14,NONE,native,822,0,STOP,multiscale,floor;New472;New248;NoYAHOO;NoUCR
+21.1,Full822,P21,M2,Bi,0.1,822,0,STOP,alarm,author;one;point;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,P21,M2,Bi,points,822,0,STOP,alarm,author;one;point;normal;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,P21,M2,CAP240,0.1,822,0,STOP,alarm,author;one;point;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,P21,M2,CAP240,points,822,0,STOP,alarm,author;one;point;normal;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,P21,J14,NONE,native,822,0,STOP,joint,stable;alarms;location
+21.1,Full822,P21,absolute,NONE,native,822,0,STOP,over69,over69
+21.1,Full822,P21,absolute,NONE,native,822,0,STOP,over70,over70
+21.1,Full822,P21,absolute,NONE,native,822,0,STOP,lower69,lower69
+21.1,Full822,P21,absolute,NONE,native,822,0,STOP,lower70,lower70
+21.1,Full822,T21,J14,NONE,native,822,0,STOP,increment,floor;New472;New248;NoYAHOO;NoUCR;POOL
+21.1,Full822,T21,J14,NONE,native,822,0,STOP,stable,floor;New472;New248;NoYAHOO;NoUCR;POOL;ci;leave;U350;pure_short;pure_long;mixed;AP;Standard-F1
+21.1,Full822,T21,J14,NONE,native,822,0,STOP,multiscale,floor;New472;New248;NoYAHOO;NoUCR;POOL
+21.1,Full822,T21,M2,Bi,0.1,822,0,STOP,alarm,author;one;point;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,T21,M2,Bi,points,822,0,STOP,alarm,author;one;point;normal;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,T21,M2,CAP240,0.1,822,0,STOP,alarm,author;one;point;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,T21,M2,CAP240,points,822,0,STOP,alarm,author;one;point;normal;empty;coverage;parent;contact_single;contact_short2;contact_long;dense_contact;peak_single;peak_short2;peak_long;raw_single;raw_short2;raw_long;dense_raw
+21.1,Full822,T21,J14,NONE,native,822,0,STOP,joint,stable;alarms;location
+21.1,Full822,T21,absolute,NONE,native,822,0,STOP,over69,over69
+21.1,Full822,T21,absolute,NONE,native,822,0,STOP,over70,over70
+21.1,Full822,T21,absolute,NONE,native,822,0,STOP,lower69,lower69
+21.1,Full822,T21,absolute,NONE,native,822,0,STOP,lower70,lower70
+21.1,External,ViT4TS,J14,NONE,native,0,0,NOT_RUN,confirmation,same-protocol receipt unavailable
+21.1,External,unseen,J14,NONE,native,0,0,NOT_RUN,confirmation,no untouched cohort
