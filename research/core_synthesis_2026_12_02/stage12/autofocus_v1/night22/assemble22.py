@@ -34,6 +34,38 @@ def combine(keys,rows,receipts):
     assert all(set(v)==set(keys) for v in joint.values())
     return dict(joint)
 
+def prior_flow(old,payment,q):
+    points={p for values in old['offers'].values() for p in values}
+    slots={edit[1] for w in payment['windows'].values() for edit in w['offer']['LC1']}
+    assert old['marks']==payment['arms']['L0'] and q['offers']==len(points)
+    return dict(positions=len(points),common=len(points&slots),extra=len(points-slots),
+                absent=len(slots-points),windows=q['windows']-q['empty'],approved=q['legal'],
+                old_overlap=len(points.intersection(payment['arms']['O'])),
+                offered=q['offered'],feasible=q['feasible'],paid=q['paid_exact'])
+
+def regressions(t,b,ix):
+    loc=load(OLD/'location/done.json',b.audit['books']['location'])['files']
+    fixed=load(OLD/'fixed/done.json',b.cfg['books']['fixed'])['files']
+    counts=Counter()
+    for i in ix:
+        k=b.keys[i]
+        paid=b.outputs('payments',k)
+        assert paid['legacy']==fixed[k]
+        old=load(OLD/'fixed'/(k+'.json'),fixed[k])['z0']['Z21']
+        q=load(OLD/'location'/(k+'.json'),loc[k])['data']['proposals']['Z21']
+        counts.update(prior_flow(old,paid,q))
+    assert tuple(counts[f] for f in ('offered','feasible','paid'))==(69,38,32)
+    t['flow'].append(dict(head('Full822','L0','legacy',len(ix)),**counts))
+    intersects=Counter()
+    for k in b.books['G22']:
+        for label,rows in b.outputs('G22',k).items():
+            intersects[label]+=sum(r['intersection']>0 for r in rows)
+    for row in t['phase']:
+        if row['scope'].startswith('legacy/'):
+            label=row['arm']+'/'+row['scope'].split('/',1)[1]
+            row['intersect_frames']=intersects.pop(label)
+    assert not intersects
+
 def controls_cost(t,mode,receipt):
     import evidence22 as ev
     pins=load(R/(receipt['tag']+'.json'),receipt['receipt'])
@@ -234,6 +266,7 @@ def run(pin,name):
     alarm=report.alarms(t,b,panels,read('alarm'))
     print('ALARM OK',flush=True)
     summary22.diagnostics(t,read('diagnose'),ix)
+    regressions(t,b,ix)
     add_evidence(t,b,locks)
     jobs(t,b)
     assert set(t)==set(check.TABLES)

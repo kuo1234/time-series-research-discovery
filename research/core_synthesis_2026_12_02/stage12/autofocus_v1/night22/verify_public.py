@@ -69,6 +69,9 @@ def counts(rows,n):
     assert a.min()>0 and a.sum()==n
     return a
 
+def same_groups(rows,ref):
+    assert [key(r,'group units') for r in rows]==[key(r,'group units') for r in ref]
+
 def same(v,x):
     if x is None:assert v=='NA'
     else:assert abs(float(v)-x)<1e-9,(v,x)
@@ -189,10 +192,13 @@ def alarms(t,arms):
     by=groups([r for r in t['f1'] if r['reference']=='absolute'],fields)
     assert len(base)==len(N)*6*(2+len(arms)) and base.keys()==by.keys()
     macro={}
+    source=groups([r for r in t['clusters'] if r['arm']=='J14' and r['metric']=='VUS-PR'
+                   and r['reference']=='absolute'],'panel')
     for k,rows in by.items():
         panel,a,scope=k
         assert scope in CELLS and a in ['J14','M2']+arms
         counts(rows,N[panel])
+        same_groups(rows,source[panel,])
         r=base[k]
         assert int(r['units'])==N[panel]
         for field in ('boxes','events','points','truth_points','normal_total',*sum(F1.values(),())):
@@ -255,10 +261,22 @@ def bound(r,rows,baseline):
     check(r,dict(sources_positive=pos,leave_min=leave))
     if r['scope']=='strict':same(r['reachable'],int(sum(net)>=10 and pos>=3 and leave>0))
 
+def flow(row,slots):
+    assert int(row['units'])==822
+    assert int(row['positions'])>=int(row['offered'])>=int(row['feasible'])>=int(row['paid'])>=0
+    assert 0<=int(row['windows'])<=min(4110,int(row['positions']))
+    assert int(row['common'])+int(row['extra'])==int(row['positions'])
+    assert int(row['common'])+int(row['absent'])==slots
+    assert min(int(row[f]) for f in ('common','extra','absent'))>=0
+    if row['arm']=='LC1':assert int(row['common'])==slots
+
 def locations(t):
     paid=index(t['paid'],'panel arm')
     guards=index(t['guard'],'panel arm')
     src=groups(t['source'],'panel arm scope')
+    source=groups([r for r in t['clusters'] if r['arm']=='J14' and r['metric']=='VUS-PR'
+                   and r['reference']=='absolute'],'panel')
+    for (panel,_,_),rows in src.items():same_groups(rows,source[panel,])
     assert guards.keys()==paid.keys()
     for (p,a),r in paid.items():
         g=guards[p,a]
@@ -295,9 +313,11 @@ def locations(t):
             assert sum(int(v) for k,v in r.items() if '_to_' in k)==int(r['targets'])
     for label,n in [('pair',1525*822),('point',305*822),('miss',306)]:
         assert sum(int(r['count']) for r in t['reasons'] if r['scope']==label)==n
-    for r in t['flow']:
-        assert int(r['offered'])>=int(r['feasible'])>=int(r['paid'])
-        assert int(r['common'])+int(r['extra'])==int(r['positions'])
+    flows=index(t['flow'],'arm')
+    check(flows['L0',],dict(offered=69,feasible=38,paid=32))
+    for (a,),r in flows.items():
+        flow(r,int(flows['LC1',]['positions']))
+        if not a.startswith('pool/'):same(r['paid'],int(paid[FULL,a]['gain_single']))
     for r in t['controls']:
         assert int(r['additional_requests'])==int(r['additional_tokens'])==0
         if int(r['matched']):assert r['edits']==paid[r['panel'],'LC1']['edits']
@@ -347,9 +367,9 @@ def audit(files):
         if r['panel']=='Synthetic' and r['paid']!='NA':
             assert int(r['submitted'])+int(r['rejected'])==int(r['cases'])==int(r['units'])
             assert 0<=int(r['normal'])<=int(r['paid'])<=2*int(r['cases'])
-    for a,v in zip(('P21','T21'),(3,5)):
+    for a,v,both in zip(('P21','T21'),(3,5),(63,81)):
         r,=[x for x in t['phase'] if x['arm']==a and x['scope']=='legacy/60/4/aligned']
-        check(r,dict(units=42,first=v,frames=126))
+        check(r,dict(units=42,first=v,frames=126,intersect_frames=both))
     jobs=index(t['jobs'],'arm')
     assert len(jobs)==16
     for r in jobs.values():assert int(r['completed'])+int(r['missing'])==int(r['units'])

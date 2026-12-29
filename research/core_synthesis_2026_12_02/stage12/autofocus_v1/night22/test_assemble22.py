@@ -4,6 +4,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import assemble22 as a
 
 class Assemble(unittest.TestCase):
+    def test_prior_flow(self):
+        old={'offers':{'0':[4,7],'70':[80]},'marks':[7,80]}
+        payment={'arms':{'O':[4,90],'L0':[7,80]},
+                 'windows':{'0':{'offer':{'LC1':[[0,7,4,None],[0,10,4,None]]}},
+                            '70':{'offer':{'LC1':[]}}}}
+        q=dict(offered=2,feasible=1,paid_exact=1,legal=2,offers=3,windows=2,empty=0)
+        row=a.prior_flow(old,payment,q)
+        self.assertEqual([row[k] for k in ('positions','common','extra','absent','old_overlap','paid')],[3,1,2,1,1,1])
+        with self.assertRaises(AssertionError):a.prior_flow(old,payment,dict(q,offers=2))
+
     def test_time(self):
         self.assertEqual(a.duration(dict(start=5,utc=15)),10)
         with self.assertRaises(AssertionError):a.duration(dict(start=5,utc=4))

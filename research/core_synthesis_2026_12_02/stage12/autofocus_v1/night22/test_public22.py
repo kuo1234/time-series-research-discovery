@@ -4,6 +4,19 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import verify_public as v
 
 class Public(unittest.TestCase):
+    def test_link_groups(self):
+        rows=[dict(group='0',units='2'),dict(group='1',units='3')]
+        v.same_groups(rows,rows)
+        with self.assertRaises(AssertionError):
+            v.same_groups(rows,[dict(rows[0],units='3'),dict(rows[1],units='2')])
+
+    def test_membership(self):
+        row=dict(arm='LC1',units='822',positions='10',common='10',extra='0',absent='0',
+                 offered='6',feasible='5',paid='1',windows='9')
+        v.flow(row,10)
+        for change in (dict(absent='1'),dict(common='11'),dict(paid='6'),dict(units='821')):
+            with self.assertRaises(AssertionError):v.flow(dict(row,**change),10)
+
     def test_denominators(self):
         rows=[dict(group='0',units='2'),dict(group='1',units='3')]
         self.assertEqual(v.counts(rows,5).tolist(),[2,3])
