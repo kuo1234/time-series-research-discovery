@@ -1,5 +1,5 @@
 """Review an exact set of anonymous bytes, then authorize a fresh staging directory."""
-import csv,io,json,re,sys,subprocess as sp
+import csv,io,json,re,sys,zipfile,subprocess as sp
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import verify_public as v
