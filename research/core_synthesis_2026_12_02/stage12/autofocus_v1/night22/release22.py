@@ -74,6 +74,20 @@ def decisions(files,out):
             '',f"整體升級條件{verdict(out['overall'])}。本輪維持 J14、M2 及原定位。原作同協議收據缺席，列 NOT_RUN。"]
     return ('\n'.join(lines)+'\n').encode()
 
+def schedule(locks):
+    record=load(R/'schedule_transfer2_confirm.json','1befb1e3bd10d8a2175147a3d10477eaabad9b6dc6ea6ffb0c1a7f4fd2a39565')
+    peer=load(R/'replica_schedule2.json',record['index'])
+    assert not locks.keys()&peer.keys() and len(peer)==14
+    locks.update(peer)
+    for tag in ('directprobe1','directbank1','returnmaps1','returncontrols1','returnfixture1','schedule_transfer2_confirm'):
+        p=R/(tag+'.json')
+        h=sha(p)
+        rec=load(p,h)
+        if tag=='directbank1':
+            assert rec['done']==peer['bank_done_json']['sha256']
+        locks[tag]=dict(utc=rec['utc'],sha256=h)
+    v.timeline(locks)
+
 def review(draft,name,test_pin):
     root=directory(draft,'draft')
     dest=directory(name,'review')
@@ -92,11 +106,13 @@ def review(draft,name,test_pin):
         assert len(rows)==book['rows'][field]
         print(field,len(rows),'columns',len(rows[0]),'panels',sorted({r['panel'] for r in rows}))
     locks=load(root/'locks.json',book['locks'])
+    schedule(locks)
     locks['draft']=dict(utc=book['utc'],sha256=sha(root/'done.json'))
     tests,=[f for f in R.glob('hostsuite*.exit') if sha(f)==test_pin]
     test=load(tests,test_pin)
     assert test['code']==0 and test['log']==sha(tests.with_suffix('.log'))
     assert test['tests']=={k:h for k,h in code.items() if k.startswith('test_') and k.endswith('.py')}
+    assert test['scripts']=={k:h for k,h in code.items() if k.endswith('.py')}
     tail=tests.with_suffix('.log').read_text()
     count=int(re.search(r'Ran (\d+) tests',tail)[1])
     assert count>=53 and tail.rstrip().endswith('OK')

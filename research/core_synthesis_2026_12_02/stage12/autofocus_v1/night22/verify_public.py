@@ -336,6 +336,11 @@ def decisions(t,arms):
     return dict(ranking=rank,alarm=alarm,location=loc,
                 overall=loc and any(rank[a]['stable'] and alarm[a] for a in rank))
 
+def timeline(locks):
+    names='S0 device22 probe bank1_request hold1_json queue1_json queue2_json queue3_json resume1_request bank_done_json resume1_json directbank1 bank S1 S2'
+    times=[locks[k]['utc'] for k in names.split()]
+    assert all(t<u for t,u in zip(times,times[1:]))
+
 def audit(files):
     assert __debug__ and set(files)==set(TEXT)|{f+'.csv' for f in TABLES}
     m=json.loads(files['manifest.json'],object_pairs_hook=unique)
@@ -344,6 +349,9 @@ def audit(files):
     assert m['files']=={f:digest(x) for f,x in files.items() if f!='manifest.json'}
     assert m['panels']==N and m['version']=='22.1' and m['holm']==2
     assert locks['S0']['sha256']==S0 and locks['S2']['sha256']==m['opening']
+    timeline(locks)
+    assert locks['bank_done_json']['sha256']=='50d1f4ef066d62679389619749714502989b6d4d19989a5fcc84254059d1bbe9'
+    assert locks['bank']['sha256']=='44d62d0a2baf8ee3127853d59d8550684941a3a1e9159802654f039838706026'
     for a,b in [('P22','S0'),('S0','LC1'),('LC1','joint'),('joint','S1'),('S1','S2'),('S2','ledger')]:
         assert locks[a]['utc']<locks[b]['utc']
     for v in locks.values():assert re.fullmatch('[0-9a-f]{64}',v['sha256']) and v['utc']>0
@@ -363,16 +371,30 @@ def audit(files):
             assert int(r['kept'])+int(r['exits'])==int(r['before'])
             assert int(r['kept'])+int(r['entries'])==int(r['after'])
             assert int(r['changed'])<=int(r['points'])
+    cases=defaultdict(int)
     for r in t['dense']:
         if r['panel']=='Synthetic' and r['paid']!='NA':
             assert int(r['submitted'])+int(r['rejected'])==int(r['cases'])==int(r['units'])
             assert 0<=int(r['normal'])<=int(r['paid'])<=2*int(r['cases'])
+            assert 0<=int(r['exact'])<=int(r['within1'])<=int(r['within2'])<=int(r['singles'])
+            if not r['scope'].endswith('/offer'):assert int(r['paid'])==2*int(r['cases'])
+            cases[r['scope'].split('/')[0]]+=int(r['cases'])
+    assert cases==dict(main=12600*84,length=240*66,position=300*66)
     for a,v,both in zip(('P21','T21'),(3,5),(63,81)):
         r,=[x for x in t['phase'] if x['arm']==a and x['scope']=='legacy/60/4/aligned']
         check(r,dict(units=42,first=v,frames=126,intersect_frames=both))
     jobs=index(t['jobs'],'arm')
     assert len(jobs)==16
     for r in jobs.values():assert int(r['completed'])+int(r['missing'])==int(r['units'])
+    native=[r for r in t['cache'] if r['panel']=='All870' and r['scope']=='native']
+    assert sum(int(r['units']) for r in native)==int(jobs['RANK',]['completed'])==870*26
+    assert sum(int(r['repeats']) for r in native)==42*22
+    for r in native:same(r['repeats'],42 if r['arm'] in ['J14',*NEW] else 0)
+    replicas=index([r for r in t['cache'] if r['scope']=='cross_device'],'arm')
+    check(replicas['bank',],dict(units=852,batches=46575,repeat=5619,images_different=0))
+    assert 0<=float(replicas['bank',]['max_abs'])<=.001
+    independent,=[r for r in t['cache'] if r['scope']=='independent']
+    check(independent,dict(units=870,inputs=852,comparisons=870*18,curves=870*6,mismatches=0))
     for r in t['cost']:
         assert int(r['requests'])==int(r['tokens'])==0
         if r['frames']!='NA':assert int(r['frames'])+int(r['padding'])==32*int(r['batches'])

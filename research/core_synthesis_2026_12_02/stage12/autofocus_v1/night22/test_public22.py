@@ -4,6 +4,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import verify_public as v
 
 class Public(unittest.TestCase):
+    def test_replica_history(self):
+        rows={k:dict(utc=i+1,sha256='a'*64) for i,k in enumerate(
+            ('S0','device22','probe','bank1_request','hold1_json','queue1_json','queue2_json',
+             'queue3_json','resume1_request','bank_done_json','resume1_json','directbank1','bank','S1','S2'))}
+        v.timeline(rows)
+        for key in ('resume1_json','S1','bank_done_json','directbank1'):
+            with self.assertRaises(AssertionError):v.timeline(dict(rows,**{key:rows['hold1_json']}))
+
     def test_link_groups(self):
         rows=[dict(group='0',units='2'),dict(group='1',units='3')]
         v.same_groups(rows,rows)
