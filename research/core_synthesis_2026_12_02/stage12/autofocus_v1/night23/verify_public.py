@@ -385,14 +385,18 @@ def locations(t, panels, samples):
 def diagnostics(t, panels):
     retrieval = index(t["retrieval"], "panel scope arm")
     contamination = index(t["contamination"], "panel scope arm")
+    reference = index(t["reference"], "panel scope arm")
+    curves = dict(XA="X23", CA="CA", X64="X64", C64="C64", SHIFT="X_SHIFT",
+                  DISJOINT="X_DISJOINT", SHUFFLE="X_SHUFFLE")
     for panel in (ALL, FULL):
         for axis in ("240A", "240B", "960A", "960B"):
             for a in ("XA", "CA", "X64", "C64", "SHIFT", "DISJOINT", "SHUFFLE"):
                 r = retrieval[panel, axis, a]
                 refs = int(r["references"])
                 check(r, units=panels[panel], queries=int(r["frames"])*15, max_error=0,
-                      references=3*int(r["supported"]), same_rate=int(r["same"])/refs if refs else None,
-                      zero_files=panels[panel]-int(r["corrected_files"]))
+                       references=3*int(r["supported"]), same_rate=int(r["same"])/refs if refs else None,
+                       corrected_files=int(reference[panel, "all", curves[a]]["changed_files"]),
+                       zero_files=panels[panel]-int(r["corrected_files"]))
                 assert sum(int(r["shift_"+str(j)]) for j in range(-14, 15)) == refs
                 assert r["shift_0"] == r["same"] and int(r["overlap"]) <= int(r["supported"])
                 assert 0 <= int(r["usable"]) <= int(r["points"])
@@ -424,6 +428,12 @@ def diagnostics(t, panels):
     for r in t["reference"]:
         check(r, before=int(r["kept"])+int(r["exits"]), after=int(r["kept"])+int(r["entries"]))
         assert int(r["changed_top"]) <= int(r["changed"]) <= int(r["points"])
+        assert 0 <= int(r["changed_files"]) <= min(panels[r["panel"]], int(r["changed"]))
+        if r["scope"] in ("all", "common_all"):
+            prefix = r["scope"][:-3]
+            parts = [reference[r["panel"], prefix + s, r["arm"]] for s in ("normal", "short", "long")]
+            for field in ("points", "before", "after", "kept", "exits", "entries", "changed", "changed_top"):
+                check(r, **{field: sum(int(p[field]) for p in parts)})
     for r in t["top"]:
         if r["scope"].startswith("pairs/"):
             assert int(r["new_cost2"])-int(r["old_cost2"]) == int(r["strict_delta2"])+int(r["tie_delta2"])
@@ -459,6 +469,45 @@ def diagnostics(t, panels):
             check(r, corrected=float(r["swap"])-float(r["seam"]))
 
 
+def pilot(t, m):
+    rows = index(t["context"], "panel scope arm")
+    summary = rows["Pilot", "decision", "G23"]
+    check(summary, units=399, primary=360, semantic=36, tuning=3)
+    check(rows["counterexample", "identical", "checks"], pairs=36, same=36)
+    submitted = 0
+    residual = 0.
+    normal = {"tail": 0, "offer": 0}
+    for (kind, scope, arm), r in rows.items():
+        if kind == "Tuning3":
+            continue
+        if scope in ("W60/A", "W60/B") and arm == "tail":
+            submitted += int(r["submitted"])
+            check(rows[kind, scope, "random"], submitted=int(r["submitted"]))
+        if kind == "clean" and arm in normal:
+            check(r, normal=int(r["windows"]))
+            normal[arm] += int(r["normal_submitted"])
+        if kind not in ("clean", "rare") and scope.endswith("/paired") and arm.endswith("/center"):
+            residual += float(r["corrected"])
+        if arm == "checks" and scope in ("240", "960"):
+            check(r, mutual=int(r["queries"]), brightness=int(r["queries"]), masked=int(r["queries"]))
+    reasons = []
+    if normal["tail"] >= normal["offer"]:
+        reasons.append("normal_submission_not_lower")
+    if not submitted:
+        reasons.append("no_submissions")
+    if residual <= 0:
+        reasons.append("no_residual_after_seam")
+    assert m["pilot"] == dict(primary=360, counter=36, tuning=3, stop=reasons)
+    check(summary, stop=int(bool(reasons)))
+    job = index(t["jobs"], "arm")[("G23",)]
+    check(job, units=18048, completed=363, missing=17685)
+    if reasons:
+        assert summary["reason"] == "+".join(reasons)
+        assert job["status"] == "TECHNICAL" and job["reason"] == "pilot_stop"
+    else:
+        assert job["status"] in ("CAPACITY_LIMITED", "INCOMPLETE")
+
+
 def audit(files):
     assert __debug__ and set(files) == FILES
     m, locks = [json.loads(files[f + ".json"], object_pairs_hook=unique) for f in ("manifest", "locks")]
@@ -475,6 +524,8 @@ def audit(files):
     for stage in ("XB", "LD"):
         assert locks["P23"]["utc"] < locks["S0"]["utc"] < locks[stage]["utc"] < locks["S1"]["utc"]
     assert locks["S1"]["utc"] < locks["S2"]["utc"] < locks["ledger"]["utc"]
+    assert locks["S0"]["utc"] < locks["G0"]["utc"] < locks["G1"]["utc"] < locks["G2"]["utc"]
+    assert locks["S2"]["utc"] < locks["G2"]["utc"]
     for stage in ("location", "witness", "alarm", "truth", "post"):
         assert locks["S2"]["utc"] < locks[stage]["utc"]
     assert locks["truth"]["utc"] < locks["post"]["utc"] and locks["location"]["utc"] < locks["witness"]["utc"]
@@ -488,6 +539,7 @@ def audit(files):
     t = {k: parse(files[k + ".csv"]) for k in TABLES}
     assert m["rows"] == {k: len(v) for k, v in t.items()}
     diagnostics(t, panels)
+    pilot(t, m)
     local = locations(t, panels, {p: counts(g, panels[p]) for (p,), g in group(
         [r for r in t["clusters"] if r["panel"] in panels and r["arm"] == "J14"
          and r["reference"] == "absolute" and r["metric"] == V], "panel").items()})
