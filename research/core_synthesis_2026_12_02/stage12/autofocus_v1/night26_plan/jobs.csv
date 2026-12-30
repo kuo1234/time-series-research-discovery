@@ -1,0 +1,12 @@
+job,requires,machine,scope,priority,deliver
+P26,S0,CPU,All870,0,regression+original_receipts+support_masks
+B26,P26,CPU,All870,0,W_RX+W_SET+W_SPLIT+J14+M2+O+four_pools_S2
+H26,B26,isolated_CPU,All870,1,long_file_x_event_bins+error_ledger
+C26,B26,isolated_CPU,All870,1,16_coalitions_x_7_scopes+64_length_coalitions+controls
+R26,B26,CPU,All870,1,L+S+J+controls_S2
+D26,B26,CPU,All870,1,regions+quota+anchors_S2
+G26S,S0,GPU,synthetic,2,geometry+paired_synthetic+timing
+G26F,D26+G26S_pass,GPU,All870,2,phase_pairs+equal_cost_proposals_S2
+E26,R26+D26,isolated_CPU,All870,1,native+paired+events+alarms+capacity
+E26G,G26F,isolated_CPU,All870,2,added_supply+realized_swaps
+Z26,all_statuses,CPU,public,3,privacy+release+download_verify
