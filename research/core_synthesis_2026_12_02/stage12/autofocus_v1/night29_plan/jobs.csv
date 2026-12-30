@@ -1,0 +1,11 @@
+job,after,device,priority,outputs
+BASE29,S0,CPU,0,locks and 42 alignment then 828
+P29,BASE29+old_S2,isolated_CPU,0,oracle factorial and old replay
+F29,BASE29,CPU,0,independent visual field and controls
+B29,BASE29,CPU,0,bilateral bounds and background checks
+S29,BASE29,CPU,0,singleton supply and in-cell swaps
+R29,own_blind_parent,CPU,0,four independent curves and controls
+A29,S29+B29,CPU,1,alarm copies and location budgets
+G29,BASE29,cache_or_GPU,1,all-layer representation probes
+E29,each_S2,isolated_CPU,0,native metrics uncertainty and tradeoffs
+Z29,all_statuses,CPU,1,privacy and verification
