@@ -1,0 +1,74 @@
+ZIP ea5a7938ad4ce8efbe1f7835df09ce5dbe7f7352e36400227366f06b023dadf9 tables 18 rows 13111
+22 native triples, three partitions, 15 x 42 checks. Best new 0.708451872
+vs W_RX: arm, delta, official lo hi, replayed public lo hi, public worst drop1/2
+J -0.003076692 -0.012986428 +0.001630177 -0.013327587 +0.001763623 -0.004787642 -0.007287534
+J_KEEP -0.003216493 -0.013007293 +0.001311782 -0.013313838 +0.001397658 -0.004796753 -0.007289934
+L -0.007046183 -0.024824071 -0.001031324 -0.025317365 -0.001083153 -0.010033027 -0.016652203
+RES_RX +0.003201521 -0.004220057 +0.010742595 -0.004180949 +0.010621081 -0.001828938 -0.003065739
+S +0.001069546 -0.001793782 +0.006248840 -0.001785844 +0.006217515 -0.000652615 -0.001010563
+WIDE_RX +0.001446040 -0.000190516 +0.003578885 -0.000186938 +0.003557743 +0.000036507 -0.000071846
+gap sum 4.132195346, long-only required >0.030608854
+POST HOC group ceilings All_longfile/Other735 0.708451872 ['RES,RES_RX', 'RES_RX']
+POST HOC group ceilings All_960valid/All_960absent 0.708491263 ['RES,RES_RX', 'J,J_SPLIT,S,S_SPLIT']
+POST HOC group ceilings All_longfile/other_valid/All_960absent 0.708491263 ['RES,RES_RX', 'RES,RES_RX', 'J,J_SPLIT,S,S_SPLIT']
+POST HOC group ceilings All_long/All_short/All_mixed 0.711497592 ['RES', 'S', 'RX']
+LABEL DIAGNOSTIC ('RES', 'S', 'S') 0.710866817 0.600460181 0.640295602 margin over .71 in sum 0.754130415
+LABEL DIAGNOSTIC ('RES', 'S', 'RX') 0.711497592 0.601601112 0.640889322 margin over .71 in sum 1.302904678
+S largest public block / net 153.23%
+RES_RX largest public block / net 142.16%
+WIDE_RX largest public block / net 98.14%
+Games rederived from permutations: 68
+A phi (All,135,735) +0.11990949 +0.20557016 +0.10417590
+B phi (All,135,735) +0.06361127 +0.13820574 +0.04991024
+C phi (All,135,735) -0.01749784 -0.03233026 -0.01477352
+D phi (All,135,735) +0.02049935 +0.05779588 +0.01364897
+1 phi (All,135,735) +0.04755181 -0.02451639 +0.06078882
+  shares of signed total (YAHOO, UCR, 135) 85.417% -8.320% -8.000%
+2-15 phi (All,135,735) +0.01218499 +0.01505790 +0.01165731
+  shares of signed total (YAHOO, UCR, 135) 6.737% 8.387% 19.176%
+16-60 phi (All,135,735) +0.01797958 +0.03727952 +0.01443469
+  shares of signed total (YAHOO, UCR, 135) 6.859% 22.147% 32.174%
+61-240 phi (All,135,735) +0.04603413 +0.11363403 +0.03361782
+  shares of signed total (YAHOO, UCR, 135) 1.033% 43.700% 38.304%
+241-960 phi (All,135,735) +0.05014199 +0.19567121 +0.02341213
+  shares of signed total (YAHOO, UCR, 135) 0.000% 57.527% 60.554%
+961+ phi (All,135,735) +0.01262978 +0.03211525 +0.00905082
+  shares of signed total (YAHOO, UCR, 135) 0.000% 19.362% 39.458%
+1 within-bin A/B/C/D +0.05607782 +0.00000000 -0.01072758 +0.00169331
+2-15 within-bin A/B/C/D +0.00998765 +0.00340397 -0.00353765 +0.00177530
+16-60 within-bin A/B/C/D +0.01035883 +0.00539064 -0.00184215 +0.00426016
+61-240 within-bin A/B/C/D +0.02098300 +0.01931605 -0.00124863 +0.00719535
+241-960 within-bin A/B/C/D +0.01846262 +0.02753472 -0.00004956 +0.00422350
+961+ within-bin A/B/C/D +0.00183666 +0.00907472 +0.00020481 +0.00140971
+common matched diagnostic gap after all four -0.03558371
+strict matched diagnostic gap after all four -0.01769674
+Events checked across 5 arms x 6 lists x 6 bins x 3 file lengths
+1 all_n/all_miss 26763 26014 135 n/miss/partial/selected/true 6 2 0 4 6
+2-15 all_n/all_miss 4302 3457 135 n/miss/partial/selected/true 262 84 34 690 1267
+16-60 all_n/all_miss 412 114 135 n/miss/partial/selected/true 190 88 37 1906 4514
+61-240 all_n/all_miss 2201 1453 135 n/miss/partial/selected/true 1926 1403 494 22278 263155
+241-960 all_n/all_miss 739 338 135 n/miss/partial/selected/true 637 320 303 32595 243495
+961+ all_n/all_miss 137 13 135 n/miss/partial/selected/true 36 11 25 16971 107363
+135 L new/lost, delta selected true 32 53 862
+135 S new/lost, delta selected true 65 13 1069
+135 J new/lost, delta selected true 37 23 910
+axis 0 empty runs %, far share of selected normals % 17.80 7.03
+axis 1 empty runs %, far share of selected normals % 34.73 49.74
+axis 2 empty runs %, far share of selected normals % 81.48 91.87
+Checked aggregate alarms 18 arms x 6 cells, not per-file equal payment
+real one net / normal delta / decline / duplicate / normal runs 360 -513 196 116267 21591
+real two net / normal delta / decline / duplicate / normal runs 369 -676 211 116421 23934
+real two_one net / normal delta / decline / duplicate / normal runs 9 -163 124 116421 23934
+shift one net / normal delta / decline / duplicate / normal runs 223 -262 165 116161 19801
+shift two net / normal delta / decline / duplicate / normal runs 224 -283 177 116181 21132
+shift two_one net / normal delta / decline / duplicate / normal runs 1 -21 89 116181 21132
+pair one net / normal delta / decline / duplicate / normal runs 6 -6 1 116114 13662
+pair two net / normal delta / decline / duplicate / normal runs 6 -6 1 116114 13662
+pair two_one net / normal delta / decline / duplicate / normal runs 0 0 0 116114 13662
+width 15 exchanges 1624 new exact 212 105 4
+width 30 exchanges 1623 new exact 194 105 7
+width 60 exchanges 1630 new exact 122 105 10
+W30 All870 units proposals new_exact entered gain1 lost1 normal_delta decline 870 3430 194 1623 28 8 92 181
+W30 gap units proposals new_exact entered gain1 lost1 normal_delta decline 157 626 194 124 28 8 -29 2
+W30 outside gap (post hoc) units proposals new_exact entered gain1 lost1 normal_delta decline 713 2804 0 1499 0 0 121 179
+PASS: published aggregates only. Private 23-source draws and raw predictions not replayed.
