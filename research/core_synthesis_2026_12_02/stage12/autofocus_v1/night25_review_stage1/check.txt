@@ -1,0 +1,57 @@
+s12-vit-night24-dd9d5ccb d60cd20f5ff1e74bc443908d2fede9e54d243f42ea900e6b15d949fb2c2eef7a
+s12-vit-night24-6331c0d9 89b595503010cd56bdf4efc54dc6ff5092929feb6b77e923dbe37a9175d43e07
+N24 shared 21 CSV byte-identical, changed ['cost.csv', 'gpu.csv', 'jobs.csv']
+Checked 1517 VUS means and 40 public 20-block paired intervals
+Uncached checks reported 1722 max 3.3306690738754696e-16
+PATH_SET delta/head/middle/tail/Holm3 -0.056753812 -0.000556991 -0.057609635 0.001412814 0.050694931
+  2% points normal gained/lost/net 251546 209362 42184
+  2% points long gained/lost/net 15399 55975 -40576
+  2% events long gained/lost/net 475 126 349
+  2% events single gained/lost/net 427 304 123
+STATE_SET delta/head/middle/tail/Holm3 -0.009471431 -8.5e-06 -0.010134936 0.000672005 0.086491351
+  2% points normal gained/lost/net 90495 69489 21006
+  2% points long gained/lost/net 6380 25978 -19598
+  2% events long gained/lost/net 13 82 -69
+  2% events single gained/lost/net 6 13 -7
+JOINT_SET delta/head/middle/tail/Holm3 -0.060623916 -0.000541466 -0.061844432 0.001761981 0.050694931
+  2% points normal gained/lost/net 271381 220376 51005
+  2% points long gained/lost/net 17213 66537 -49324
+  2% events long gained/lost/net 419 137 282
+  2% events single gained/lost/net 443 311 132
+s12-vit-night25-image-y-df67a006 66942e55fa4b0cb9cf7b8565a8099d0061ee8504194f76909f7d2f25bf9ecfc1
+New472 J14 VUS/AP/StdF1 [0.64658099 0.54571275 0.5945677 ] delta [0. 0. 0.]
+New472 VERT VUS/AP/StdF1 [0.68749268 0.5444871  0.59683766] delta [ 0.04091169 -0.00122566  0.00226996]
+New472 VERT_COUNT VUS/AP/StdF1 [0.6879866  0.54459405 0.59690884] delta [ 0.04140562 -0.00111871  0.00234114]
+Tuning48 J14 VUS/AP/StdF1 [0.68115846 0.64512376 0.66106973] delta [0. 0. 0.]
+Tuning48 VERT VUS/AP/StdF1 [0.71901651 0.63261938 0.66196884] delta [ 0.03785806 -0.01250438  0.00089912]
+Tuning48 VERT_COUNT VUS/AP/StdF1 [0.71864724 0.6320548  0.66196884] delta [ 0.03748879 -0.01306895  0.00089912]
+All except U350 J14 VUS/AP/StdF1 [0.64977275 0.55488916 0.60070635] delta [0. 0. 0.]
+All except U350 VERT VUS/AP/StdF1 [0.69040257 0.55262238 0.60284977] delta [ 0.04062982 -0.00226677  0.00214342]
+All except U350 VERT_COUNT VUS/AP/StdF1 [0.69081682 0.55266735 0.60291438] delta [ 0.04104406 -0.00222181  0.00220803]
+VERT All870 0.700837982 0.592733559 0.634325006 margin 0.000837982
+  gains vs J14 at 125/250/500/1000/all [0.05001268 0.03293086 0.01996436 0.01135005 0.00533798] difference-in-differences 0.027592871
+  double replacements, net normal 63266 -3960
+  half replacements, net normal 20686 -1452
+  Bi/0.1 author/normal/empty/points delta -0.034732414 699556 1001 707038
+  Bi/boxes_points author/normal/empty/points delta -0.001622841 3770 32 0
+  Bi/points author/normal/empty/points delta -0.024263163 18886 121 0
+  CAP240/0.1 author/normal/empty/points delta -0.051131196 1117736 1871 1152132
+  CAP240/boxes_points author/normal/empty/points delta -0.00112075 3288 25 0
+  CAP240/points author/normal/empty/points delta -0.017500159 20404 -183 0
+  loss file counts [199, 322, 232, 164, 63, 79, 511]
+VERT_COUNT All870 0.701055358 0.592676313 0.634363623 margin 0.001055358
+  gains vs J14 at 125/250/500/1000/all [0.05035319 0.03314823 0.02009559 0.01148226 0.00530657] difference-in-differences 0.027841662
+  double replacements, net normal 63266 -3960
+  half replacements, net normal 20686 -1452
+  Bi/0.1 author/normal/empty/points delta -0.034732414 699556 1001 707038
+  Bi/boxes_points author/normal/empty/points delta -0.001622841 3770 32 0
+  Bi/points author/normal/empty/points delta -0.024263163 18886 121 0
+  CAP240/0.1 author/normal/empty/points delta -0.051131196 1117736 1871 1152132
+  CAP240/boxes_points author/normal/empty/points delta -0.00112075 3288 25 0
+  CAP240/points author/normal/empty/points delta -0.017500159 20404 -183 0
+  loss file counts [199, 322, 234, 164, 63, 79, 512]
+All 6 reported aggregate alarm rows identical. Not proof of identical masks.
+From comments, not sealed tables:
+  REVIEW5 empty recall, true suppression, precision 0.18745874587458747 0.12424547283702213 0.5348399246704332
+  CACHE5 empty recall, true suppression, precision 0.036303630363036306 0.004527162977867203 0.859375
+  LINK arithmetic fraction of VERT gain 0.9846063044387228
