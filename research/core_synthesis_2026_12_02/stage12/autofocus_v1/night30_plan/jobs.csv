@@ -1,0 +1,17 @@
+job,stage,after,where,input,output,if_blocked
+BASE30,S0,none,host,versioned_cache_receipts,locks_and_limits,stop_affected_only
+BASE30,PROBE,S0,cpu,42_technical_then_828,baseline_and_grid_ledger,record_coverage
+P30,EVENT,PROBE,isolated_cpu,49_masks_and_private_keys,overlap_and_counts,partial_no_bounds_claim
+D30,SEATS,PROBE,blind_cpu,e_q60_u,four_seats_and_controls,do_not_infer_layers
+L30,INSIDE,PROBE,blind_cpu,e_f240_f60_f960,segments_and_mechanism,run_L240_if_possible
+R30,LOCK,PROBE,blind_cpu,six_lists_peaks_and_locks,baseline_geometry,no_rank_claim
+R30,D,LOCK+SEATS,blind_cpu,D_SPLIT_and_WIDE_RX,R_D,missing_p_one
+R30,L,LOCK+INSIDE,blind_cpu,L_MAIN_and_WIDE_RX,R_L,missing_p_one
+R30,DL,D+L,blind_cpu,both_frozen_requests,R_DL_and_payment,keep_single_arms
+R30,BOUND,DL,isolated_cpu,legal_transactions,feasibility_and_bounds,retain_gaps
+Z30,HISTORY,PROBE,isolated_cpu,G26F_existing_replies,historical_opportunity,no_new_real_gpu
+E30,CPU,S2_per_arm,isolated_cpu,all_sealed_CPU_outputs,native_stats_alerts_and_cpu_zip,report_incomplete
+L30,NEG,CPU+S0_budget,optional_gpu,missing_visual_controls,matched_normal_counterexamples,do_not_claim_specificity
+Z30,SYN,CPU+HISTORY_gate,conditional_gpu,matched_synthetic_W60,phase_and_context_controls,no_new_real_gpu
+Z30,LOCAL,SYN_gate,conditional_gpu,original_blind_centers,ODD_EVEN_PAIR,report_skipped
+E30,FINAL,LOCAL_or_NEG,isolated_cpu,verified_addendum,linked_gpu_zip_or_combined,keep_cpu_package
