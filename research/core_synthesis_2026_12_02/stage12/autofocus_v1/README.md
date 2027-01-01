@@ -4,6 +4,12 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
+## NIGHT33 原機接手
+
+[唯一工單](night33_plan/README.md) · [33 項派工](night33_plan/jobs.csv) · [歷史核對與長短共存](night33_plan/NEST.md) · [圖數及放行](night33_plan/RETURN.md) · [計畫 ZIP](night33_plan.zip) · [SHA-256](night33_plan.zip.sha256) · [NIGHT32 正式結果與更正](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8282554122)
+
+真實 U350 先行。MIX、INTRA_ONLY、NEST 與 SHIFT_CHILD 共用同一批 W240 三層特徵。共存分支可獨立晉級，不買小窗。另按事件選 W90／120／180，高信心才讀 W60。通過的分支才補 520。尚無 NIGHT33 真實得分。
+
 ## ViT 並行研究
 
 - [第二批完整結果](vit_parallel2/README.md) · [詳細外審](vit_parallel2_review_20261225/README.md) · [封存核對程式](vit_parallel2_review_20261225/audit.py)。維持 M2-P0。W2_L4 的 U350 原生 VUS-PR 為 .682104，對 M2 的來源配對區間仍跨零。
