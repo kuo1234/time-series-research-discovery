@@ -4,11 +4,17 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
-## NIGHT35 原機接手
+## NIGHT37 原機接手
 
-[唯一工單](night35_plan/README.md) · [21 項平行派工](night35_plan/jobs.csv)
+[唯一工單](night37_plan/README.md) · [29 項平行派工](night37_plan/jobs.csv)
 
-保留 RES_RX，短件、長段與降分專家獨立驗證後再融合。先跑真實 U350，通過才補其餘 520 檔。程式由原機撰寫，已授權本地追加研究。
+保留 RES_RX。主線 B′ 用獨立左右 CLIP 圖驗證中央正常形態是否隨情境改變。平行查 A′ 多起點修訂、PULSE 適用範圍與方向、段內定位、選段及退榜風險。由原機實作，已授權本地依結果追加研究。
+
+## NIGHT35、36 已結案
+
+[N35 原工單](night35_plan/README.md) · [21 項派工](night35_plan/jobs.csv) · [N35 結果](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8298965091) · [N36 原機自主研究](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8300131095)
+
+N35 三項融合止於 U350。N36 的 TAIL、BRIDGE 進入 All870，均未通過跨來源驗收。兩輪維持原系統，新增圖片 0。
 
 ## NIGHT34 已結案
 
