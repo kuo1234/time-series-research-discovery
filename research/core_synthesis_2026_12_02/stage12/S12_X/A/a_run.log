@@ -1,0 +1,160 @@
+15:49:00 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 A0 240 60 20 pcw 0.6s knn 0.2s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+15:49:00 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 W240_Srel 240 39 32 pcw 0.4s knn 0.0s {}
+15:49:00 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 W240_S240 240 240 6 pcw 0.2s knn 0.0s {}
+15:49:02 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C15_S60 156 60 23 pcw 0.4s knn 0.0s {}
+15:49:02 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C15_Srel 156 39 34 pcw 0.5s knn 0.0s {}
+15:49:02 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C15_ALN 156 156 10 pcw 0.1s knn 0.0s {}
+15:49:03 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C15_S60_PER1 156 60 22 pcw 0.3s knn 0.0s {}
+15:49:03 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C15_UNION 156 39 42 pcw 0.5s knn 0.1s {}
+15:49:05 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C7.5_S60 312 60 20 pcw 0.4s knn 0.0s {}
+15:49:05 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C7.5_Srel 312 39 30 pcw 0.4s knn 0.0s {}
+15:49:05 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C7.5_SW4 312 78 16 pcw 0.2s knn 0.0s {}
+15:49:06 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C7.5_ALN 312 312 6 pcw 0.2s knn 0.0s {}
+15:49:07 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C5_S60 468 60 17 pcw 0.3s knn 0.0s {}
+15:49:07 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C5_Srel 468 39 26 pcw 0.4s knn 0.0s {}
+15:49:07 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C5_SW4 468 117 10 pcw 0.1s knn 0.0s {}
+15:49:08 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C5_ALN 468 468 4 pcw 0.1s knn 0.0s {}
+15:49:08 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C3_S60 780 60 12 pcw 0.2s knn 0.0s {}
+15:49:09 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C3_Srel 780 39 18 pcw 0.3s knn 0.0s {}
+15:49:09 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C3_SW4 780 195 5 pcw 0.1s knn 0.0s {}
+15:49:09 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C3_ALN 780 780 3 pcw 0.1s knn 0.0s {}
+15:49:13 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C60_Srel 39 39 37 pcw 0.5s knn 0.0s {}
+15:49:15 TSBADU::797_YAHOO_id_247_Synthetic_tr_50 C60_SW4 39 10 140 pcw 1.2s knn 0.5s {}
+15:49:16 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 A0 240 60 20 pcw 0.2s knn 0.0s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+15:49:17 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 W240_Srel 240 29 42 pcw 0.5s knn 0.1s {}
+15:49:17 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 W240_S240 240 240 6 pcw 0.1s knn 0.0s {}
+15:49:19 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C15_S60 117 60 23 pcw 0.3s knn 0.0s {}
+15:49:19 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C15_Srel 117 29 46 pcw 0.4s knn 0.1s {}
+15:49:19 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C15_ALN 117 117 13 pcw 0.3s knn 0.0s {}
+15:49:20 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C15_S60_PER1 117 60 22 pcw 0.3s knn 0.0s {}
+15:49:20 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C15_UNION 117 29 57 pcw 0.5s knn 0.2s {}
+15:49:22 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C7.5_S60 234 60 21 pcw 0.3s knn 0.0s {}
+15:49:23 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C7.5_Srel 234 29 42 pcw 0.5s knn 0.1s {}
+15:49:23 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C7.5_SW4 234 58 22 pcw 0.2s knn 0.0s {}
+15:49:23 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C7.5_ALN 234 234 7 pcw 0.2s knn 0.0s {}
+15:49:25 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C5_S60 351 60 19 pcw 0.3s knn 0.0s {}
+15:49:25 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C5_Srel 351 29 38 pcw 0.3s knn 0.1s {}
+15:49:26 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C5_SW4 351 88 14 pcw 0.3s knn 0.0s {}
+15:49:26 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C5_ALN 351 351 5 pcw 0.1s knn 0.0s {}
+15:49:27 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C3_S60 585 60 15 pcw 0.2s knn 0.0s {}
+15:49:28 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C3_Srel 585 29 30 pcw 0.4s knn 0.0s {}
+15:49:28 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C3_SW4 585 146 7 pcw 0.2s knn 0.0s {}
+15:49:28 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C3_ALN 585 585 4 pcw 0.2s knn 0.0s {}
+15:49:33 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C60_Srel 29 29 49 pcw 0.6s knn 0.1s {}
+15:49:36 TSBADU::806_YAHOO_id_256_Synthetic_tr_50 C60_SW4 29 7 200 pcw 1.7s knn 1.2s {}
+15:49:43 UCR2021::134_UCR_Anomaly_InternalBleedin A0 240 60 123 pcw 1.0s knn 0.5s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+15:49:44 UCR2021::134_UCR_Anomaly_InternalBleedin W240_Srel 240 43 173 pcw 0.9s knn 0.6s {}
+15:49:45 UCR2021::134_UCR_Anomaly_InternalBleedin W240_S240 240 240 32 pcw 0.2s knn 0.0s {}
+15:49:50 UCR2021::134_UCR_Anomaly_InternalBleedin C15_S60 173 60 125 pcw 0.7s knn 0.3s {}
+15:49:52 UCR2021::134_UCR_Anomaly_InternalBleedin C15_Srel 173 43 174 pcw 0.9s knn 0.6s {}
+15:49:52 UCR2021::134_UCR_Anomaly_InternalBleedin C15_ALN 173 173 45 pcw 0.4s knn 0.0s {}
+15:49:53 UCR2021::134_UCR_Anomaly_InternalBleedin C15_S60_PER1 173 60 124 pcw 0.7s knn 0.3s {}
+15:49:55 UCR2021::134_UCR_Anomaly_InternalBleedin C15_UNION 173 43 216 pcw 1.1s knn 0.9s {}
+15:50:00 UCR2021::134_UCR_Anomaly_InternalBleedin C7.5_S60 346 60 122 pcw 0.7s knn 0.3s {}
+15:50:01 UCR2021::134_UCR_Anomaly_InternalBleedin C7.5_Srel 346 43 170 pcw 0.9s knn 0.5s {}
+15:50:02 UCR2021::134_UCR_Anomaly_InternalBleedin C7.5_SW4 346 86 86 pcw 0.5s knn 0.2s {}
+15:50:02 UCR2021::134_UCR_Anomaly_InternalBleedin C7.5_ALN 346 346 23 pcw 0.2s knn 0.0s {}
+15:50:07 UCR2021::134_UCR_Anomaly_InternalBleedin C5_S60 519 60 120 pcw 0.6s knn 0.3s {}
+15:50:09 UCR2021::134_UCR_Anomaly_InternalBleedin C5_Srel 519 43 166 pcw 0.9s knn 0.5s {}
+15:50:09 UCR2021::134_UCR_Anomaly_InternalBleedin C5_SW4 519 130 56 pcw 0.3s knn 0.1s {}
+15:50:09 UCR2021::134_UCR_Anomaly_InternalBleedin C5_ALN 519 519 16 pcw 0.2s knn 0.0s {}
+15:50:15 UCR2021::134_UCR_Anomaly_InternalBleedin C3_S60 865 60 114 pcw 0.6s knn 0.3s {}
+15:50:16 UCR2021::134_UCR_Anomaly_InternalBleedin C3_Srel 865 43 158 pcw 0.8s knn 0.4s {}
+15:50:16 UCR2021::134_UCR_Anomaly_InternalBleedin C3_SW4 865 216 33 pcw 0.2s knn 0.0s {}
+15:50:16 UCR2021::134_UCR_Anomaly_InternalBleedin C3_ALN 865 865 10 pcw 0.1s knn 0.0s {}
+15:50:29 UCR2021::134_UCR_Anomaly_InternalBleedin C60_Srel 43 43 177 pcw 0.9s knn 0.6s {}
+15:50:41 UCR2021::134_UCR_Anomaly_InternalBleedin C60_SW4 43 11 689 pcw 3.6s knn 8.3s {}
+15:50:58 TSBADU::496_UCR_id_194_Environment_tr_20 A0 240 60 133 pcw 0.7s knn 0.3s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+15:51:40 TSBADU::496_UCR_id_194_Environment_tr_20 W240_Srel 240 6 1325 pcw 6.3s knn 35.2s {}
+15:51:40 TSBADU::496_UCR_id_194_Environment_tr_20 W240_S240 240 240 35 pcw 0.3s knn 0.0s {}
+15:52:47 TSBADU::496_UCR_id_194_Environment_tr_20 C15_Srel 24 6 1361 pcw 7.2s knn 37.7s {}
+15:52:51 TSBADU::496_UCR_id_194_Environment_tr_20 C15_ALN 24 24 342 pcw 1.8s knn 2.1s {}
+15:53:50 TSBADU::496_UCR_id_194_Environment_tr_20 C15_UNION 24 6 1701 pcw 8.3s knn 51.6s {}
+15:54:53 TSBADU::496_UCR_id_194_Environment_tr_20 C7.5_Srel 48 6 1357 pcw 6.7s knn 37.2s {}
+15:55:05 TSBADU::496_UCR_id_194_Environment_tr_20 C7.5_SW4 48 12 679 pcw 3.4s knn 8.0s {}
+15:55:06 TSBADU::496_UCR_id_194_Environment_tr_20 C7.5_ALN 48 48 172 pcw 0.9s knn 0.5s {}
+15:55:26 TSBADU::496_UCR_id_194_Environment_tr_20 C5_S60 72 60 137 pcw 0.7s knn 0.3s {}
+15:56:09 TSBADU::496_UCR_id_194_Environment_tr_20 C5_Srel 72 6 1353 pcw 6.5s knn 37.0s {}
+15:56:15 TSBADU::496_UCR_id_194_Environment_tr_20 C5_SW4 72 18 452 pcw 2.3s knn 3.6s {}
+15:56:16 TSBADU::496_UCR_id_194_Environment_tr_20 C5_ALN 72 72 115 pcw 0.7s knn 0.3s {}
+15:56:37 TSBADU::496_UCR_id_194_Environment_tr_20 C3_S60 120 60 136 pcw 0.7s knn 0.4s {}
+15:57:21 TSBADU::496_UCR_id_194_Environment_tr_20 C3_Srel 120 6 1345 pcw 6.5s knn 36.5s {}
+15:57:23 TSBADU::496_UCR_id_194_Environment_tr_20 C3_SW4 120 30 270 pcw 1.4s knn 1.3s {}
+15:57:24 TSBADU::496_UCR_id_194_Environment_tr_20 C3_ALN 120 120 70 pcw 0.4s knn 0.1s {}
+15:59:00 TSBADU::496_UCR_id_194_Environment_tr_20 C60_Srel 8 6 1364 pcw 7.5s knn 37.5s {}
+16:01:40 TSBADU::496_UCR_id_194_Environment_tr_20 C60_SW4 8 2 4089 pcw 20.4s knn 139.5s {}
+16:01:58 TSBADU::387_UCR_id_85_Environment_tr_204 A0 240 60 133 pcw 0.7s knn 0.3s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+16:02:42 TSBADU::387_UCR_id_85_Environment_tr_204 W240_Srel 240 6 1325 pcw 6.4s knn 37.2s {}
+16:02:42 TSBADU::387_UCR_id_85_Environment_tr_204 W240_S240 240 240 35 pcw 0.3s knn 0.0s {}
+16:04:48 TSBADU::387_UCR_id_85_Environment_tr_204 C15_Srel 24 6 1361 pcw 11.7s knn 88.1s {}
+16:04:58 TSBADU::387_UCR_id_85_Environment_tr_204 C15_ALN 24 24 342 pcw 5.2s knn 5.5s {}
+16:07:36 TSBADU::387_UCR_id_85_Environment_tr_204 C15_UNION 24 6 1701 pcw 21.2s knn 136.8s {}
+16:10:13 TSBADU::387_UCR_id_85_Environment_tr_204 C7.5_Srel 48 6 1357 pcw 18.7s knn 99.0s {}
+16:10:43 TSBADU::387_UCR_id_85_Environment_tr_204 C7.5_SW4 48 12 679 pcw 8.9s knn 21.2s {}
+16:10:46 TSBADU::387_UCR_id_85_Environment_tr_204 C7.5_ALN 48 48 172 pcw 2.8s knn 1.0s {}
+16:11:28 TSBADU::387_UCR_id_85_Environment_tr_204 C5_S60 72 60 137 pcw 1.7s knn 1.1s {}
+16:13:21 TSBADU::387_UCR_id_85_Environment_tr_204 C5_Srel 72 6 1353 pcw 19.0s knn 93.5s {}
+16:13:34 TSBADU::387_UCR_id_85_Environment_tr_204 C5_SW4 72 18 452 pcw 6.5s knn 7.0s {}
+16:13:35 TSBADU::387_UCR_id_85_Environment_tr_204 C5_ALN 72 72 115 pcw 0.7s knn 0.2s {}
+16:14:02 TSBADU::387_UCR_id_85_Environment_tr_204 C3_S60 120 60 136 pcw 1.8s knn 0.5s {}
+16:15:09 TSBADU::387_UCR_id_85_Environment_tr_204 C3_Srel 120 6 1345 pcw 10.6s knn 56.1s {}
+16:15:13 TSBADU::387_UCR_id_85_Environment_tr_204 C3_SW4 120 30 270 pcw 2.1s knn 2.1s {}
+16:15:14 TSBADU::387_UCR_id_85_Environment_tr_204 C3_ALN 120 120 70 pcw 0.7s knn 0.1s {}
+16:16:59 TSBADU::387_UCR_id_85_Environment_tr_204 C60_Srel 8 6 1364 pcw 6.0s knn 38.1s {}
+16:19:25 TSBADU::387_UCR_id_85_Environment_tr_204 C60_SW4 8 2 4089 pcw 18.7s knn 126.9s {}
+16:19:32 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF A0 240 60 185 pcw 0.9s knn 0.6s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+16:19:38 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF W240_Srel 240 24 464 pcw 2.1s knn 3.6s {}
+16:19:39 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF W240_S240 240 240 48 pcw 0.5s knn 0.0s {}
+16:19:48 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C15_S60 98 60 189 pcw 0.9s knn 0.6s {}
+16:19:54 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C15_Srel 98 24 470 pcw 2.2s knn 3.6s {}
+16:19:55 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C15_ALN 98 98 116 pcw 0.6s knn 0.3s {}
+16:19:56 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C15_S60_PER1 98 60 188 pcw 0.9s knn 0.6s {}
+16:20:04 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C15_UNION 98 24 574 pcw 2.5s knn 5.6s {}
+16:20:15 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C7.5_S60 196 60 187 pcw 0.9s knn 0.6s {}
+16:20:21 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C7.5_Srel 196 24 466 pcw 2.1s knn 3.7s {}
+16:20:23 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C7.5_SW4 196 49 229 pcw 1.1s knn 0.9s {}
+16:20:23 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C7.5_ALN 196 196 59 pcw 0.3s knn 0.1s {}
+16:20:33 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C5_S60 294 60 185 pcw 0.9s knn 0.6s {}
+16:20:38 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C5_Srel 294 24 461 pcw 2.0s knn 3.6s {}
+16:20:39 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C5_SW4 294 74 151 pcw 0.8s knn 0.4s {}
+16:20:40 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C5_ALN 294 294 40 pcw 0.3s knn 0.0s {}
+16:20:49 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C3_S60 490 60 182 pcw 0.9s knn 0.6s {}
+16:20:55 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C3_Srel 490 24 453 pcw 2.1s knn 3.4s {}
+16:20:55 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C3_SW4 490 122 90 pcw 0.5s knn 0.2s {}
+16:20:55 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C3_ALN 490 490 24 pcw 0.2s knn 0.0s {}
+16:21:22 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C60_Srel 24 24 473 pcw 2.1s knn 3.7s {}
+16:22:29 UCR2021::048_UCR_Anomaly_DISTORTEDTkeepF C60_SW4 24 6 1886 pcw 8.2s knn 58.7s {}
+16:22:35 TSBADU::419_UCR_id_117_Facility_tr_3000_ A0 240 60 197 pcw 0.9s knn 0.7s {'b0_store_err': 0.0, 'explicit_vs_official_covered_maxdiff': 0.0}
+16:22:37 TSBADU::419_UCR_id_117_Facility_tr_3000_ W240_Srel 240 54 219 pcw 1.0s knn 0.8s {}
+16:22:37 TSBADU::419_UCR_id_117_Facility_tr_3000_ W240_S240 240 240 50 pcw 0.3s knn 0.1s {}
+16:22:44 TSBADU::419_UCR_id_117_Facility_tr_3000_ C15_S60 217 60 198 pcw 0.9s knn 0.7s {}
+16:22:46 TSBADU::419_UCR_id_117_Facility_tr_3000_ C15_Srel 217 54 220 pcw 1.0s knn 0.9s {}
+16:22:46 TSBADU::419_UCR_id_117_Facility_tr_3000_ C15_ALN 217 217 56 pcw 0.3s knn 0.1s {}
+16:22:48 TSBADU::419_UCR_id_117_Facility_tr_3000_ C15_S60_PER1 217 60 197 pcw 0.9s knn 0.7s {}
+16:22:50 TSBADU::419_UCR_id_117_Facility_tr_3000_ C15_UNION 217 54 273 pcw 1.2s knn 1.2s {}
+16:22:57 TSBADU::419_UCR_id_117_Facility_tr_3000_ C7.5_S60 434 60 194 pcw 0.9s knn 0.7s {}
+16:22:59 TSBADU::419_UCR_id_117_Facility_tr_3000_ C7.5_Srel 434 54 216 pcw 1.0s knn 0.9s {}
+16:22:59 TSBADU::419_UCR_id_117_Facility_tr_3000_ C7.5_SW4 434 108 109 pcw 0.6s knn 0.2s {}
+16:23:00 TSBADU::419_UCR_id_117_Facility_tr_3000_ C7.5_ALN 434 434 29 pcw 0.2s knn 0.0s {}
+16:23:06 TSBADU::419_UCR_id_117_Facility_tr_3000_ C5_S60 651 60 191 pcw 0.9s knn 0.7s {}
+16:23:08 TSBADU::419_UCR_id_117_Facility_tr_3000_ C5_Srel 651 54 212 pcw 1.1s knn 1.0s {}
+16:23:09 TSBADU::419_UCR_id_117_Facility_tr_3000_ C5_SW4 651 163 71 pcw 0.4s knn 0.1s {}
+16:23:09 TSBADU::419_UCR_id_117_Facility_tr_3000_ C5_ALN 651 651 20 pcw 0.2s knn 0.0s {}
+16:23:15 TSBADU::419_UCR_id_117_Facility_tr_3000_ C3_S60 1085 60 183 pcw 0.9s knn 0.6s {}
+16:23:17 TSBADU::419_UCR_id_117_Facility_tr_3000_ C3_Srel 1085 54 204 pcw 1.0s knn 0.7s {}
+16:23:17 TSBADU::419_UCR_id_117_Facility_tr_3000_ C3_SW4 1085 271 42 pcw 0.3s knn 0.0s {}
+16:23:17 TSBADU::419_UCR_id_117_Facility_tr_3000_ C3_ALN 1085 1085 12 pcw 0.1s knn 0.0s {}
+16:23:30 TSBADU::419_UCR_id_117_Facility_tr_3000_ C60_Srel 54 54 223 pcw 1.0s knn 0.9s {}
+16:23:47 TSBADU::419_UCR_id_117_Facility_tr_3000_ C60_SW4 54 14 855 pcw 3.9s knn 13.0s {}
+Traceback (most recent call last):
+  File "/home/p76141495/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_X/A/a_run.py", line 218, in <module>
+    main()
+  File "/home/p76141495/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_X/A/a_run.py", line 213, in main
+    run_series(r, model, preprocess)
+  File "/home/p76141495/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/p76141495/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_X/A/a_run.py", line 170, in run_series
+    assert err == 0, err
+           ^^^^^^^^
+AssertionError: 4.470348358154297e-07

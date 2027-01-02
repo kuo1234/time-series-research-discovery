@@ -1,0 +1,21 @@
+SHA OK 1495
+SHA OK 251
+SHA OK 910
+v2 vs snapshot, G120 code fingerprints OK
+R0 {'ids': 559, 'candidates': 465517, 'K': 4935, 'events': 15054} AP rows 3906 max error 5.6e-16 P0 E1 match 327/327
+R1 early starts, burden, three tie counts + minimum 6708 K1 559 BUDGET early counts 10621 including 19 independently ranked per ID
+G120 primary 450 mean arrays incl hashes, z on current BLAS {('lab', True): 257, ('lab2', True): 193}
+R1 folds 226 2/4:L12OM, minimum margin 0.556193 pp
+R1 paired random.choices over ordered groups, group count, mean, lo, hi (pp)
+all 225 1.858603 0.557476 3.291341
+E0 216 1.836838 0.492053 3.310496
+E1 9 2.380952 0.000000 6.084656
+TSB-MULTI 126 1.897953 0.787890 3.139702
+TSB-SINGLE 83 0.522088 0.000000 1.445783
+UCR 47 3.546099 -1.773050 9.929078
+K1 group mean 1.406593
+K1-E0 group mean 0.000000
+Q1 group mean 2.179101
+Q2 group mean 1.187885
+G120 group mean -0.474511
+G120 95% -2.051014 1.036191

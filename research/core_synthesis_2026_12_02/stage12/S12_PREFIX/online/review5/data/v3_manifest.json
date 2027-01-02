@@ -1,0 +1,831 @@
+{
+  "completed": {
+    "00c3dfb7828225b0": {
+      "id": "UCR2021::017_UCR_Anomaly_DISTORTEDECG4_5000_17000_17100",
+      "record_path": "records/00c3dfb7828225b0.json",
+      "record_sha256": "c6bca958557de13b91c6fba2b709ba7eb484044be9ef122d368275897452b706",
+      "scores_path": "scores/00c3dfb7828225b0.npz",
+      "scores_sha256": "21863f68557e8f43f45029ccae27cc79eec00d545dd9d8dd7e7a5d7e0decf92b"
+    },
+    "023135f097965a31": {
+      "id": "TSBADU::495_UCR_id_193_Environment_tr_2046_1st_6520",
+      "record_path": "records/023135f097965a31.json",
+      "record_sha256": "77518eb7902397778ea0ee6fb70de9f2605374806d1a07e8c14fb193f6932011",
+      "scores_path": "scores/023135f097965a31.npz",
+      "scores_sha256": "4787f60e7167b7facbf8364481c80278df18bb331b5c650a3a73abbe4d59a62a"
+    },
+    "02912e351dd86464": {
+      "id": "TSBADU::400_UCR_id_98_Environment_tr_2046_1st_5391",
+      "record_path": "records/02912e351dd86464.json",
+      "record_sha256": "816c933ce5ced8a61f4a7283f1f0cca0c20ecdb5a85e0108ae9821619591e41b",
+      "scores_path": "scores/02912e351dd86464.npz",
+      "scores_sha256": "be02c90a544e1d8a05285251dcd6ea6349104e4f7930d656ab88605c858b1597"
+    },
+    "02bb34e420346243": {
+      "id": "UCR2021::118_UCR_Anomaly_CIMIS44AirTemperature6_4000_6006_6054",
+      "record_path": "records/02bb34e420346243.json",
+      "record_sha256": "9a64b6cd14d7921064def7681d3c24722906786832609f927d594eb2195acaca",
+      "scores_path": "scores/02bb34e420346243.npz",
+      "scores_sha256": "ed622f4e0c794010682c8eedf9f5fe1e4fa0bc6eef52c66041bd501796eaee9f"
+    },
+    "044ed5c1272ea9ba": {
+      "id": "UCR2021::123_UCR_Anomaly_ECG4_5000_16800_17100",
+      "record_path": "records/044ed5c1272ea9ba.json",
+      "record_sha256": "db6a7620d363ad11603b9cd36f3420d7cc5e4a9b4d7f85fdf7cc827f4374f8ac",
+      "scores_path": "scores/044ed5c1272ea9ba.npz",
+      "scores_sha256": "fa38ad41217f7661c2f0f1291492c4a2729111e6cfb7a41355c32e30108cd181"
+    },
+    "04d21776f694f4ed": {
+      "id": "UCR2021::115_UCR_Anomaly_CIMIS44AirTemperature3_4000_6520_6544",
+      "record_path": "records/04d21776f694f4ed.json",
+      "record_sha256": "af7172fdd3310b92ce50ce063c95e9e3427e3b21df6113caa039ce12d5b889d3",
+      "scores_path": "scores/04d21776f694f4ed.npz",
+      "scores_sha256": "4f82e0bedb3abf061dc9035b9dc9e61313b7a124f8112590604752f2975550d3"
+    },
+    "0a21301f394dcfa4": {
+      "id": "TSBADU::459_UCR_id_157_HumanActivity_tr_50000_1st_110260",
+      "record_path": "records/0a21301f394dcfa4.json",
+      "record_sha256": "e99d9cbc33d18783c4f0c8df661d8d05147c0194541b670da47ef078a4973cdc",
+      "scores_path": "scores/0a21301f394dcfa4.npz",
+      "scores_sha256": "3e3ab4946e8093ab3ba82b7f9f130e6eecf86d115b5f4ee1fd71da37fc165493"
+    },
+    "13179f128afd88eb": {
+      "id": "UCR2021::015_UCR_Anomaly_DISTORTEDECG4_5000_16800_17100",
+      "record_path": "records/13179f128afd88eb.json",
+      "record_sha256": "7d57182683ba115594762c8d440c1bdcf247e2ffdce704477ba3593c5bdacabe",
+      "scores_path": "scores/13179f128afd88eb.npz",
+      "scores_sha256": "ea26befbc19f2097e9a9c823138895efc7c3bed8537640a1cf7d9fc644bca91e"
+    },
+    "177c41c28de92613": {
+      "id": "UCR2021::125_UCR_Anomaly_ECG4_5000_17000_17100",
+      "record_path": "records/177c41c28de92613.json",
+      "record_sha256": "2764110951a6305e9eb005fad1be4903a9676c5d4fb4138a6f9f50ba42165d7e",
+      "scores_path": "scores/177c41c28de92613.npz",
+      "scores_sha256": "433baa725af71e6e7a720016005a987058470d34ff64c7efa25068874b72fae2"
+    },
+    "18d7b98476e89664": {
+      "id": "UCR2021::097_UCR_Anomaly_NOISEGP711MarkerLFM5z3_5000_5948_5993",
+      "record_path": "records/18d7b98476e89664.json",
+      "record_sha256": "54789c7a3df88d7b4257af842582a21df502fe39bffbd8969f3308394e2a2cd8",
+      "scores_path": "scores/18d7b98476e89664.npz",
+      "scores_sha256": "fd4625d5776d062d79c0718d9bc519705df65481f55f9fb7936527bea0af4ab2"
+    },
+    "1ebc79f509e184d9": {
+      "id": "UCR2021::096_UCR_Anomaly_NOISEECG4_5000_16900_17100",
+      "record_path": "records/1ebc79f509e184d9.json",
+      "record_sha256": "00f75d644b0ac568d99e65578b71e08645febedde4a65c932130671e3014a30a",
+      "scores_path": "scores/1ebc79f509e184d9.npz",
+      "scores_sha256": "5ae5ecf7a8c95c6187867e856246e83c6fe74e17a40c39642e538da8935e74e5"
+    },
+    "1f2f8a1dd4c985ac": {
+      "id": "TSBADU::526_UCR_id_224_Sensor_tr_2827_1st_4711",
+      "record_path": "records/1f2f8a1dd4c985ac.json",
+      "record_sha256": "32b58143b09b3b6c722760262c415ea83b53b48907c8a1ef269890caf989a4af",
+      "scores_path": "scores/1f2f8a1dd4c985ac.npz",
+      "scores_sha256": "d8143c770c2c11d32099063319c309d00c20bdc9aef67aabed403eb8435396bb"
+    },
+    "1fb440bfd67cb063": {
+      "id": "TSBADU::426_UCR_id_124_Sensor_tr_2827_1st_4711",
+      "record_path": "records/1fb440bfd67cb063.json",
+      "record_sha256": "85f288418f66705b9b2cb0d846bc31ef4e7fe7098519244da5ae7058a5fb2bb1",
+      "scores_path": "scores/1fb440bfd67cb063.npz",
+      "scores_sha256": "5ea494e92a750b4dfb5722e0d43e72831cfff1c8d6ab453dc82aa5362e3615c8"
+    },
+    "24bb8f6f249038b8": {
+      "id": "UCR2021::117_UCR_Anomaly_CIMIS44AirTemperature5_4000_4852_4900",
+      "record_path": "records/24bb8f6f249038b8.json",
+      "record_sha256": "daeab9e3f025c80cf3d9c8b30bcabb920989fbaf802d9654be519d1dd18acf88",
+      "scores_path": "scores/24bb8f6f249038b8.npz",
+      "scores_sha256": "289a5c58252ef6d868dd42bccd82f4334ced138b0f7b98345cc8e5f3b441005b"
+    },
+    "2604f4cabd43f47c": {
+      "id": "UCR2021::236_UCR_Anomaly_mit14157longtermecg_19313_46350_46390",
+      "record_path": "records/2604f4cabd43f47c.json",
+      "record_sha256": "c8752c04374d26e1001d9226c9fff9347ad1641bb91ce49fb62fefdd5cf32033",
+      "scores_path": "scores/2604f4cabd43f47c.npz",
+      "scores_sha256": "566855c696ca34ef90be4d735946e28663e90fd9b14da4473dcd446f4e357f47"
+    },
+    "29878348f486f278": {
+      "id": "UCR2021::159_UCR_Anomaly_TkeepSecondMARS_3500_9330_9340",
+      "record_path": "records/29878348f486f278.json",
+      "record_sha256": "115b1385f25a75846c9b7135c4b134346334f6761b114b709ad2fb00becd4073",
+      "scores_path": "scores/29878348f486f278.npz",
+      "scores_sha256": "0f5d347a8eeeb4c9348d981876fff151efe9249e18f0a372d5bea3813c4ccab6"
+    },
+    "2f327728e27cf461": {
+      "id": "TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006",
+      "record_path": "records/2f327728e27cf461.json",
+      "record_sha256": "c5180e1876b3398214bf8834b17b472f47317488ff93a88b2ffb88bba979c7f9",
+      "scores_path": "scores/2f327728e27cf461.npz",
+      "scores_sha256": "269b72c6fc95a8e54cb8bf7032e444b307a9516ce5d1e43c6d33996f25ca07d5"
+    },
+    "2f3fd5347b83548f": {
+      "id": "TSBADU::797_YAHOO_id_247_Synthetic_tr_500_1st_893",
+      "record_path": "records/2f3fd5347b83548f.json",
+      "record_sha256": "5b7204bea726cbf1840d52ed62417bb395d5e06d935e56738852a5a7f5b354a6",
+      "scores_path": "scores/2f3fd5347b83548f.npz",
+      "scores_sha256": "a92d52175200b2f225486fc67ac62494555c7f11442c82244e08723607f20f2f"
+    },
+    "30e30456a6ad1612": {
+      "id": "TSBADU::411_UCR_id_109_Environment_tr_2046_1st_4852",
+      "record_path": "records/30e30456a6ad1612.json",
+      "record_sha256": "980f57b9f6ea942c7758350637ffeba7e3032feee68bc748087bb6add42dde94",
+      "scores_path": "scores/30e30456a6ad1612.npz",
+      "scores_sha256": "3447ddf47d82cfba3556c889f75373fc6f2d3714359c1dcad9dbd34c4a731e78"
+    },
+    "321f9b062b0cd74e": {
+      "id": "UCR2021::238_UCR_Anomaly_mit14157longtermecg_21311_72600_72780",
+      "record_path": "records/321f9b062b0cd74e.json",
+      "record_sha256": "e60eabfd1c522f8195d31b4508878d4d8d11c3003193cde42c7a176ff0ff240f",
+      "scores_path": "scores/321f9b062b0cd74e.npz",
+      "scores_sha256": "ef2d1c768416b7394b94d6d8ed5bfcc003b09b3d765179fefaa33e455b1bb38e"
+    },
+    "350b6805f11458e0": {
+      "id": "UCR2021::081_UCR_Anomaly_DISTORTEDresperation3_45000_158250_158251",
+      "record_path": "records/350b6805f11458e0.json",
+      "record_sha256": "5a029cea2ab212100968a2b04e88a9862a588836e60a67f50ec521f5feabd4ed",
+      "scores_path": "scores/350b6805f11458e0.npz",
+      "scores_sha256": "a71860b5d762dc1ecc8f0e6dd3ecb929a5a3c9ee846c89d264668e7a4a408030"
+    },
+    "352887f5b2d1e64a": {
+      "id": "UCR2021::160_UCR_Anomaly_TkeepThirdMARS_3500_4711_4809",
+      "record_path": "records/352887f5b2d1e64a.json",
+      "record_sha256": "7f2c0f51ce6fbc28c04efeea6643d713fc9137359aa3c617a899b7a8b4b10c32",
+      "scores_path": "scores/352887f5b2d1e64a.npz",
+      "scores_sha256": "4ea3ff9ed72a07fafabdc3025993087c1bffdc25d44321495a1669ba721d4b22"
+    },
+    "35e0ce7b13041231": {
+      "id": "UCR2021::023_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z5_5000_8612_8716",
+      "record_path": "records/35e0ce7b13041231.json",
+      "record_sha256": "5db25ac46185b9c595fa444318482ed1bd5a8d6205ef6dd80ba5690f2a345547",
+      "scores_path": "scores/35e0ce7b13041231.npz",
+      "scores_sha256": "4677356f2b87b21321bb29e10d2462bd8c5c0de154945ddf9a5ab7993aaa253a"
+    },
+    "36ac14b8d347bd53": {
+      "id": "UCR2021::234_UCR_Anomaly_mit14157longtermecg_18913_24600_24601",
+      "record_path": "records/36ac14b8d347bd53.json",
+      "record_sha256": "fc169d369a29e7085f9f0904a7f10cbbc9a637558fb0943c73fd440652934139",
+      "scores_path": "scores/36ac14b8d347bd53.npz",
+      "scores_sha256": "c62b5c9857c79eb0a0e440af94acc306cb344e2844dfcf2dba4bae774f058fb8"
+    },
+    "37f89b5c000b995d": {
+      "id": "TSBADU::449_UCR_id_147_Sensor_tr_2847_1st_9330",
+      "record_path": "records/37f89b5c000b995d.json",
+      "record_sha256": "8ae0d3cb390985ec624f757409883c0053427997318fa601b92bdb5ea63b7add",
+      "scores_path": "scores/37f89b5c000b995d.npz",
+      "scores_sha256": "d991647042ac40ce69ec5b2fd4ff1838ad080dfec60306f55eac45ed6f618002"
+    },
+    "3a64a111233dc9cf": {
+      "id": "UCR2021::130_UCR_Anomaly_GP711MarkerLFM5z4_4000_6527_6645",
+      "record_path": "records/3a64a111233dc9cf.json",
+      "record_sha256": "2ba49170cf5abcaeef87505d56cd68c1645d2df9cd2a16ebe7114b64e98f2a45",
+      "scores_path": "scores/3a64a111233dc9cf.npz",
+      "scores_sha256": "96baffe86231aa8913b47986097ebbc2f1b48bc0497e0f4a89865d5fb791507e"
+    },
+    "408f491849a44d5e": {
+      "id": "UCR2021::113_UCR_Anomaly_CIMIS44AirTemperature1_4000_5391_5392",
+      "record_path": "records/408f491849a44d5e.json",
+      "record_sha256": "35ca3fd03330390d01a0cc5db9153f9969b7a1392e34aa72f65b02a88c7c5046",
+      "scores_path": "scores/408f491849a44d5e.npz",
+      "scores_sha256": "de2f5a652837f5a69d36e3938ac586528138c9112e12cc515976508185aace2c"
+    },
+    "41adc3bede2d94a2": {
+      "id": "UCR2021::076_UCR_Anomaly_DISTORTEDresperation10_48000_130700_131880",
+      "record_path": "records/41adc3bede2d94a2.json",
+      "record_sha256": "c7a080ca41f078c13610ef9035fc3cff8b4e6b7f61ccf28f64f38c3a8c076a49",
+      "scores_path": "scores/41adc3bede2d94a2.npz",
+      "scores_sha256": "eceaa31bdbf90058f0da3c42c43d34cdb05182fe87e1bab7543e9dadd66f2796"
+    },
+    "47a08e1f041ccd92": {
+      "id": "UCR2021::128_UCR_Anomaly_GP711MarkerLFM5z2_5000_7175_7388",
+      "record_path": "records/47a08e1f041ccd92.json",
+      "record_sha256": "1432f9950285d4f7403bd879134320d605c760bc7c156f5a386e935a26e2e95d",
+      "scores_path": "scores/47a08e1f041ccd92.npz",
+      "scores_sha256": "ebb06fbfd27fcf0c2793e565d9085433dd6f14243c7c2616fedb36b5e0bdc7cd"
+    },
+    "4957121cb077e19a": {
+      "id": "UCR2021::186_UCR_Anomaly_resperation1_100000_110260_110412",
+      "record_path": "records/4957121cb077e19a.json",
+      "record_sha256": "f968527f268cf6dae81f2815baa7195410eebbccdf1280ca25261111cde63845",
+      "scores_path": "scores/4957121cb077e19a.npz",
+      "scores_sha256": "8d6c1c0b35150a59d475d4ca0dfde0d3b75815d81d814a806f8571326815c637"
+    },
+    "4b95ee8ddfb2b54a": {
+      "id": "UCR2021::016_UCR_Anomaly_DISTORTEDECG4_5000_16900_17100",
+      "record_path": "records/4b95ee8ddfb2b54a.json",
+      "record_sha256": "29da793b29a06ce3cf829840644abb11328e99bd9766ce327035e9d5b1b488e4",
+      "scores_path": "scores/4b95ee8ddfb2b54a.npz",
+      "scores_sha256": "e6b7b8b4a049dbc2c3b8ce1e42c8e01a80062a7ed2e74315c22226254ec21558"
+    },
+    "4f452d8a7ce94b46": {
+      "id": "UCR2021::110_UCR_Anomaly_2sddb40_35000_56600_56900",
+      "record_path": "records/4f452d8a7ce94b46.json",
+      "record_sha256": "e4cc2fb52886c7ac161b902fb42958586aa62ccaa548e58edaf7f82133d2cfa9",
+      "scores_path": "scores/4f452d8a7ce94b46.npz",
+      "scores_sha256": "3187db29c9dc27a64908957205761900e9fec8c3f128a1c3ced9029c0052cea1"
+    },
+    "533ffba645b19b66": {
+      "id": "UCR2021::157_UCR_Anomaly_TkeepFirstMARS_3500_5365_5380",
+      "record_path": "records/533ffba645b19b66.json",
+      "record_sha256": "e4bc6d3e580d259cd4b15d3dd086e09f378d341e8af1767fde918d234a53e919",
+      "scores_path": "scores/533ffba645b19b66.npz",
+      "scores_sha256": "0aaa5732a1ffa916b8248cf4bb295e0c827b08074a02a08f1ee5281380080047"
+    },
+    "535b35e604ca18ff": {
+      "id": "UCR2021::189_UCR_Anomaly_resperation3_45000_158250_158251",
+      "record_path": "records/535b35e604ca18ff.json",
+      "record_sha256": "89a799cb5addf53c80527e2a2907922138c72deb5a97808b1a9cfe328493da1b",
+      "scores_path": "scores/535b35e604ca18ff.npz",
+      "scores_sha256": "649ced2aff83c4d5d90f78d8236da09201da04d71c700591cf9780e5d41250d6"
+    },
+    "55d5621bf1a5f37c": {
+      "id": "TSBADU::415_UCR_id_113_Medical_tr_3000_1st_8612",
+      "record_path": "records/55d5621bf1a5f37c.json",
+      "record_sha256": "3aff0d567c3fe2b8311e4faf502a819626922b0e76b5baaa76f26496a57fdf3d",
+      "scores_path": "scores/55d5621bf1a5f37c.npz",
+      "scores_sha256": "5b77e9558860c7de91cb9fccf72b8e381b1fee69a9440f938fe55c9dbc23a13d"
+    },
+    "5a663fa38d6c1aad": {
+      "id": "TSBADU::405_UCR_id_103_Sensor_tr_2827_1st_5988",
+      "record_path": "records/5a663fa38d6c1aad.json",
+      "record_sha256": "5366a4d457e5f48a478d6be5fe2b956c70a271f703b260086a28fb61b801a0a8",
+      "scores_path": "scores/5a663fa38d6c1aad.npz",
+      "scores_sha256": "56cc6a2861614fabd92794547668c1f8b8f1f2b415b448340c8d04b05e42970b"
+    },
+    "5e622dc7af9f5a34": {
+      "id": "UCR2021::022_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z4_4000_6527_6645",
+      "record_path": "records/5e622dc7af9f5a34.json",
+      "record_sha256": "23d7a67e56f31f0d80d9b2b0144dc1a058557fadd887d0ecf6c0b9934469e67a",
+      "scores_path": "scores/5e622dc7af9f5a34.npz",
+      "scores_sha256": "8cb09a6525bd9c482e03d0e1b1dea33e94c3a4b746cdbded833742bf53b8b0ab"
+    },
+    "6051c59117fef5d5": {
+      "id": "UCR2021::114_UCR_Anomaly_CIMIS44AirTemperature2_4000_5703_5727",
+      "record_path": "records/6051c59117fef5d5.json",
+      "record_sha256": "9ab84f9e468beaea7e030e797da3963caf1f54cc99ed4a0d57a2475e29494edc",
+      "scores_path": "scores/6051c59117fef5d5.npz",
+      "scores_sha256": "32508c6a7bb0d74d9bbcc1227ab308961b5c99a6b1ba6e9455358339c2b7c443"
+    },
+    "61568905b8214a15": {
+      "id": "UCR2021::129_UCR_Anomaly_GP711MarkerLFM5z3_5000_5948_5993",
+      "record_path": "records/61568905b8214a15.json",
+      "record_sha256": "b53d685a579d25c6496087be723e3f5a47a26d86c51fcf1db75f85ef5af80e11",
+      "scores_path": "scores/61568905b8214a15.npz",
+      "scores_sha256": "81a5772c29275695e601adc9000893b0345612852c86ead42ecea6be32d4f1f8"
+    },
+    "65c06c35b2dc294f": {
+      "id": "UCR2021::006_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature2_4000_5703_5727",
+      "record_path": "records/65c06c35b2dc294f.json",
+      "record_sha256": "c4e2b953a470ff535267046b56840f71dd6fa3f0efb5336bc717babae4dc9142",
+      "scores_path": "scores/65c06c35b2dc294f.npz",
+      "scores_sha256": "38ba5a196148953990e05cbd77ad9800f032081a07200775b2436ee5ec364616"
+    },
+    "67786b1a672e08f2": {
+      "id": "UCR2021::013_UCR_Anomaly_DISTORTEDECG3_15000_16000_16100",
+      "record_path": "records/67786b1a672e08f2.json",
+      "record_sha256": "3f0ce2b9542a6fc0b4d62ecd13283b0fb8f7d4e75b40f4c2aa802a6af0de6f68",
+      "scores_path": "scores/67786b1a672e08f2.npz",
+      "scores_sha256": "59430fbcb30838264ad9e54033a1cf81f98974adaeb9943cf4beb0c8186e5b2c"
+    },
+    "6b34929bae0ed9ed": {
+      "id": "UCR2021::156_UCR_Anomaly_TkeepFifthMARS_3500_5988_6085",
+      "record_path": "records/6b34929bae0ed9ed.json",
+      "record_sha256": "5e56dd5141b2d4d1fb0944e21cc79a823a7569d830dd654bc57f77180dd53ccc",
+      "scores_path": "scores/6b34929bae0ed9ed.npz",
+      "scores_sha256": "c3a91291fdf7859c3259750aa930daf326d4447d4250b16277278ee17ea94513"
+    },
+    "6f9c98d6610593e7": {
+      "id": "TSBADU::373_UCR_id_71_Sensor_tr_2827_1st_5988",
+      "record_path": "records/6f9c98d6610593e7.json",
+      "record_sha256": "323e6c9dee3f385625e58266c74fb7a7b2d00a16af5f8b50db854dafb467545c",
+      "scores_path": "scores/6f9c98d6610593e7.npz",
+      "scores_sha256": "a6629805eff65f9084f6efd33c4629da6e93c273c2767c2161b8f1af53e7aca0"
+    },
+    "738e07aabbc7b587": {
+      "id": "TSBADU::506_UCR_id_204_Environment_tr_2046_1st_5549",
+      "record_path": "records/738e07aabbc7b587.json",
+      "record_sha256": "2265408d5b5ab172d41393b840c2fb9fdde0deea5257dacd60d688a47d3c8c46",
+      "scores_path": "scores/738e07aabbc7b587.npz",
+      "scores_sha256": "60f2fbe9880e13bc93c9864e5276711d6db3ead8b90dd0f97a711a4f847a8bb0"
+    },
+    "73b076da90f94149": {
+      "id": "UCR2021::049_UCR_Anomaly_DISTORTEDTkeepFirstMARS_3500_5365_5380",
+      "record_path": "records/73b076da90f94149.json",
+      "record_sha256": "18f70bed19b033bf57841df0d0ea84bfb704fa0e6b462aa8dca5e291c9042c9b",
+      "scores_path": "scores/73b076da90f94149.npz",
+      "scores_sha256": "34498fa69f0f4bea0ef74a0dccc6288d99b93edf1c413c5f1ce41f45c22798c7"
+    },
+    "75ef6323044873a4": {
+      "id": "UCR2021::005_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature1_4000_5391_5392",
+      "record_path": "records/75ef6323044873a4.json",
+      "record_sha256": "58357ea439527741431490de940986286f4dfb9e7b5978a00c09922c0c40069c",
+      "scores_path": "scores/75ef6323044873a4.npz",
+      "scores_sha256": "8bfe2b2250bc39873fc80986b0a72287fe5fd7aa3427dc9fbe718e01419a395d"
+    },
+    "78a61b4e57bcbc27": {
+      "id": "UCR2021::122_UCR_Anomaly_ECG3_8000_17000_17100",
+      "record_path": "records/78a61b4e57bcbc27.json",
+      "record_sha256": "c66c5a6c95f10779e7b3f7c079f413f5e9a5934d65030d6869cd423408352a6e",
+      "scores_path": "scores/78a61b4e57bcbc27.npz",
+      "scores_sha256": "0196894a444336a704755fa03912d9f289f8b0fb8d19d33a56c6956b1f1d24a8"
+    },
+    "790c16fa638c39d8": {
+      "id": "TSBADU::393_UCR_id_91_Environment_tr_2046_1st_4852",
+      "record_path": "records/790c16fa638c39d8.json",
+      "record_sha256": "a01fc6fbf003ce5c31741a2a1ba145cfdb6ba381d1dce3f228c1da378c558a73",
+      "scores_path": "scores/790c16fa638c39d8.npz",
+      "scores_sha256": "f4b27a5cf35511b874ec659a090a7154f9598ecd5b4e4bfe619ff7b31fae046d"
+    },
+    "7d547be20f567f15": {
+      "id": "TSBADU::806_YAHOO_id_256_Synthetic_tr_500_1st_893",
+      "record_path": "records/7d547be20f567f15.json",
+      "record_sha256": "18078cf51a647b2e84ea987ee5f910286e469aab65a12b0dc6f5e6026892b17f",
+      "scores_path": "scores/7d547be20f567f15.npz",
+      "scores_sha256": "58356b56bb034cac8e24c272481aa8062a95e622c8af8fa487e865c13f28ff45"
+    },
+    "82308d7b2c674094": {
+      "id": "TSBADU::421_UCR_id_119_HumanActivity_tr_48750_1st_130700",
+      "record_path": "records/82308d7b2c674094.json",
+      "record_sha256": "0a7ce3892413e42e8d4848694efad1bd51539347a46587ef147684b600832b7b",
+      "scores_path": "scores/82308d7b2c674094.npz",
+      "scores_sha256": "f8131f869f4bbac0329eedba38d0ddf897201afa410b1e7640e405f5acc9f0c8"
+    },
+    "88385d5e6dca9e1b": {
+      "id": "UCR2021::082_UCR_Anomaly_DISTORTEDresperation4_70000_128430_128431",
+      "record_path": "records/88385d5e6dca9e1b.json",
+      "record_sha256": "de25a2fcad59c1fa013cc2f3b01794a9d13b04df43ce75e4b35c8870b17f3937",
+      "scores_path": "scores/88385d5e6dca9e1b.npz",
+      "scores_sha256": "3f16036e2ca4b2aa6ad787c45fd8d46f674967b4c18f99119500f56c76643dda"
+    },
+    "8a932eea1ecaf651": {
+      "id": "TSBADU::344_UCR_id_42_Sensor_tr_2851_1st_5365",
+      "record_path": "records/8a932eea1ecaf651.json",
+      "record_sha256": "d7bbe7e8a3fd5ed4f602f05c81d6579eaf8a6e2670a9c14611c2aa0c3d8e1bf3",
+      "scores_path": "scores/8a932eea1ecaf651.npz",
+      "scores_sha256": "e07902ca28b8c852fa6150b2344024afba13a9e1881caef9dbb19484955da57b"
+    },
+    "8d7a03f1b984475c": {
+      "id": "UCR2021::126_UCR_Anomaly_ECG4_8000_17000_17100",
+      "record_path": "records/8d7a03f1b984475c.json",
+      "record_sha256": "b34dcc4436a72f3d693859a311023547296eec85acfe027d9c46ffbbb1471771",
+      "scores_path": "scores/8d7a03f1b984475c.npz",
+      "scores_sha256": "7f345e624977f6637bc2b97054d8b3158b675e68d526701d7b0ee8c691870b62"
+    },
+    "8e3956a8bf3e298d": {
+      "id": "UCR2021::093_UCR_Anomaly_NOISE1sddb40_35000_52000_52620",
+      "record_path": "records/8e3956a8bf3e298d.json",
+      "record_sha256": "6b5dc30f779615be90f2185cadf94bb60f79feb08a28e39a82e39042636aba2a",
+      "scores_path": "scores/8e3956a8bf3e298d.npz",
+      "scores_sha256": "a256770597b4915d9ce330807a34a96482e50e5a99d966070336d9163ef65e1e"
+    },
+    "8ee3dd0565e7ffac": {
+      "id": "UCR2021::020_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z2_5000_7175_7388",
+      "record_path": "records/8ee3dd0565e7ffac.json",
+      "record_sha256": "bd304450e2e297f5b418e9f67acca38c7ed564eed2ad8494c13f3fdf0f209b00",
+      "scores_path": "scores/8ee3dd0565e7ffac.npz",
+      "scores_sha256": "45880d6df2e5d2f06a15cae0810cb0aae640206164bc728096910cf79feb4203"
+    },
+    "91d204eb0b5ba957": {
+      "id": "UCR2021::237_UCR_Anomaly_mit14157longtermecg_19313_89560_90370",
+      "record_path": "records/91d204eb0b5ba957.json",
+      "record_sha256": "fa7876e34c1f70671f613712d2e6307eef3d442deebb28aa88fe28831b0bfad6",
+      "scores_path": "scores/91d204eb0b5ba957.npz",
+      "scores_sha256": "5967adbc12920aa5c750551e99e03cf3020142d2a799fc7916ed0c3d43b51ee1"
+    },
+    "92a091a860bc8a65": {
+      "id": "UCR2021::021_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z3_5000_5948_5993",
+      "record_path": "records/92a091a860bc8a65.json",
+      "record_sha256": "aa92d6b762d355ffeaee4171cad73c0eb8a2c61fa1c9402d61824ff92a1caec7",
+      "scores_path": "scores/92a091a860bc8a65.npz",
+      "scores_sha256": "56fbdc3cfe0320cc1185b80ad233ec97cf228875b2ff6b57b17cf6e739315a4a"
+    },
+    "9480779f16dfb8f2": {
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "record_path": "records/9480779f16dfb8f2.json",
+      "record_sha256": "4bc48310e68c4d6d7daea8be32d622b34c4a635efd4a78d893114e3fd14bb884",
+      "scores_path": "scores/9480779f16dfb8f2.npz",
+      "scores_sha256": "ac7ec456b4687637891617845c7d4abd10b13c292d67d7a61c62866b60a8275c"
+    },
+    "96fb9c3f59e9fce8": {
+      "id": "SYNTHETIC::F1_online_period_shift_v1",
+      "record_path": "records/96fb9c3f59e9fce8.json",
+      "record_sha256": "db5d33a81fd5b062a6f66c2a354d7ba559edf7c75116e4e91a01701f3be42147",
+      "scores_path": "scores/96fb9c3f59e9fce8.npz",
+      "scores_sha256": "97533899bea70deec05c5e47bf41941e854e6c7098dbc04ede3eb8e26329bc88"
+    },
+    "9a180a6feb21ddab": {
+      "id": "UCR2021::009_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature5_4000_4852_4900",
+      "record_path": "records/9a180a6feb21ddab.json",
+      "record_sha256": "ec74253517b504513356d71feb5e4e1ea2381ee22036fd1447a4adcc98fcc2ff",
+      "scores_path": "scores/9a180a6feb21ddab.npz",
+      "scores_sha256": "0ef3146bdde1459c6e590718a8c857d25d260f75a2bfbc282110f3cf1b21022f"
+    },
+    "9b17968544d7a94f": {
+      "id": "UCR2021::078_UCR_Anomaly_DISTORTEDresperation1_100000_110260_110412",
+      "record_path": "records/9b17968544d7a94f.json",
+      "record_sha256": "f14d6b2e8002bc8aa94ff0f9d3003a78644d7b7bce316cac08febb9bc553a969",
+      "scores_path": "scores/9b17968544d7a94f.npz",
+      "scores_sha256": "c29a3bae8da5ee62627fd17907f21e4d6caba2077ec639f72bbe44ad17c74e73"
+    },
+    "9db5cfcb07d3eff4": {
+      "id": "TSBADU::493_UCR_id_191_Sensor_tr_2847_1st_9330",
+      "record_path": "records/9db5cfcb07d3eff4.json",
+      "record_sha256": "3461d8ab35b605509fdfd7bd2b0a4088e165fc90eafc047ac20d3674bed9e8dc",
+      "scores_path": "scores/9db5cfcb07d3eff4.npz",
+      "scores_sha256": "dbeb84bce6b95b9d7eaf39af999e50c9f5fd1520426b97c2eac6230a4190c900"
+    },
+    "a1a90d11afa1533b": {
+      "id": "TSBADU::316_UCR_id_14_Sensor_tr_2833_1st_5988",
+      "record_path": "records/a1a90d11afa1533b.json",
+      "record_sha256": "ab00d115c3767d5118ddf5a2917740e789818e5807b3e754df1bdd3d04a5c2e0",
+      "scores_path": "scores/a1a90d11afa1533b.npz",
+      "scores_sha256": "afd01a7a8ca2108478e48ab449f7024b6c7238b65e87572e3fd0289314317f6f"
+    },
+    "a3486d393a9c9551": {
+      "id": "TSBADU::364_UCR_id_62_Sensor_tr_2833_1st_5988",
+      "record_path": "records/a3486d393a9c9551.json",
+      "record_sha256": "a4537b602d9df95c617557d9d4494a5b47bb7939df5ffa0dd2fcce89a099d807",
+      "scores_path": "scores/a3486d393a9c9551.npz",
+      "scores_sha256": "027b7346e9599b335f058ee85971b8b4256d66d5db8d6754498b725a9b6b0617"
+    },
+    "a9c4d198c5ca598d": {
+      "id": "TSBADU::499_UCR_id_197_Environment_tr_2046_1st_5703",
+      "record_path": "records/a9c4d198c5ca598d.json",
+      "record_sha256": "308aab04830b43ae1c5c4dc8ac32f6c45dca62c3e95e9404665a3b4b310e0b05",
+      "scores_path": "scores/a9c4d198c5ca598d.npz",
+      "scores_sha256": "e19e4eda19b1bc919886a7d92d9ff80e5cd3d9834f3698b46ada93ddf7e26939"
+    },
+    "aa4c0a5279b6ac49": {
+      "id": "TSBADU::463_UCR_id_161_Environment_tr_2046_1st_6006",
+      "record_path": "records/aa4c0a5279b6ac49.json",
+      "record_sha256": "c1630eb31e9b90a0df94c0632bd0abb4fb5c06b6d1465b8a66198eeefb57545c",
+      "scores_path": "scores/aa4c0a5279b6ac49.npz",
+      "scores_sha256": "cca1c56626bc5ba89d1aad0a5068f96cdb152595292d27d12b9b3d53895b2a88"
+    },
+    "aa8930aa3e64279b": {
+      "id": "UCR2021::103_UCR_Anomaly_NOISETkeepThirdMARS_3500_4711_4809",
+      "record_path": "records/aa8930aa3e64279b.json",
+      "record_sha256": "11110d8ebbe72abe3c84da0d3e72b43779013843eb1f63ec4bdaf5cfe3f7c667",
+      "scores_path": "scores/aa8930aa3e64279b.npz",
+      "scores_sha256": "d33bbca85be47b72a5e43c522366cec4b4cc810a768ad84e282c3c20d808dcf4"
+    },
+    "ae3a3c907807010e": {
+      "id": "TSBADU::496_UCR_id_194_Environment_tr_2046_1st_5391",
+      "record_path": "records/ae3a3c907807010e.json",
+      "record_sha256": "8b09f93c7776c6bac51834b9a4a755427d68c812afa5f9d1023bcd14051ea097",
+      "scores_path": "scores/ae3a3c907807010e.npz",
+      "scores_sha256": "ede2baf1981372f53c875479a432859bf4b241b08f5896b0eacd255999f833a3"
+    },
+    "aeb19ba816bb9264": {
+      "id": "TSBADU::341_UCR_id_39_HumanActivity_tr_48812_1st_128430",
+      "record_path": "records/aeb19ba816bb9264.json",
+      "record_sha256": "c4aecdef2c619f76e630be631e1d1ad8a8633d92f4f1fdaad41db8989dd4144e",
+      "scores_path": "scores/aeb19ba816bb9264.npz",
+      "scores_sha256": "52bc83563781332872714eb95aebed312a8d8276ac1bfd3d0fcb399a9000bbc1"
+    },
+    "b0751be2db599801": {
+      "id": "UCR2021::019_UCR_Anomaly_DISTORTEDGP711MarkerLFM5z1_5000_6168_6212",
+      "record_path": "records/b0751be2db599801.json",
+      "record_sha256": "169f85a18cd7cd0c8aa8e5ef63941db741b568fbc9d4d85a3af7f2fb3091d6d3",
+      "scores_path": "scores/b0751be2db599801.npz",
+      "scores_sha256": "741f2c5f671a2482078c0e2084e8b4f5ace96f8816ae912a91bea68a9ceb91c5"
+    },
+    "b15b306e1abaa3b6": {
+      "id": "UCR2021::191_UCR_Anomaly_resperation9_38000_143411_143511",
+      "record_path": "records/b15b306e1abaa3b6.json",
+      "record_sha256": "eaf5ee6bcc73b97bcaafe1701aa2e7af0e9ee61b50b99abc9d0e3d3bcdb2f0a2",
+      "scores_path": "scores/b15b306e1abaa3b6.npz",
+      "scores_sha256": "c4a673bd3e6929ca2302dae7babda915865dfd7a359c8a5f9a229ceaa1aca919"
+    },
+    "b6139698be738113": {
+      "id": "TSBADU::309_UCR_id_7_Medical_tr_3000_1st_5948",
+      "record_path": "records/b6139698be738113.json",
+      "record_sha256": "ac8f36e8c548feaaed90b0977d862efd36b7b898b3a15917d6a4f4169280eb9d",
+      "scores_path": "scores/b6139698be738113.npz",
+      "scores_sha256": "2f19b9825ccfa71161f951183828d2b63458f7056bd993d22d656c74e5470001"
+    },
+    "b6336c7467b36e6f": {
+      "id": "TSBADU::355_UCR_id_53_HumanActivity_tr_48750_1st_143411",
+      "record_path": "records/b6336c7467b36e6f.json",
+      "record_sha256": "95796acca58e98784e4737c4a42c0a1475a140d0a5931c426656165bd5a64f6a",
+      "scores_path": "scores/b6336c7467b36e6f.npz",
+      "scores_sha256": "c97678c404582fd504b93b0ffdf39bf3642965bfee58443d2feef83012caf037"
+    },
+    "b7983543f96730ee": {
+      "id": "UCR2021::109_UCR_Anomaly_1sddb40_35000_52000_52620",
+      "record_path": "records/b7983543f96730ee.json",
+      "record_sha256": "6c09809d79f2acea30156db2fddeacdb77075c7753eccd087c6d86614fa76653",
+      "scores_path": "scores/b7983543f96730ee.npz",
+      "scores_sha256": "e22d2c3584ba0a06fbfb44ca1d0a5034bee7e2c209748973180828b5e8661b55"
+    },
+    "b9b120a4f3405de3": {
+      "id": "TSBADU::474_UCR_id_172_Environment_tr_2046_1st_6520",
+      "record_path": "records/b9b120a4f3405de3.json",
+      "record_sha256": "d3d8e628b60bb0545cd48ae25f2e4ce8503d4f18066ba69de2108227952d1657",
+      "scores_path": "scores/b9b120a4f3405de3.npz",
+      "scores_sha256": "e16ad366280edcb84350b36cb2a1b0f6f6670151b4e317da55feb807385bdf00"
+    },
+    "ba92ab990afe9b96": {
+      "id": "UCR2021::116_UCR_Anomaly_CIMIS44AirTemperature4_4000_5549_5597",
+      "record_path": "records/ba92ab990afe9b96.json",
+      "record_sha256": "ab3040298ad46f360edd3d6cd819ab3106111eabbb52410b30ffbe5528fe67ba",
+      "scores_path": "scores/ba92ab990afe9b96.npz",
+      "scores_sha256": "3c5a2abd1ac20d6efbabcff0eed6da74896f5f2ad1050e9315c0a78aed9b972c"
+    },
+    "ba92d233793f65f8": {
+      "id": "TSBADU::419_UCR_id_117_Facility_tr_3000_1st_6168",
+      "record_path": "records/ba92d233793f65f8.json",
+      "record_sha256": "103ecbd39313f452caa220c2dc8f5bbcd43f059b2b46f8e77b1d8ae009bf1ff9",
+      "scores_path": "scores/ba92d233793f65f8.npz",
+      "scores_sha256": "4514bad8c3f09c4b8e6af1091d5f5aa429de216ad39789b3d20901ef9b5cbe61"
+    },
+    "bb0e55ca8211959a": {
+      "id": "UCR2021::124_UCR_Anomaly_ECG4_5000_16900_17100",
+      "record_path": "records/bb0e55ca8211959a.json",
+      "record_sha256": "f8c0085ff84d82ce2bb880745fceab8c0130dc4b50877dca58c8c8bd3698d39e",
+      "scores_path": "scores/bb0e55ca8211959a.npz",
+      "scores_sha256": "a6416cf29558173d021896099c0395375acc46bcc61dbda9f958a2685500fe6f"
+    },
+    "be88796c77abd84e": {
+      "id": "UCR2021::010_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature6_4000_6006_6054",
+      "record_path": "records/be88796c77abd84e.json",
+      "record_sha256": "854a69188a03a381da3870c64b3fa7c0acf16e8c2d63c2454bc6bcace08ca2dc",
+      "scores_path": "scores/be88796c77abd84e.npz",
+      "scores_sha256": "21d2c13db6efdec03962c702d85d45ed2889f78557e68174fcbe2a5bc7f9c253"
+    },
+    "bf1c02893045d4e1": {
+      "id": "UCR2021::050_UCR_Anomaly_DISTORTEDTkeepForthMARS_3500_5988_6085",
+      "record_path": "records/bf1c02893045d4e1.json",
+      "record_sha256": "d001a69b5820cea6b37baf531d2c5a7ecd955f81e5d432c65bc1d7a53b21a287",
+      "scores_path": "scores/bf1c02893045d4e1.npz",
+      "scores_sha256": "e4526bf31f1c7c66322b89306a2543405f3bc74300a1e046778a2e37efc855b4"
+    },
+    "c1e14719cef60b2f": {
+      "id": "UCR2021::111_UCR_Anomaly_3sddb40_35000_46600_46900",
+      "record_path": "records/c1e14719cef60b2f.json",
+      "record_sha256": "bbbe1e0cdaaef92d0d5a9fbb6421cc3b677b6dd3e2899d9f783eac31efad0522",
+      "scores_path": "scores/c1e14719cef60b2f.npz",
+      "scores_sha256": "a7bce9cafa9cc79c095df55ac7e636f3028a9403526ff9c65cf57a09ea726b4c"
+    },
+    "c27172ac82b5ce76": {
+      "id": "TSBADU::439_UCR_id_137_HumanActivity_tr_48750_1st_110800",
+      "record_path": "records/c27172ac82b5ce76.json",
+      "record_sha256": "13f84e39d1fa01e69e4564d0b8e5d7a5db948673b9afb2d7b66ec3fe73543083",
+      "scores_path": "scores/c27172ac82b5ce76.npz",
+      "scores_sha256": "f5ac531312c40385de7218d88b06a636f8748cad47bcc67dbd3739c8d72ba7fc"
+    },
+    "c367c17a4e15b949": {
+      "id": "UCR2021::127_UCR_Anomaly_GP711MarkerLFM5z1_5000_6168_6212",
+      "record_path": "records/c367c17a4e15b949.json",
+      "record_sha256": "609a59b1e0ff95d48ecca3324844840201e9aeea77c912c14e2b7086430ad656",
+      "scores_path": "scores/c367c17a4e15b949.npz",
+      "scores_sha256": "1b2ce4d8912694cf7f0299bc9a93cc6a7c7af6edf84c2735d5d6442bfad37a94"
+    },
+    "c4cbc84d96677619": {
+      "id": "UCR2021::190_UCR_Anomaly_resperation4_70000_128430_128431",
+      "record_path": "records/c4cbc84d96677619.json",
+      "record_sha256": "f346c2d6dbec7d80d3ddf5ab84d1a2aaaedeadbe4385a34ea8a3f43e9e32df60",
+      "scores_path": "scores/c4cbc84d96677619.npz",
+      "scores_sha256": "d6c5f7929f8b02196edf9500858f032f58b1416b8afea2a655cff349f2bfadbd"
+    },
+    "c4ffbadeb46a61c9": {
+      "id": "UCR2021::007_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature3_4000_6520_6544",
+      "record_path": "records/c4ffbadeb46a61c9.json",
+      "record_sha256": "7f84f4a1653ac58dfa660182d80a9294651b276bd57b395b05f2b6d6b90c506f",
+      "scores_path": "scores/c4ffbadeb46a61c9.npz",
+      "scores_sha256": "c2c3c513118d0277220ebd2ecae7453a9a6eb56e2b1ddf2241debb91adb52a90"
+    },
+    "c7e65acff9f88afa": {
+      "id": "UCR2021::014_UCR_Anomaly_DISTORTEDECG3_8000_17000_17100",
+      "record_path": "records/c7e65acff9f88afa.json",
+      "record_sha256": "f8dffc764a74dd7e15c4d6fc4c857dacc31fbbde9f10127408b7b86535798cb6",
+      "scores_path": "scores/c7e65acff9f88afa.npz",
+      "scores_sha256": "6bdf0693ad0513193bd6cf79a1f521990e4110665f34c256a5bd56e354228a0d"
+    },
+    "c9f85dc4d878da81": {
+      "id": "TSBADU::313_UCR_id_11_Sensor_tr_2827_1st_4711",
+      "record_path": "records/c9f85dc4d878da81.json",
+      "record_sha256": "48fe2f26c273dce6e6f947925ec0162f066784c0a7211f79fc5981ec6a66b011",
+      "scores_path": "scores/c9f85dc4d878da81.npz",
+      "scores_sha256": "ec1a27a27a5c75940b4f1d393f16f3757169a086bd04633069941ec0b5833ffd"
+    },
+    "ca37eba3f8ba4cb9": {
+      "id": "UCR2021::048_UCR_Anomaly_DISTORTEDTkeepFifthMARS_3500_5988_6085",
+      "record_path": "records/ca37eba3f8ba4cb9.json",
+      "record_sha256": "80d2721c3e88701b8eca929c14da14e58ef07346a82bdf7c8e137dd89dbc13d0",
+      "scores_path": "scores/ca37eba3f8ba4cb9.npz",
+      "scores_sha256": "6283001b9e0f699fd5d34ea54efe93a2e0176c213a87e8939d6d33d3244feea9"
+    },
+    "cc6d7b1b57624e8c": {
+      "id": "UCR2021::188_UCR_Anomaly_resperation2_30000_168250_168251",
+      "record_path": "records/cc6d7b1b57624e8c.json",
+      "record_sha256": "98e7b0a9eb989b840eb9b8a4fa6eb5056c5614e1ff55a638275600dcee8ea100",
+      "scores_path": "scores/cc6d7b1b57624e8c.npz",
+      "scores_sha256": "4d79d2d004e11bb10fa3eecbcffcce16f4bed3e70d4f11b84f31e4d19d5019e3"
+    },
+    "cc7bd25ed772c811": {
+      "id": "TSBADU::387_UCR_id_85_Environment_tr_2046_1st_5549",
+      "record_path": "records/cc7bd25ed772c811.json",
+      "record_sha256": "34e7e474d6a62297ad76af3ca426c194f19df49f2eec02362effb73f8e8e3cd4",
+      "scores_path": "scores/cc7bd25ed772c811.npz",
+      "scores_sha256": "814525ac4e82159ede4ab58f2cefda0b59c92faea4f3b3b40abee8c2d2905cf6"
+    },
+    "ce428d82c6186ed3": {
+      "id": "UCR2021::008_UCR_Anomaly_DISTORTEDCIMIS44AirTemperature4_4000_5549_5597",
+      "record_path": "records/ce428d82c6186ed3.json",
+      "record_sha256": "10db6df8f8cf25189cc1d013c2160f3aaa5ed293e99ccb00eb529aa37c3c9c9f",
+      "scores_path": "scores/ce428d82c6186ed3.npz",
+      "scores_sha256": "ab946a26655a1039a564fdf5930c70cbee8e3b7d841162f07b604c8bb260dfb3"
+    },
+    "d263a10c268ffb86": {
+      "id": "UCR2021::095_UCR_Anomaly_NOISECIMIS44AirTemperature4_4000_5549_5597",
+      "record_path": "records/d263a10c268ffb86.json",
+      "record_sha256": "4f26ced14c5540c42085f4c0dbcfc50799d6a4a2f9ed45cf917f2acf12c79c57",
+      "scores_path": "scores/d263a10c268ffb86.npz",
+      "scores_sha256": "7b337f5fd66113fa6ca28b4e7b6754a22048a83322a877591d7efc87e2a3de65"
+    },
+    "d50e4275e96284ec": {
+      "id": "UCR2021::121_UCR_Anomaly_ECG3_15000_16000_16100",
+      "record_path": "records/d50e4275e96284ec.json",
+      "record_sha256": "38610ef51e1cca0cbc2b5ef0864a03f0c34039f67d465542b9134686117f59a7",
+      "scores_path": "scores/d50e4275e96284ec.npz",
+      "scores_sha256": "f86ffe736fd39f17617441dcfd1485b8826d229a81dfdb11475f9323a2d270ab"
+    },
+    "d698e53c4b2054e7": {
+      "id": "UCR2021::052_UCR_Anomaly_DISTORTEDTkeepThirdMARS_3500_4711_4809",
+      "record_path": "records/d698e53c4b2054e7.json",
+      "record_sha256": "040e096e47be1f6b37f581d0fdd97416ddb8d5fad5d9170dd5e0cef8f91a4eae",
+      "scores_path": "scores/d698e53c4b2054e7.npz",
+      "scores_sha256": "077a3470698b83ea401868664e8fa512e3e48b655c9d39213e8573e5ddb4ac13"
+    },
+    "d8a6394deef7fbbe": {
+      "id": "UCR2021::051_UCR_Anomaly_DISTORTEDTkeepSecondMARS_3500_9330_9340",
+      "record_path": "records/d8a6394deef7fbbe.json",
+      "record_sha256": "99a07318434701177e3fcd73d94d6b71442969930bd1500161dcad22237e6466",
+      "scores_path": "scores/d8a6394deef7fbbe.npz",
+      "scores_sha256": "9b0d6f13b13501c0832d34fb7ec273684dafcbb42951036af8a3261ab347f0bc"
+    },
+    "d8e1424e580b190b": {
+      "id": "UCR2021::003_UCR_Anomaly_DISTORTED3sddb40_35000_46600_46900",
+      "record_path": "records/d8e1424e580b190b.json",
+      "record_sha256": "8ea97de6b288dda38394b0f3e1a4787faec57c5fe6b0f6869ad1f6c20383c913",
+      "scores_path": "scores/d8e1424e580b190b.npz",
+      "scores_sha256": "1f9b3c8598f54e796dccd42175ddbfa3b2f73ba276db447b47c3c8ac2faf9ec6"
+    },
+    "da9a23dc2aad8e75": {
+      "id": "UCR2021::002_UCR_Anomaly_DISTORTED2sddb40_35000_56600_56900",
+      "record_path": "records/da9a23dc2aad8e75.json",
+      "record_sha256": "f68c7bfc294cef643a278c2b7affdee9644671d6ee06a41cd7a55c8a3c196b44",
+      "scores_path": "scores/da9a23dc2aad8e75.npz",
+      "scores_sha256": "9d02a05246a97db3154606909c004827018b7a35ff953c89603c61bbd30a0ba2"
+    },
+    "dddaf1598946194d": {
+      "id": "UCR2021::080_UCR_Anomaly_DISTORTEDresperation2_30000_168250_168251",
+      "record_path": "records/dddaf1598946194d.json",
+      "record_sha256": "4fb47906880192298813e56dd1940c9e1e9ce44fb3e9a6f21dd44b23f4255d31",
+      "scores_path": "scores/dddaf1598946194d.npz",
+      "scores_sha256": "3996551c2ae45de027959e59adbe1546d607496b56d1ea38eeda757ec074fc45"
+    },
+    "e048eeba3224cea3": {
+      "id": "UCR2021::233_UCR_Anomaly_mit14157longtermecg_18913_24500_24501",
+      "record_path": "records/e048eeba3224cea3.json",
+      "record_sha256": "8f1b2cbc641aefcfa82f8371d5e913665272ec216f23716a07ee314fc0e68957",
+      "scores_path": "scores/e048eeba3224cea3.npz",
+      "scores_sha256": "cd738bf9f1776bc4ed853648ed2280897941735d30d780ba892bdeefff15f43d"
+    },
+    "e18aadd636ecf61d": {
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "record_path": "records/e18aadd636ecf61d.json",
+      "record_sha256": "bcee7c342d4eefd19ebc79ed001a57fe5487a738561f30478408e7f9705ab620",
+      "scores_path": "scores/e18aadd636ecf61d.npz",
+      "scores_sha256": "830f9bdfb7820720719c8f660381d8b2a0f3563b291d8a4f3e31b6f9408cfd53"
+    },
+    "e1c0b491545b2863": {
+      "id": "UCR2021::083_UCR_Anomaly_DISTORTEDresperation9_38000_143411_143511",
+      "record_path": "records/e1c0b491545b2863.json",
+      "record_sha256": "cc082bc69ce0f192f363b206b73102b8f56cf6a040ab3c5eae794b4555382fb8",
+      "scores_path": "scores/e1c0b491545b2863.npz",
+      "scores_sha256": "41dc757d0a5918df03dccb60587cbee865550013fe36ab55f4197da3777c8373"
+    },
+    "eaeb4440580057c0": {
+      "id": "UCR2021::184_UCR_Anomaly_resperation10_48000_130700_131880",
+      "record_path": "records/eaeb4440580057c0.json",
+      "record_sha256": "e979ce24e5036ce776071c8f772b0a968c809f6db88016a6b788f4ec149e8623",
+      "scores_path": "scores/eaeb4440580057c0.npz",
+      "scores_sha256": "62011606a4c983ded0bd6db858d789dd7f7066d3689c550eb553d28911f485fe"
+    },
+    "ec0d377a4813b460": {
+      "id": "UCR2021::131_UCR_Anomaly_GP711MarkerLFM5z5_5000_8612_8716",
+      "record_path": "records/ec0d377a4813b460.json",
+      "record_sha256": "8da9d5df8296bf237666746300b5f576bddd8f71fa6fddb3f2705b1696b33ac0",
+      "scores_path": "scores/ec0d377a4813b460.npz",
+      "scores_sha256": "61d41468f05d07c6d4769f6dae69786e0b2236a02d8a6e995d68455d8011e4eb"
+    },
+    "ed8fa76aae7b8e74": {
+      "id": "UCR2021::077_UCR_Anomaly_DISTORTEDresperation11_58000_110800_110801",
+      "record_path": "records/ed8fa76aae7b8e74.json",
+      "record_sha256": "3b1f82b4023e2addcd8b2a5145b65279136f582247df0917e84a97ddaba7fd50",
+      "scores_path": "scores/ed8fa76aae7b8e74.npz",
+      "scores_sha256": "524c15a0631db16dac213c71d99cd19a4b067955249578d379768b754aa36210"
+    },
+    "eddf9953efa84ef4": {
+      "id": "UCR2021::185_UCR_Anomaly_resperation11_58000_110800_110801",
+      "record_path": "records/eddf9953efa84ef4.json",
+      "record_sha256": "dbf166a6eaf5d867fa0dcb4c4a393f426130c07d3d7119f120537c9afae9f7e6",
+      "scores_path": "scores/eddf9953efa84ef4.npz",
+      "scores_sha256": "ddc83c3d1ff5eb4919f558da0347dbd849da3db7998c90e8d798c6e16fdec3ed"
+    },
+    "eec645316afd2aa6": {
+      "id": "UCR2021::158_UCR_Anomaly_TkeepForthMARS_3500_5988_6085",
+      "record_path": "records/eec645316afd2aa6.json",
+      "record_sha256": "0bddff338a9dcd4d1c3d0bd4fbb3bc655569791482109b52e3195b36e5ce6a56",
+      "scores_path": "scores/eec645316afd2aa6.npz",
+      "scores_sha256": "d3d40829a6886899b3e07f84bd9075077324f6c7e0ad7c7b87bf752e714e3799"
+    },
+    "f4a6d8b49a786cfa": {
+      "id": "UCR2021::018_UCR_Anomaly_DISTORTEDECG4_8000_17000_17100",
+      "record_path": "records/f4a6d8b49a786cfa.json",
+      "record_sha256": "698924eb5622d2b1d220e368af9578cd9c490035e08d35f9a40f7f0187174a7d",
+      "scores_path": "scores/f4a6d8b49a786cfa.npz",
+      "scores_sha256": "3a00994a9f517f008c7866c2df3d19d62261215a3a9b2be84b8e77dc2e6ac58f"
+    },
+    "f4f105a351d0733f": {
+      "id": "TSBADU::504_UCR_id_202_Environment_tr_2046_1st_5549",
+      "record_path": "records/f4f105a351d0733f.json",
+      "record_sha256": "cd7d517495b557da7431928d89ab24feecac33bb1a0b7e31e0a34df1526c4bd6",
+      "scores_path": "scores/f4f105a351d0733f.npz",
+      "scores_sha256": "b12bebc6241794d4f1fbf5f8bcd87d6b9ef8475c927e0ae607f804b8e889b990"
+    },
+    "f75ac79c3a1b006d": {
+      "id": "UCR2021::235_UCR_Anomaly_mit14157longtermecg_18913_75450_75451",
+      "record_path": "records/f75ac79c3a1b006d.json",
+      "record_sha256": "dc32cd9755dc8c314bbc536d35f8d52f75736ceaa08a2b9353da2ae4399daba7",
+      "scores_path": "scores/f75ac79c3a1b006d.npz",
+      "scores_sha256": "f12497f49d11074693b8a90671826034487ffa90e437cef920245d8973e8d509"
+    },
+    "f76527266a91736f": {
+      "id": "TSBADU::361_UCR_id_59_Medical_tr_3000_1st_7175",
+      "record_path": "records/f76527266a91736f.json",
+      "record_sha256": "b99d1c0c9974e44389129ba3ee094da5aad622dc9c2af4fb4ecd41c170808385",
+      "scores_path": "scores/f76527266a91736f.npz",
+      "scores_sha256": "759831886a22c6e03936f5a960390ede9309bfd4144d9d251d980cc73422033a"
+    }
+  },
+  "cost_gates": {
+    "cross_sha256": "d07fb525bc91eb0d5c8219d6a6ffa457144b75703bae842698965a83ed9f5f17",
+    "self_sha256": "bbb572760cac9f2a8c9eb29401a5412ac84bc6644c8cdcf8d687854d4528cfea"
+  },
+  "encoder_gate": {
+    "host_available_gib": 25,
+    "max_gpu_processes": 6,
+    "other_gpu_processes": 1,
+    "s4_runtime_policy": {
+      "max_s4_bench_processes": 4,
+      "max_s4_gpu_processes": 6,
+      "max_total_gpu_processes": 6,
+      "memory_fraction": 0.08,
+      "min_available_gib": 20,
+      "name": "owner_updated_vllm_released",
+      "s4_bench_processes_before_start": 0,
+      "s4_gpu_processes_before_start": 0,
+      "total_gpu_processes_before_start": 1,
+      "vllm_present": false
+    },
+    "s7_memory_fraction": 0.25
+  },
+  "end_to_end_seconds": 19056.352335794974,
+  "labels_read_scope": "E1-only; synthetic labels generated from frozen fixture",
+  "progress": {
+    "completed": 110,
+    "last_id": "SYNTHETIC::F1_online_period_shift_v1",
+    "total": 110
+  },
+  "signature": {
+    "cohort_sha256": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+    "cost_gate_sha256": {
+      "cross": "d07fb525bc91eb0d5c8219d6a6ffa457144b75703bae842698965a83ed9f5f17",
+      "self": "bbb572760cac9f2a8c9eb29401a5412ac84bc6644c8cdcf8d687854d4528cfea"
+    },
+    "sha256": {
+      "B0.py": "b52a404c3994eb7f9884b4ba2794ed8ff7a905c96789a2e957da80dc71fa31a3",
+      "cells.py": "d8b3d77c5875c5d168dcc1e903e609fde378e84b6a412114efe9d70bea33d981",
+      "cohort.csv": "814c21a00f2e4629532e3645ca527ee09e9bd34c6428a441f83ddacd6cd4e047",
+      "config.json": "8c0448941c3b70da2f76ac178f33c674385dcafa3e51f5a5bd5304e96cd39f18",
+      "encoder.py": "8f02eb0209c4f5edf9c73649faf0afded65b4e31b856dbaf675d59f7c2673d67",
+      "logic.py": "da85719cbd69ce773181283a3b81ce1f22bfe18d2fb7bef0cbe77dfea24b09b1",
+      "online_contracts.py": "4268ba50dd3bb2e701280d3fc01c0a8a37e5460e8c4ede5d9df69e84e9c3acbc",
+      "online_report.py": "a6a449d215ac83cc5a738d8689452467b11a97ad3964a7d01b19fc83d78b73e5",
+      "period.py": "3d4bf5aebca65ccdf973d1d8aca98a4b3748570021e174af503665202ff8ba2b",
+      "prefix.py": "9a3d085909110ba3dff9f210165d41c68350756a926455da83bed94ad0464653",
+      "run_online.py": "fb552f0fa1913e59ca610b415a50f44005efe2dbd728bf77ebb6e56a7383d2ee",
+      "run_preflight.py": "b011e3ba0b301aa54fe5893f1e79d84ecd4193735c83c7e8b4828237f2b223e7",
+      "synthetic_fixture.py": "26384acb82a15a8c609e54b8dcb2277e8a3002461113e9d8d6c7c7e519d9d57a",
+      "visual.py": "f4d74b2ae9dc312ae33051aa7a377f35b0c6749699a80f8fd0de97f978b5af96"
+    },
+    "source_index_sha256": "d9a89ae686390b92609c0146dd11989e7ace57e0effa8a22be7f73eddc4091af",
+    "weight_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+  },
+  "signature_sha256": "5c43623a91015b2ad423307f9dff8ce810473d773f702512f13250d00672652f",
+  "source": "S12_FUSE/L E==1 cohort plus deterministic synthetic fixture",
+  "status": "COMPLETE"
+}

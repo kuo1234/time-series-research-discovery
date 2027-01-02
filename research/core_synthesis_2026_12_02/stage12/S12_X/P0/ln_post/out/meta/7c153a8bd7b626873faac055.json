@@ -1,0 +1,45 @@
+{
+ "encode_seconds": 2.3730202479928266,
+ "fingerprint": {
+  "id": "TSBADU::385_UCR_id_83_Environment_tr_2046_1st_6006",
+  "input_sha256": "d9771dd7f85cfd9c14fb6c13a1437009d722457064c1cb935559dc18fe42e767",
+  "s7_sha256": "b52a404c3994eb7f9884b4ba2794ed8ff7a905c96789a2e957da80dc71fa31a3",
+  "script_sha256": "5435a2792a1003826c3c664aefb32a817c6794284ae38381ed0ac636c6e5ec4c",
+  "starts_sha256": "e87813789d97eadb85c19d91c63d8c4d3d08a76bd45a0b33bcff7d0d26668400",
+  "version": "S12-X-P0-LNPOST-v1",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "xlib_sha256": "0fe2619198fbbf9bfdbc84ea46fc60038b3e4189fb452d3cb1d7e28326c6e539"
+ },
+ "flags": {
+  "cudnn_tf32": true,
+  "device": "NVIDIA RTX A6000",
+  "matmul_tf32": false,
+  "open_clip": "3.2.0",
+  "torch": "2.13.0+cu130"
+ },
+ "legal_min": {
+  "LN6": 126,
+  "N12": 126,
+  "X12": 126,
+  "X6": 126,
+  "cos-LN6": 126,
+  "cos-N12": 126,
+  "cos-X12": 126,
+  "cos-X6": 126
+ },
+ "ln12_identical": true,
+ "ln12_vs_native_max_abs": 0.0,
+ "n_views": 133,
+ "npz_sha256": "5a8da5d352181606e8e78c7c48a1e089465de789c5241783422b7b64ecc43ae7",
+ "peak_gpu_bytes": 1399279616,
+ "seconds": {
+  "LN6": 1.9044981129991356,
+  "N12": 1.514672685007099,
+  "X12": 1.9475507049937733,
+  "X6": 1.8034610229951795,
+  "cos-LN6": 0.5079733479942661,
+  "cos-N12": 0.5306157080049161,
+  "cos-X12": 0.4885488389991224,
+  "cos-X6": 0.4974044609989505
+ }
+}

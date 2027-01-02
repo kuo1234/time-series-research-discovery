@@ -1,0 +1,49 @@
+
+Part E | 11 selected events | fusion first post-NMS event minus Kth window, z units
+id K post_B0 post_W6 post_mean event_start kth_start delta_B0 delta_W6 delta_mean
+001 8 1 1 1 52100 66680 +1.482136 +0.989300 +1.235718
+048 2 17 1 8 5900 6500 -0.494220 +0.226831 -0.133695
+081 25 955 342 917 158160 75840 -1.890693 -0.659437 -1.275065
+189 25 131 69 111 158220 126900 -0.520312 -0.646337 -0.583324
+234 14 42 64 46 24373 56473 -0.323386 -0.781819 -0.552602
+387 1 3 1 1 5346 5346 +0.000000 +0.000000 +0.000000
+419 2 1 1 1 6060 5940 +0.854242 +0.480265 +0.667253
+496 1 12 3 7 5286 2166 -1.372075 +0.304873 -0.533601
+780 1 1 1 1 800 800 +0.000000 +0.000000 +0.000000
+797 1 2 1 2 740 1100 -0.130969 +0.007089 -0.061940
+806 1 2 1 1 680 680 +0.000000 +0.000000 +0.000000
+max absolute error of archived vs independently combined means 3.93e-13
+
+Part B | U=unrestricted, P=OM-PERM, I=OM-IND | unweighted series means
+arm K AP VUS hits rescued_vs_B0 lost_vs_B0
+B0 81 0.25082 0.38660 3 - -
+12h-U 81 0.25082 0.38660 3 - -
+6-U 81 0.17602 0.24063 6 387,797,806 -
+12h-P 81 0.30919 0.35798 6 048,387,806 -
+6-P 81 0.25793 0.36754 7 048,387,797,806 -
+12h-I 81 0.28974 0.38988 6 048,387,806 -
+6-I 81 0.25004 0.33234 6 048,387,806 -
+12-P 81 0.30919 0.35822 6 048,387,806 -
+id K first post-NMS rank B0 12h-U 6-U 12h-P 6-P 12h-I 6-I 12-P
+001 8 1 1 1 1 1 1 1 1
+048 2 17 17 26 2 1 2 1 2
+081 25 955 955 730 974 342 936 340 974
+189 25 131 131 130 132 69 127 134 132
+234 14 42 42 105 24 64 31 61 24
+387 1 3 3 1 1 1 1 1 1
+419 2 1 1 1 1 1 1 1 1
+496 1 12 12 2 11 3 12 2 11
+780 1 1 1 1 1 1 1 1 1
+797 1 2 2 1 2 1 2 2 2
+806 1 2 2 1 1 1 1 1 1
+6-P only vs both controls []
+6-U and 12h-P agreement on rescues ['387', '806']
+B0 max hits ['001', '387', '419', '780', '806']
+E1 selected 11 | gains in group-balanced recall vs B0 | leave-one-group-out range (pp)
+6-U +27.778 +18.750 +31.250
+12h-P +27.778 +18.750 +31.250
+6-P +38.889 +31.250 +43.750
+mean+W6 +16.667 +6.250 +18.750
+E1 sizes | 9 layers, one readout, FP32, no headers or compression
+points, aligned encoder windows, evaluation windows 6199206 102959 74705
+bytes: full token, full point, evaluation mean 747235238400 223171416 2689380

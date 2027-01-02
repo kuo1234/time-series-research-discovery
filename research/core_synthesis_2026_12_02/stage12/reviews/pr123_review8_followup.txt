@@ -1,0 +1,41 @@
+P1b. seed policy | stable correct/40 | stable active | speed active/8 | white/walk active per 20 | missed stable (P,h)
+70131 original 34 40 0 0 20 [(16, 32), (16, 32), (16, 32), (16, 32), (55, 112), (55, 112)]
+70131 veto 34 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112)]
+70131 neighbor 34 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112)]
+70131 first 30 34 0 0 0 [(16, None), (16, None), (16, None), (16, None), (253, 128), (253, None), (317, 160), (317, 160), (401, None), (401, 200)]
+70131 relative 36 36 0 0 0 [(16, None), (16, None), (16, None), (16, None)]
+70131 multiples 34 34 0 0 0 [(16, None), (16, None), (16, None), (16, None), (83, None), (83, None)]
+70247 original 32 40 0 0 20 [(16, 32), (16, 32), (16, 32), (16, 32), (55, 112), (55, 112), (55, 112), (55, 112)]
+70247 veto 32 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112), (55, 112), (55, 112)]
+70247 neighbor 32 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112), (55, 112), (55, 112)]
+70247 first 30 35 0 0 0 [(16, None), (16, None), (16, None), (16, None), (253, 128), (253, 128), (317, 160), (317, 160), (401, None), (401, 200)]
+70247 relative 34 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112)]
+70247 multiples 32 32 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, None), (55, None), (83, None), (83, None)]
+70369 original 34 40 0 0 20 [(16, 32), (16, 32), (16, 32), (16, 32), (55, 112), (55, 112)]
+70369 veto 34 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112)]
+70369 neighbor 34 36 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, 112), (55, 112)]
+70369 first 30 34 0 0 0 [(16, None), (16, None), (16, None), (16, None), (253, 128), (253, None), (317, 160), (317, 160), (401, None), (401, 200)]
+70369 relative 36 36 0 0 0 [(16, None), (16, None), (16, None), (16, None)]
+70369 multiples 36 36 0 0 0 [(16, None), (16, None), (16, None), (16, None)]
+median original 33 39 0 0 20 [(16, 32), (16, 32), (16, 32), (16, 32), (55, None), (55, 112), (55, 112)]
+median veto 33 35 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, None), (55, 112), (55, 112)]
+median neighbor 33 35 0 0 0 [(16, None), (16, None), (16, None), (16, None), (55, None), (55, 112), (55, 112)]
+median first 30 34 0 0 0 [(16, None), (16, None), (16, None), (16, None), (253, 128), (253, None), (317, 160), (317, 160), (401, None), (401, 200)]
+median relative 36 36 0 0 0 [(16, None), (16, None), (16, None), (16, None)]
+median multiples 36 36 0 0 0 [(16, None), (16, None), (16, None), (16, None)]
+walk 28>32 on full/left/right for every origin 60
+WHITEN. mode weighting n | SS SC CS CC | SC-SS CS-SS CC-CS | SS+CC-SC-CS | units with positive interaction, SC below SS, CS below SS
+L2 id 106 0.79793 0.51323 0.79793 0.51323 -0.28471 0.00000 -0.28471 0.00000 0 96 0
+L2 input_sha256 75 0.80841 0.50892 0.80841 0.50892 -0.29950 0.00000 -0.29950 0.00000 0 66 0
+L2 group 6 0.82349 0.51433 0.82349 0.51433 -0.30916 0.00000 -0.30916 0.00000 0 6 0
+L2 SC<SS for all banks 93 CS>.5 for all banks 94
+pos id 106 0.82570 0.40101 0.81248 0.51400 -0.42469 -0.01322 -0.29848 0.12621 87 98 62
+pos input_sha256 75 0.84080 0.38491 0.82096 0.51804 -0.45588 -0.01983 -0.30292 0.15296 61 71 47
+pos group 6 0.84883 0.39249 0.83241 0.52875 -0.45634 -0.01642 -0.30365 0.15269 6 6 4
+pos SC<SS for all banks 97 CS>.5 for all banks 98
+PCW id 106 0.84077 0.26803 0.81956 0.51409 -0.57274 -0.02121 -0.30547 0.26727 93 103 72
+PCW input_sha256 75 0.85456 0.25365 0.82604 0.51551 -0.60091 -0.02852 -0.31053 0.29038 66 73 54
+PCW group 6 0.85871 0.25144 0.83526 0.49659 -0.60726 -0.02345 -0.33867 0.26859 6 6 5
+PCW SC<SS for all banks 102 CS>.5 for all banks 98
+R2 toy. Stale z rejected by GPU resume, accepted by CPU loader + current metadata checks.
+Raw local hash, final mean, final max, forced fallback to B0 6568ac48139f 3030fbb7cd38 141fb808cb9b 7a7bff30634d

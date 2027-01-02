@@ -1,0 +1,170 @@
+Matched all predictions 600
+stable N 152
+harmonic answered, stage1_fail, disagree 150 1 1
+first.dip answered, stage1_fail, disagree 150 0 2
+left28 answered, stage1_fail, disagree 117 35 0
+stable 152 answered hit10 hit5 hit2 median_signed%_answered median_abs%_answered
+harmonic 150 150 148 26 -2.782 2.793
+first.dip 150 150 150 148 +0.072 0.402
+left28 117 117 117 115 +0.000 0.402
+best 148 146 143 126 +0.396 0.554
+edge.01 147 147 146 136 -0.941 1.016
+edge.025 149 149 148 97 -1.765 1.765
+edge.10 151 151 125 3 -4.219 4.219
+component 151 150 147 130 +0.398 0.562
+fixed400 152 35 21 11 -14.711 16.492
+same_gate 150 149 146 129 +0.409 0.566
+dip_else_h 152 152 152 149 +0.000 0.403
+h_else_dip 152 152 150 28 -2.770 2.782
+near_peak 150 150 150 148 +0.000 0.407
+oracle 10 N both H_only D_only H_or_D any_three 152 148 2 2 152 152
+oracle 2 N both H_only D_only H_or_D any_three 152 24 2 124 150 150
+variable N 42
+harmonic answered, stage1_fail, disagree 23 11 8
+first.dip answered, stage1_fail, disagree 20 17 5
+left28 answered, stage1_fail, disagree 3 38 1
+variable 42 answered hit10 hit5 hit2 median_signed%_answered median_abs%_answered
+harmonic 23 22 18 6 -2.825 3.349
+first.dip 20 20 19 18 +0.000 0.517
+left28 3 3 3 3 -0.469 0.469
+best 23 20 19 16 +0.592 1.157
+edge.01 23 21 18 12 -1.092 1.656
+edge.025 22 21 18 9 -1.647 2.530
+edge.10 26 24 14 3 -4.293 4.697
+component 22 20 19 16 +0.514 1.048
+fixed400 42 11 3 1 -7.407 15.756
+same_gate 23 21 20 16 +0.592 1.157
+dip_else_h 25 25 23 18 +0.000 1.266
+h_else_dip 25 24 20 8 -2.600 3.057
+near_peak 23 21 20 17 -0.268 1.266
+oracle 10 N both H_only D_only H_or_D any_three 42 17 5 3 25 25
+oracle 2 N both H_only D_only H_or_D any_three 42 5 1 13 19 19
+outside N 4
+harmonic answered, stage1_fail, disagree 3 1 0
+first.dip answered, stage1_fail, disagree 3 1 0
+left28 answered, stage1_fail, disagree 1 3 0
+too_few N 2
+harmonic answered, stage1_fail, disagree 1 1 0
+first.dip answered, stage1_fail, disagree 1 1 0
+left28 answered, stage1_fail, disagree 0 2 0
+stable range 304.0 600.0 all answered 177
+perm mean, max, p 57.2175 80 9.999000099990002e-05
+max constant hit10 87
+10 harmonic vs first.dip +2/-2 +0.000 [-2.632,+2.632] pp
+10 harmonic vs left28 +33/-0 +21.711 [+15.132,+28.289] pp
+10 harmonic vs fixed400 +116/-1 +75.658 [+68.421,+82.237] pp
+10 same_gate vs harmonic +0/-1 -0.658 [-1.974,+0.000] pp
+10 component vs harmonic +1/-1 +0.000 [-1.974,+1.974] pp
+10 near_peak vs harmonic +0/-0 +0.000 [+0.000,+0.000] pp
+10 dip_else_h vs harmonic +2/-0 +1.316 [+0.000,+3.289] pp
+5 harmonic vs first.dip +2/-4 -1.316 [-4.605,+1.974] pp
+5 harmonic vs left28 +32/-1 +20.395 [+13.816,+26.974] pp
+5 harmonic vs fixed400 +127/-0 +83.553 [+77.632,+89.474] pp
+5 same_gate vs harmonic +1/-3 -1.316 [-3.947,+1.316] pp
+5 component vs harmonic +2/-3 -0.658 [-3.289,+1.974] pp
+5 near_peak vs harmonic +2/-0 +1.316 [+0.000,+3.289] pp
+5 dip_else_h vs harmonic +4/-0 +2.632 [+0.658,+5.263] pp
+2 harmonic vs first.dip +2/-124 -80.263 [-86.842,-73.026] pp
+2 harmonic vs left28 +9/-98 -58.553 [-67.763,-48.684] pp
+2 harmonic vs fixed400 +23/-8 +9.868 [+2.632,+17.105] pp
+2 same_gate vs harmonic +112/-9 +67.763 [+58.553,+76.974] pp
+2 component vs harmonic +113/-9 +68.421 [+59.211,+77.632] pp
+2 near_peak vs harmonic +123/-1 +80.263 [+73.684,+86.842] pp
+2 dip_else_h vs harmonic +124/-1 +80.921 [+74.342,+86.842] pp
+both answered 148
+harmonic both hit2, median abs%, median signed%, median drift in periods after 10 cycles 25 2.793 -2.782 0.279
+first.dip both hit2, median abs%, median signed%, median drift in periods after 10 cycles 146 0.403 +0.000 0.040
+same_gate both hit2, median abs%, median signed%, median drift in periods after 10 cycles 127 0.571 +0.429 0.057
+near_peak both hit2, median abs%, median signed%, median drift in periods after 10 cycles 146 0.403 +0.000 0.040
+harmonic signed hit quantiles%, median points, shorter/equal/longer [-3.7861 -2.7816 -1.6799] -12.75 149 0 1
+first.dip signed hit quantiles%, median points, shorter/equal/longer [-0.6448  0.0719  0.8   ] 0.25 53 22 75
+harmonic answered: refined right, median step, same as global max 150 15.0 148
+both, abs closer dip/harmonic/tie 144 4 0
+first.dip grid oracle max nearest lag error% 0.613
+Ideal cosine, truth / harmonic / component
+40 40 40
+100 99 100
+200 196 200
+300 291 300
+400 384 400
+500 476 500
+560 525 560
+600 560 600
+P8
+stable 180 answered hit10 hit5 hit2 median_signed%_answered median_abs%_answered
+harmonic 179 179 179 156 +0.000 0.000
+first.dip 167 148 138 119 +0.000 1.266
+left28 161 134 126 114 +0.288 0.546
+best 153 137 137 134 +0.000 0.000
+edge.01 179 179 179 179 +0.000 0.000
+edge.025 179 179 179 175 +0.000 0.000
+edge.10 173 169 166 127 +0.000 0.000
+component 179 179 179 176 +0.000 0.000
+fixed400 180 0 0 0 +406.329 406.329
+same_gate 179 179 179 176 +0.000 0.000
+dip_else_h 180 161 151 131 +0.000 0.546
+h_else_dip 180 180 179 156 +0.000 0.000
+near_peak 179 179 168 147 +0.000 0.386
+oracle 10 N both H_only D_only H_or_D any_three 180 147 32 1 180 180
+oracle 2 N both H_only D_only H_or_D any_three 180 97 59 22 178 178
+oracle 10 N both H_only D_only H_or_D any_three 72 59 12 1 72 72
+oracle 2 N both H_only D_only H_or_D any_three 72 31 40 0 71 71
+synthetic >=304 N hit10 hit2 48 48 25
+synthetic <304 N hit10 hit2 132 131 131
+edge n 72 negative n 160 changing/ambiguous n 36
+edge10 edge2 negatives worst_negative_count changing_answered
+harmonic 71 71 0 0 0
+first.dip 60 31 0 0 10
+left28 42 22 5 5 5
+best 34 34 0 0 0
+edge.01 71 71 0 0 0
+edge.025 71 71 0 0 0
+edge.10 71 71 0 0 0
+component 71 71 0 0 0
+fixed400 0 0 160 20 36
+same_gate 71 71 0 0 0
+dip_else_h 68 39 0 0 10
+h_else_dip 72 71 0 0 10
+near_peak 71 39 0 0 0
+P9
+Matched all predictions 2544
+stable 300 answered hit10 hit5 hit2 median_signed%_answered median_abs%_answered
+harmonic 215 182 180 134 -1.099 1.294
+first.dip 237 197 178 120 +0.000 1.186
+left28 207 172 153 115 +0.303 1.186
+best 199 174 174 161 +0.000 0.339
+edge.01 209 180 179 172 -0.339 0.467
+edge.025 215 184 182 165 -0.562 0.935
+edge.10 215 181 169 107 -1.695 2.330
+component 218 183 183 170 +0.000 0.395
+fixed400 300 20 0 0 +334.783 334.783
+same_gate 215 180 180 167 +0.000 0.395
+dip_else_h 251 211 190 128 +0.000 1.186
+h_else_dip 251 215 206 138 -1.099 1.639
+near_peak 215 179 166 130 +0.303 0.935
+oracle 10 N both H_only D_only H_or_D any_three 300 162 20 35 217 219
+oracle 2 N both H_only D_only H_or_D any_three 300 74 60 46 180 184
+oracle 10 N both H_only D_only H_or_D any_three 120 52 9 31 92 93
+oracle 2 N both H_only D_only H_or_D any_three 120 9 52 0 61 61
+synthetic >=304 N hit10 hit2 80 53 5
+synthetic <304 N hit10 hit2 220 129 129
+edge n 120 negative n 512 changing/ambiguous n 36
+edge10 edge2 negatives worst_negative_count changing_answered
+harmonic 61 61 0 0 9
+first.dip 83 9 1 1 18
+left28 61 6 38 38 15
+best 41 41 0 0 13
+edge.01 57 57 0 0 14
+edge.025 59 59 0 0 11
+edge.10 61 61 0 0 9
+component 61 61 0 0 12
+fixed400 0 0 512 64 36
+same_gate 61 61 0 0 9
+dip_else_h 88 14 1 1 21
+h_else_dip 90 61 1 1 21
+near_peak 58 15 0 0 9
+base harmonic hit10/stage1_fail/disagree/wrong; first.dip/near_peak hit10 55 4 1 0 57 53
+low harmonic hit10/stage1_fail/disagree/wrong; first.dip/near_peak hit10 10 50 0 0 18 10
+pulse harmonic hit10/stage1_fail/disagree/wrong; first.dip/near_peak hit10 53 1 5 1 57 53
+saw harmonic hit10/stage1_fail/disagree/wrong; first.dip/near_peak hit10 54 3 2 1 59 53
+weak harmonic hit10/stage1_fail/disagree/wrong; first.dip/near_peak hit10 10 18 1 31 6 10

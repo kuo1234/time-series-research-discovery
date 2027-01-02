@@ -1,0 +1,44 @@
+[
+  {
+    "id": "TSBADU::001_NAB_id_1_Facility_tr_1007_1st_2014",
+    "arm": "G120",
+    "T": 4031,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "id": "TSBADU::001_NAB_id_1_Facility_tr_1007_1st_2014",
+    "arm": "G60",
+    "T": 4031,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "id": "TSBADU::002_NAB_id_2_WebService_tr_1500_1st_4106",
+    "arm": "G120",
+    "T": 6000,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "id": "TSBADU::002_NAB_id_2_WebService_tr_1500_1st_4106",
+    "arm": "G60",
+    "T": 6000,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "id": "TSBADU::005_NAB_id_5_Traffic_tr_594_1st_1645",
+    "arm": "G120",
+    "T": 2379,
+    "max_abs": 0.0,
+    "different": 0
+  },
+  {
+    "id": "TSBADU::005_NAB_id_5_Traffic_tr_594_1st_1645",
+    "arm": "G60",
+    "T": 2379,
+    "max_abs": 0.0,
+    "different": 0
+  }
+]

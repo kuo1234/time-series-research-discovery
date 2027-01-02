@@ -1,0 +1,71 @@
+{
+ "series": 559,
+ "no_test_event": [
+  "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17"
+ ],
+ "P0_empty": [
+  "TSBADU::140_MSL_id_1_Sensor_tr_530_1st_630",
+  "TSBADU::145_MSL_id_6_Sensor_tr_530_1st_630",
+  "TSBADU::147_MSL_id_8_Sensor_tr_590_1st_690",
+  "TSBADU::183_SMD_id_6_Facility_tr_5925_1st_17580",
+  "TSBADU::195_SMD_id_18_Facility_tr_5925_1st_17580",
+  "TSBADU::205_SMD_id_28_Facility_tr_5925_1st_17580",
+  "TSBADU::331_UCR_id_29_Facility_tr_50000_1st_837400",
+  "TSBADU::531_SMAP_id_1_Sensor_tr_1811_1st_4510",
+  "TSBADU::534_SMAP_id_4_Sensor_tr_1968_1st_4370",
+  "TSBADU::539_SMAP_id_9_Sensor_tr_1857_1st_4270",
+  "UCR2021::240_UCR_Anomaly_taichidbS0715Master_240030_884100_884200"
+ ],
+ "P0_empty_but_reliable": [],
+ "unreliable": 99,
+ "by_source_stratum": {
+  "TSBADU/MULTI": 167,
+  "TSBADU/NO_EVENT": 1,
+  "TSBADU/TSB-SINGLE": 148,
+  "UCR2021/UCR": 243
+ },
+ "single": 391,
+ "multi": 167,
+ "multi_events": 14663,
+ "ucr_not_single": [],
+ "train_labels": [
+  "TSBADU::009_NAB_id_9_Traffic_tr_500_1st_438",
+  "TSBADU::010_NAB_id_10_WebService_tr_500_1st_271",
+  "TSBADU::032_WSD_id_4_WebService_tr_4559_1st_11822",
+  "TSBADU::113_WSD_id_85_WebService_tr_500_1st_335",
+  "TSBADU::149_Stock_id_1_Finance_tr_500_1st_7",
+  "TSBADU::151_Stock_id_3_Finance_tr_500_1st_62",
+  "TSBADU::155_Stock_id_7_Finance_tr_500_1st_18",
+  "TSBADU::156_Stock_id_8_Finance_tr_500_1st_24",
+  "TSBADU::160_Stock_id_12_Finance_tr_500_1st_14",
+  "TSBADU::162_Stock_id_14_Finance_tr_500_1st_4",
+  "TSBADU::165_Stock_id_17_Finance_tr_500_1st_7",
+  "TSBADU::166_Stock_id_18_Finance_tr_500_1st_18",
+  "TSBADU::188_SMD_id_11_Facility_tr_500_1st_392",
+  "TSBADU::257_TAO_id_1_Environment_tr_500_1st_3",
+  "TSBADU::258_TAO_id_2_Environment_tr_500_1st_4",
+  "TSBADU::271_IOPS_id_12_WebService_tr_500_1st_341",
+  "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17",
+  "TSBADU::278_NEK_id_2_WebService_tr_500_1st_64",
+  "TSBADU::282_NEK_id_6_WebService_tr_500_1st_64",
+  "TSBADU::287_TODS_id_1_Synthetic_tr_500_1st_11",
+  "TSBADU::288_TODS_id_2_Synthetic_tr_500_1st_65",
+  "TSBADU::289_TODS_id_3_Synthetic_tr_500_1st_26",
+  "TSBADU::290_TODS_id_4_Synthetic_tr_500_1st_26",
+  "TSBADU::292_TODS_id_6_Synthetic_tr_500_1st_11",
+  "TSBADU::293_TODS_id_7_Synthetic_tr_500_1st_7",
+  "TSBADU::294_TODS_id_8_Synthetic_tr_500_1st_200",
+  "TSBADU::296_TODS_id_10_Synthetic_tr_500_1st_26",
+  "TSBADU::297_TODS_id_11_Synthetic_tr_500_1st_7",
+  "TSBADU::298_TODS_id_12_Synthetic_tr_500_1st_0",
+  "TSBADU::299_TODS_id_13_Synthetic_tr_500_1st_65",
+  "TSBADU::301_TODS_id_15_Synthetic_tr_500_1st_245"
+ ],
+ "event_crosses_cut": [
+  "TSBADU::009_NAB_id_9_Traffic_tr_500_1st_438",
+  "TSBADU::282_NEK_id_6_WebService_tr_500_1st_64"
+ ],
+ "non_binary": [],
+ "non_finite": [],
+ "test_lt_240": []
+}

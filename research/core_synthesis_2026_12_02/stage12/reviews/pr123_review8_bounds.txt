@@ -1,0 +1,32 @@
+E0 unique x, duplicate clusters, IDs, clusters with different cut and identical streams 397 45 98 36
+E1 archived. group, N, K=1, B0 first, B0, W6, B0max, B0+W6/mean
+G01575ecc7273 1 1 1 1 1 1 1
+G224b0aa2bc68 6 0 1 3 3 5 4
+G53177fc76136 1 1 0 0 1 0 0
+G5fbce1e339da 7 0 7 7 7 7 7
+G6d6389bc3b33 32 0 24 26 26 26 26
+G79bab158ebeb 21 0 16 16 19 17 16
+G7f61bb3c10e6 25 25 8 8 19 21 15
+G8453500139c8 1 1 0 0 1 1 1
+Gc69199e74fe7 15 0 15 15 15 14 15
+Groups 9 E1 pp W6/max/mean over B0 28.698 20.381 16.074
+Groups 5 E1 pp W6/max/mean over B0 2.857 6.286 3.333
+R01 signals and choose matched 450 x 12 early orders
+Minimum train margin of r50.OM against each competitor, pp summed over groups. E0 full, E0 minus most favorable group, worst E1, guaranteed sum, minimum mean pp over 226 folds
+B0 396.7570 296.7570 -39.5833 257.1737 1.1481
+r25.W6 222.2640 122.2640 -108.3333 13.9307 0.0622
+r25.L6 431.8325 331.8325 -108.3333 223.4991 0.9978
+r25.OM 186.4920 119.8254 -108.3333 11.4920 0.0513
+r25.max 440.6627 340.6627 -108.3333 232.3294 1.0372
+r50.W6 208.7444 158.7444 -132.1429 26.6015 0.1188
+r50.L6 444.2181 344.2181 -132.1429 212.0753 0.9468
+r50.max 774.0584 674.0584 -132.1429 541.9155 2.4193
+If R0 passes. Outer-fold delta bounds, paired bootstrap at each endpoint. Stratum, groups, low mean/lo/hi, high mean/lo/hi
+ALL 225 1.5874 0.2545 3.0471 2.1747 0.7755 3.6722
+E0 216 1.8368 0.4921 3.3105 1.8368 0.4921 3.3105
+E1 9 -4.3981 -11.8056 0.0000 10.2844 0.0000 21.9577
+UCR 47 2.3247 -3.1915 8.8652 5.2296 -0.6304 11.8278
+TSB-SINGLE 83 0.4016 0.0000 1.2048 0.8835 0.0000 2.0080
+TSB-MULTI 126 1.8980 0.7879 3.1397 1.8980 0.7879 3.1397
+E0 Yahoo matched geometry, T=1421 single at 893, cut 500 K1, n and B0/W6/mean hits 8 8 8 8
+E1 Yahoo matched geometry, T=1421 single at 893, cut 500 K1, n and B0/W6/mean hits 3 1 3 2

@@ -1,0 +1,34 @@
+holdout,fold,dataset,arm,F1_max
+family,NAB,Art,G,1
+family,NAB,AWS,G,0.5517241379
+family,NAB,AdEx,G,0.3125
+family,NAB,Traffic,G,0.5384615385
+family,NAB,Tweets,G,0.5396825397
+family,NASA,MSL,H,0.4375
+family,NASA,SMAP,H,0.6863905325
+family,Yahoo,A1,S,0.4393673111
+family,Yahoo,A2,S,0.5842026826
+family,Yahoo,A3,S,0.5755182626
+family,Yahoo,A4,S,0.3246753247
+dataset,A1,A1,G,0.485106383
+dataset,A2,A2,G,0.6701754386
+dataset,A3,A3,G,0.6814469078
+dataset,A4,A4,G,0.3686982694
+dataset,AWS,AWS,G,0.5517241379
+dataset,AdEx,AdEx,G,0.3125
+dataset,Art,Art,G,1
+dataset,MSL,MSL,H,0.4375
+dataset,SMAP,SMAP,G,0.7191011236
+dataset,Traffic,Traffic,G,0.5384615385
+dataset,Tweets,Tweets,H,0.4590163934
+within_dataset_input,A1,A1,G=67,0.485106383
+within_dataset_input,A2,A2,G=100,0.6701754386
+within_dataset_input,A3,A3,G=100,0.6814469078
+within_dataset_input,A4,A4,G=97 H=3,0.3582089552
+within_dataset_input,AWS,AWS,G=5 H=12,0.5
+within_dataset_input,AdEx,AdEx,H=2 S=3,0.3829787234
+within_dataset_input,Art,Art,L=6,1
+within_dataset_input,MSL,MSL,L=26 G=1,0.4545454545
+within_dataset_input,SMAP,SMAP,G=53,0.7191011236
+within_dataset_input,Traffic,Traffic,L=4 H=3,0.5454545455
+within_dataset_input,Tweets,Tweets,G=8 S=2,0.5245901639

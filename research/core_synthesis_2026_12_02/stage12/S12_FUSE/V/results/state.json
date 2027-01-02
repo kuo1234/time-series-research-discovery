@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-17T18:54:58.928277+00:00",
+  "finished": "2026-12-17T22:07:30.083574+00:00",
+  "labels_ever_opened": true,
+  "outputs": {
+    "cost.csv": "a45e02a3191028a454b0dd339bec55d587c7cee8b765e039bdabe947640db059",
+    "estimates.csv": "5fdf02f13d6c24c51d78f6e9f924885829dc738ab7c1d6f2babb3c96e581cd5f",
+    "events.csv": "3dabb1304386f6d926f6173e0ad968e9900741e20e20a08d8f20337b5006a0c3",
+    "first_open.json": "677499329493f749d5cbb611a82c3e6ea76dac0db8c00cb5863d5d8218e95e17",
+    "retention.csv": "4f4f22f861c7b140436c1c2a9a7409ffe3f52ae0beee1a47ddfcfbc80804df99",
+    "series.csv": "1be03fd9b76460e60abf9c596ec38d2417e8b074992c19f45e01c7df4d1be8f2",
+    "sources.csv": "e8915b918a17a616f43922880ce252172916514c0454b2391de5017ea11135a0",
+    "summary.json": "8dd2973e4d68a55502c7e14e2cb16ea4c8400f4eed201821d58b0cfebe8a7a13",
+    "systems.csv": "11360ad4a4dab085bc13e52da9f563b9c673370b6df76397471db71d232fa008"
+  },
+  "phase": "complete",
+  "scores_sha256": "771b81c360d69388f17688bbf2acd3207528d864cf8b8f1919f4f8e8d4735067",
+  "version": "0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0"
+}

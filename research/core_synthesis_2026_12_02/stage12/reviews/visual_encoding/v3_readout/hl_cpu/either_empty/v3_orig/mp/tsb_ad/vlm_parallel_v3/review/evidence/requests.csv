@@ -1,0 +1,7 @@
+task,subset,views,png,calls,responses
+L3,signal,256,256,256,"{""A"":63,""B"":46,""C"":28,""D"":33,""E"":46,""NONE"":40}"
+L3,blank,32,30,32,"{""NONE"":32}"
+G3,signal,320,320,320,"{""JOINED"":276,""NEITHER"":26,""TWO"":18}"
+G3,blank,32,1,2,"{""JOINED"":2}"
+R3,signal,192,192,192,"{""AB"":48,""AC"":39,""ALL"":63,""BC"":25,""DIFFERENT"":17}"
+R3,blank,32,1,12,"{""ALL"":10,""UNSURE"":2}"

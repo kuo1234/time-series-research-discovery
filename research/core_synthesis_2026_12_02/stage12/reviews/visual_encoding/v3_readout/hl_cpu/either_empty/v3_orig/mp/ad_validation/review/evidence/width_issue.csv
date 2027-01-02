@@ -1,0 +1,5 @@
+batch,source,arm,direction,alpha,marker,width,events,covered,capacity,peak
+R_P11,A1,A+D,F,0.1,LGM_0,4,6,3,5,2
+R_P11,A1,A+D,F,0.1,LGM_0,6,6,3,2,3
+R_P11,A1,A+D,F,0.1,LGM_0,7,4,3,1,2
+R_P11,A1,A+D,F,0.1,LGM_0,17,2,2,0,1

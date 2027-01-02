@@ -1,0 +1,1160 @@
+{
+  "TSBADU::173_MITDB_id_4_Medical_tr_13620_1st_13720": {
+    "T": 650000,
+    "cut": 13620,
+    "x": "d1d8f6177466be2b1404a4ecbd4ef9cde551ca71fde687b1398322719eb69c7b",
+    "z": "9984e4a4a211286974955bf609d7d2d43a1d56852e9ae88265b03c30eef7379f"
+  },
+  "TSBADU::176_MITDB_id_7_Medical_tr_6232_1st_6332": {
+    "T": 650000,
+    "cut": 6232,
+    "x": "7def4b6a25ec8e33f22e209cfe8979889dd398943fae0f5a1ca87dd1be5562ec",
+    "z": "3e90ca99a8ebee326d36e90cb6f9aaf9edea97dce80ed298124986515412a794"
+  },
+  "TSBADU::180_SMD_id_3_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "30579221392013975b323ca55ef8100626177ed03bcd474d99e69a67a7b0d92e",
+    "z": "79e76380fbac6fcb496f1af399929ce8002f21126f51e291ec7b514b73af2105"
+  },
+  "TSBADU::181_SMD_id_4_Facility_tr_5000_1st_15144": {
+    "T": 20000,
+    "cut": 5000,
+    "x": "1e5d579a32f29f5119051b4645cb0356351d355504dc000ab077822f7edb37f5",
+    "z": "21a9e917a44274fa2cb2fb6dbcbe7b940071af55e89a79211e0ab8b2c66c672c"
+  },
+  "TSBADU::187_SMD_id_10_Facility_tr_5000_1st_15849": {
+    "T": 20000,
+    "cut": 5000,
+    "x": "b5aaf3c78968703fa128070a321e704915ab9fcb38a21c8391b950bb2698ec8f",
+    "z": "3e9aead474d5cb18c363cbaaaa0f21b66d4a0d2cfd4f0b7b22f0397de5a9d0ab"
+  },
+  "TSBADU::188_SMD_id_11_Facility_tr_500_1st_392": {
+    "T": 23703,
+    "cut": 500,
+    "x": "df377bd21b28c524209d807c78cc2fbb9063d7bf507c97ac4973bed8bb082fad",
+    "z": "78aa1cb6f81f4ba6d63c99493b2922b9ea05b64ca146eeeb532cef19b4d2bfe5"
+  },
+  "TSBADU::190_SMD_id_13_Facility_tr_7119_1st_15849": {
+    "T": 28479,
+    "cut": 7119,
+    "x": "52d686deecadc37cf2b62cb067b5ae6c58c20053605d4d7cb2e091f903b7c357",
+    "z": "c1b3671330b4c457bd2d478f723ec54ef577128bba0725edc9c54991d21fa5e8"
+  },
+  "TSBADU::191_SMD_id_14_Facility_tr_4596_1st_4696": {
+    "T": 22700,
+    "cut": 4596,
+    "x": "e7c80fb523eb77f11bbddc6e9e28441028f7acd8edd89b8041234d9346bd2c0a",
+    "z": "01a588b2bc40b7341a4c4259d4fed11f8462dba00d9930e507dd4e8c0ccf74f6"
+  },
+  "TSBADU::192_SMD_id_15_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "85bf50b50daa7b917800b3f14113dc84498c46b76556887e5935a08119239691",
+    "z": "74029357349a4ae4120debf7592510dfc398e90b49298a2f6ce244abc585bafc"
+  },
+  "TSBADU::195_SMD_id_18_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "32261cf6d61e7fc9d793334f4233bf6eb75822e3ffcdef2e5c5bdbe49e7e9403",
+    "z": "d5f72fbcb2c5db757ce19bcf8fa39cea27e3a43bbb1814cb802d29686aac0a90"
+  },
+  "TSBADU::199_SMD_id_22_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "99f43dc321d47be3ea125aee7de787504cd126bc7ac34f78ab41634ead6279ff",
+    "z": "a1da6a99574361e8d03b3445b5bb9c8bc5b2b44745419368f418332d0207996f"
+  },
+  "TSBADU::201_SMD_id_24_Facility_tr_7174_1st_21230": {
+    "T": 28696,
+    "cut": 7174,
+    "x": "ae8ad5ac275bb54e7bc9488dcc24a8a7c7f6c4fcb7a46374f2aa28dc0e665ca0",
+    "z": "86414875355e409d69d5ee1548046e8c34176406ff24af4d0a4dcb803336b93c"
+  },
+  "TSBADU::204_SMD_id_27_Facility_tr_5000_1st_15144": {
+    "T": 20000,
+    "cut": 5000,
+    "x": "e51bc171be5a9794c2f27224d9286125780ae9d36581568cfc3e149c34528579",
+    "z": "19677055ee9d411479aa6a6d035d0c890326ba915b711ac5e014e51d937ad280"
+  },
+  "TSBADU::207_SMD_id_30_Facility_tr_7174_1st_21230": {
+    "T": 28696,
+    "cut": 7174,
+    "x": "6e07f3255f7a99fb5fbb7ac513e118a3f154b8cb7673d1e90ebc7299e03b1dbe",
+    "z": "8d5c8ef103d31c6f4f82a197cfd1efb0beedb436194f853de8c43f23c3dd9b58"
+  },
+  "TSBADU::209_SMD_id_32_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "83655270545caf1f7d5080a0f2fc465067c0467a6c61657ff75dae8ebcca45f3",
+    "z": "bc44b56861630c033c2a94d7a7c026aab6addfade388d13ee16af5705c3d03e7"
+  },
+  "TSBADU::212_SMD_id_35_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "ce16edb47114e972259e3cf1270d7d2508c82fb11aa7ba1ffb19c15421e2aaee",
+    "z": "4915ffb2d78677c5ead4bf58a613f3d727d6898f8d0982df79b3fdd7e74ab1ac"
+  },
+  "TSBADU::214_SMD_id_37_Facility_tr_5925_1st_17580": {
+    "T": 23703,
+    "cut": 5925,
+    "x": "730852540d811b63971d5890c876b8858b9be3a909ec641f63d6fb6436585569",
+    "z": "70f67da1ebea4c29859f5d30439d5db3fb1b3edcfc8af11f4d94b988ead56d68"
+  },
+  "TSBADU::219_LTDB_id_4_Medical_tr_3618_1st_3718": {
+    "T": 100000,
+    "cut": 3618,
+    "x": "90d5bfb17da5e5cd890750fcfe2a1929c3506a77f8f0a8b43032f1a297f9834d",
+    "z": "aec581ae2a4c0699e4d5571d9690cb656a91b4f9fa3ca84aa1a74998cd788b00"
+  },
+  "TSBADU::226_MGAB_id_2_Synthetic_tr_20000_1st_45134": {
+    "T": 80000,
+    "cut": 20000,
+    "x": "67faeed971b858d1370c5092fc791c0c67315d751ecae6bf03c442373e198bc8",
+    "z": "6f536308ae180c86b59e534210e9770800239bb8f7d3ab5ff9b9c26e51e73702"
+  },
+  "TSBADU::227_MGAB_id_3_Synthetic_tr_25000_1st_44340": {
+    "T": 100000,
+    "cut": 25000,
+    "x": "f7656ac92ea63f7ddaecc2191b3f325a97f06288cd5ca7a19d791baedea28966",
+    "z": "4573f81a8f89be2e294d076fa162874b457b05a2975bcec2b53ec89868f2edeb"
+  },
+  "TSBADU::229_MGAB_id_5_Synthetic_tr_25000_1st_33098": {
+    "T": 100000,
+    "cut": 25000,
+    "x": "5c05b071502d9d6ff16fbbd50c12d829d004f85af4b95d0f791ad1b2bb08cac0",
+    "z": "1595e40b2144642c232aa0e3c7ef1192af843765d86fefa30db040902d5fd646"
+  },
+  "TSBADU::232_MGAB_id_8_Synthetic_tr_25000_1st_32708": {
+    "T": 100000,
+    "cut": 25000,
+    "x": "9fca3e92c160a6e8db6a103e14ffca5a1fe7b5bd618bab6a45bf351e46c7bf3d",
+    "z": "7b7217d673715039bbcd7e061c3643e4128a2d04b4515f76267962c8174da95b"
+  },
+  "TSBADU::238_SVDB_id_2_Medical_tr_25000_1st_71963": {
+    "T": 100000,
+    "cut": 25000,
+    "x": "cc4fd5c584080e5d6fe442e5ad45ef1c52ac6da8d9dc661f73fa3161497562b6",
+    "z": "ca6dda2355a252f51b6a307452e0f82fe4e94480cbbf3a061bef92a08225cb9c"
+  },
+  "TSBADU::239_SVDB_id_3_Medical_tr_50000_1st_106634": {
+    "T": 230400,
+    "cut": 50000,
+    "x": "a03b4af7efa47e43459ab924791ce02504047ee2309229bfc43a30f6ae2a2192",
+    "z": "38de3a48ecdeabca3a118ce86bf3a5c3dfc172077a9eb9b8c649def0a1c3b013"
+  },
+  "TSBADU::240_SVDB_id_4_Medical_tr_18462_1st_18562": {
+    "T": 130400,
+    "cut": 18462,
+    "x": "e0030fd0bafcc9aa1f85f7d1db09b4005b936c7ab6e47db88e75f019a1e7f9fd",
+    "z": "8c13839d53d09325b32fc1dcdfbd392592b7ca1cb2837a88c51fc6957768512e"
+  },
+  "TSBADU::243_SVDB_id_7_Medical_tr_11393_1st_11493": {
+    "T": 180400,
+    "cut": 11393,
+    "x": "7fe82f13c0893fdb295ad7fb3eea74af78e946207f09483d6e6299a8f89a8b12",
+    "z": "9159afd39b1d6640c81cc48a70e9ab8f516fe4af28a75cfd3d74ebd4433a2fb8"
+  },
+  "TSBADU::244_SVDB_id_8_Medical_tr_17803_1st_17903": {
+    "T": 130400,
+    "cut": 17803,
+    "x": "53fd6536df206148c90ea470030ed57ead5148045fb1fcba62556e178f0449a2",
+    "z": "6d26cdd37c4281fde771575ec11d24aefa30ffd311733839006248c9bb62a71b"
+  },
+  "TSBADU::246_SVDB_id_10_Medical_tr_20100_1st_68460": {
+    "T": 80400,
+    "cut": 20100,
+    "x": "1dc793725fda5f961ed8877e1c7c4330dc25f43d125cbf1c804b0b724e427908",
+    "z": "79ba3acdc5f56cc9c5c6ad91f468a95b074736ac0a2dad4015aea14a781f4ba4"
+  },
+  "TSBADU::250_SVDB_id_14_Medical_tr_50000_1st_107354": {
+    "T": 230400,
+    "cut": 50000,
+    "x": "f94e6fe0a346a61a2f2c61d1a2c99b7f2ecec45fb9a70cb707516013dd04334e",
+    "z": "01c15f2b3a1735b3e7895fb6596633ef1d1aeb1ee179b2138bef6243648ff2ac"
+  },
+  "TSBADU::253_SVDB_id_17_Medical_tr_17803_1st_17903": {
+    "T": 130400,
+    "cut": 17803,
+    "x": "217fed678a836a24622de66ad70a12159d6f7165a2387f230ac08805f14c2d18",
+    "z": "9c1cb458a57cacb0531bf72485801a59ed9ad52da2bd79bd9d4f6e6bff0468fa"
+  },
+  "TSBADU::254_SVDB_id_18_Medical_tr_30824_1st_30924": {
+    "T": 230400,
+    "cut": 30824,
+    "x": "97f7ed750fdcc6d7ea18ee5a2ebd7debe4d4e3ef202086ceae89324376fdebf9",
+    "z": "151473ac29393cc9c05738fefdfd0bec6af1af4513b05883902aa6b055d33d82"
+  },
+  "TSBADU::256_SVDB_id_20_Medical_tr_6264_1st_6364": {
+    "T": 230400,
+    "cut": 6264,
+    "x": "7acc263c0a6ac9c538eca157440851663412ea8016b07549ff67220f942d49de",
+    "z": "d5f20d17e543f03f19af6b88de3f78fef5d5af152742b1823504fd5244f437f3"
+  },
+  "TSBADU::257_TAO_id_1_Environment_tr_500_1st_3": {
+    "T": 10000,
+    "cut": 500,
+    "x": "bf2888c2f39c1ca737d9f16ccbbc45fe5cfffa59683a990909a967994277c40a",
+    "z": "2d9e1989fa2bc5a0c218cf1d8cc9c3bccf67c0dde1addd19eea1f48065600528"
+  },
+  "TSBADU::260_IOPS_id_1_WebService_tr_5000_1st_11804": {
+    "T": 20000,
+    "cut": 5000,
+    "x": "2d944f094d96ec1fdb81745429803d050d09ad0eab1356119077561bf7e35770",
+    "z": "a9eaaf60124b2d93039fbf2280f87cd8dd79f9be862eb23e7ddf09bfbffd8689"
+  },
+  "TSBADU::264_IOPS_id_5_WebService_tr_11665_1st_11765": {
+    "T": 60000,
+    "cut": 11665,
+    "x": "8a8482ff5ca311808154d61e0e341bd2945ac1efe6e17ea29752bef4173e9b98",
+    "z": "68687a1b098d6deb428de7f51f7df05f64c2b553682b9491886ed457d26d1abc"
+  },
+  "TSBADU::268_IOPS_id_9_WebService_tr_6216_1st_6316": {
+    "T": 29133,
+    "cut": 6216,
+    "x": "7fb56ac848690d69fdadb2212013c10f0c7fefd6467561a5f4ff45f2a2fb9232",
+    "z": "47bcac7e76b5151c79055388b9971691f33351b9c16a1a6f05633ca813ee046a"
+  },
+  "TSBADU::269_IOPS_id_10_WebService_tr_1216_1st_1728": {
+    "T": 4866,
+    "cut": 1216,
+    "x": "dd59d6d960a17ea71ff98a86fbc4c320edb418e1c3088436e77709dd95b0cf80",
+    "z": "dd58dab7750836cc8befd501c2bfef6e4892fbb0f88855139967ef50f88c0ac4"
+  },
+  "TSBADU::273_IOPS_id_14_WebService_tr_5569_1st_5669": {
+    "T": 149122,
+    "cut": 5569,
+    "x": "9c09337ab79250c1c44bf4675781a3a7a1d0fe2b15ee7a58b3986d08c3522fec",
+    "z": "42d3e4d13560e25ec7a4aa3f1ef69c9d2751691cae9c005e6b136b8e32ce377f"
+  },
+  "TSBADU::274_IOPS_id_15_WebService_tr_4591_1st_4691": {
+    "T": 149132,
+    "cut": 4591,
+    "x": "9d120ffb3825478c21050ff9cd0970ee9361b0ce9d326ea8218930cb5bb138c3",
+    "z": "2b0d1b386830bbbb9c8e145738d5221485181266db97a14ec4be7a0a0ea74225"
+  },
+  "TSBADU::275_IOPS_id_16_WebService_tr_1482_1st_1582": {
+    "T": 8784,
+    "cut": 1482,
+    "x": "5392a925712524cbd9b7944d091d43d325e83da6a84ed5eccee19594007355cd",
+    "z": "7ff53f913c30535a876d848b0d3d49169a554ace8a7a2b7c885b5994f7cb026f"
+  },
+  "TSBADU::277_NEK_id_1_WebService_tr_500_1st_17": {
+    "T": 1073,
+    "cut": 500,
+    "x": "ee0d4727e6fb1123405f63a826f2ed9dba17a9c516b047269dd5fdeee8eb1726",
+    "z": "631eb2570505c0a2364791488f7cf08edd78bd4d31abcf4f6afbdb51d7f0ee1b"
+  },
+  "TSBADU::279_NEK_id_3_WebService_tr_500_1st_974": {
+    "T": 1073,
+    "cut": 500,
+    "x": "d086bbe661388d60aa1aa5ac8dea85529dec6511941d753c975313e990c18d99",
+    "z": "084a5ccf264d5e1153538045657285660d71416bb260015c48a40fed2db09b46"
+  },
+  "TSBADU::282_NEK_id_6_WebService_tr_500_1st_64": {
+    "T": 1073,
+    "cut": 500,
+    "x": "ae0c0b78f9ff5dd961c397cc5c78eac465f90b1ba9f0f803af8909593e323d56",
+    "z": "4001606267aa9bd56eed480ce813f563e489dce1b3627edad6bedd525852a949"
+  },
+  "TSBADU::284_NEK_id_8_WebService_tr_500_1st_976": {
+    "T": 1073,
+    "cut": 500,
+    "x": "effaf222672099fb33e747595f6f6cf7b6a19c0cd7340b0af6fc13efe87fb924",
+    "z": "3b0f139819b78ea2b8254d75fb25cf1a1b58ba5f453ca2e9d1b7b0d1f87ca846"
+  },
+  "TSBADU::288_TODS_id_2_Synthetic_tr_500_1st_65": {
+    "T": 5000,
+    "cut": 500,
+    "x": "aec335530ded7455b728320a3145b475e02a7751021586952190a5b8d0ef4dfb",
+    "z": "59f1b22b42535ae40d08bb00e97e491577a233ce6308f28ca22b5dd0d3072c2a"
+  },
+  "TSBADU::290_TODS_id_4_Synthetic_tr_500_1st_26": {
+    "T": 5000,
+    "cut": 500,
+    "x": "0ee0fcc2974a56ad4dc0869cca17a2ee495ad2ca3b5f0a70f6c0ee625f78d103",
+    "z": "97a00c3e67ab834bef1e37a22e1dd2274be83e6dc0a302583130a7a71b4d340b"
+  },
+  "TSBADU::293_TODS_id_7_Synthetic_tr_500_1st_7": {
+    "T": 5000,
+    "cut": 500,
+    "x": "6ff0d892f410c9a9df3c9f8a4c797a726dc41e51591135ae0ef8b247b69fc0fa",
+    "z": "0392b0ca88b520c13b30f9384a0e3bd531cabda859da5e8a3c099e170a9a4d62"
+  },
+  "TSBADU::295_TODS_id_9_Synthetic_tr_1250_1st_2046": {
+    "T": 5000,
+    "cut": 1250,
+    "x": "5340bc009949da699526dce1cfb62efc2f06dd2fa065c9ca7bfe9203e992606e",
+    "z": "861b66964ad4d1e3e15b9406cf6455fb276bf753314c4c3020f353037cc2b031"
+  },
+  "TSBADU::297_TODS_id_11_Synthetic_tr_500_1st_7": {
+    "T": 5000,
+    "cut": 500,
+    "x": "cb2e501d72322606b47262bb9afd58e3f1527d45f5a24c8b0bfe3cdb0bc4ffac",
+    "z": "7406b438bbca019df2f59f65cf31104fd1257018a6456f5e8ea8be9f05a4ba2f"
+  },
+  "TSBADU::299_TODS_id_13_Synthetic_tr_500_1st_65": {
+    "T": 5000,
+    "cut": 500,
+    "x": "7ecf41c50b480cf2d6fa9df062329a550044ea6731cd0d963f26ea6c66d8e8c8",
+    "z": "f966d28dd7b127b435b769a93fbb595aa25c70b0438ce0494c08c952774e12d2"
+  },
+  "TSBADU::304_UCR_id_2_Medical_tr_2499_1st_7000": {
+    "T": 9998,
+    "cut": 2499,
+    "x": "3628af530ddf36349ae77d48c32576543e855d8f38b1debc93f1875365af51fd",
+    "z": "970325805f9416731ad7858ea191896a42d787e48e5d65b5ba0fa6b133bcf627"
+  },
+  "TSBADU::307_UCR_id_5_Facility_tr_29895_1st_39240": {
+    "T": 119580,
+    "cut": 29895,
+    "x": "42b65e25e7de722fcf11e82f0f00c5c8b34b49fabf12517e0f342552673ca46b",
+    "z": "2febd00e88d8c92994f749a1822da6f3b93e5b92fb27a555dfda5bf8afecdd15"
+  },
+  "TSBADU::310_UCR_id_8_HumanActivity_tr_2631_1st_8285": {
+    "T": 10524,
+    "cut": 2631,
+    "x": "4dc8e92d6517132da77abb8d80f5023a4904787efde3335b5379a99b3fa8e521",
+    "z": "32dca581c0557f5414d7fc3a7863753c1f7405c291590aef50e2d8ee39b96996"
+  },
+  "TSBADU::311_UCR_id_9_HumanActivity_tr_16000_1st_38400": {
+    "T": 64000,
+    "cut": 16000,
+    "x": "01771e31b778703a1cd80800546081707cfe032b15ee43c616b69320729951ef",
+    "z": "c1bb0f193ad141c070644f8b296866aba81354c46c68a207b582e3b6a5ef2f74"
+  },
+  "TSBADU::319_UCR_id_17_Environment_tr_6166_1st_19280": {
+    "T": 24667,
+    "cut": 6166,
+    "x": "595bc2b4a570ce13a9afd29fccc1bfb16df23313741362a53ac8465e73b2cd94",
+    "z": "0a9029fda05e0c5b20e55057fded283dbc06c438dc9bcecaf0737b9ec89b66d8"
+  },
+  "TSBADU::334_UCR_id_32_HumanActivity_tr_1671_1st_2764": {
+    "T": 6684,
+    "cut": 1671,
+    "x": "3d3954de641010e0c9749eac70580b77843e48e5ba7630537385e84a12247e0d",
+    "z": "f12d5e8cc65e2ee8947511013e98cb0b51631dbd7db58667a4b351944352272c"
+  },
+  "TSBADU::339_UCR_id_37_Sensor_tr_2750_1st_5400": {
+    "T": 11000,
+    "cut": 2750,
+    "x": "faa70029ee0caa78769c66072439c379b32f300299f086067f8b70cf1413fab9",
+    "z": "e9405049bbed276bd55491c906c67a8b5b2f4e6c1df69170b92452d6f7ad78cb"
+  },
+  "TSBADU::349_UCR_id_47_Facility_tr_29954_1st_74900": {
+    "T": 119819,
+    "cut": 29954,
+    "x": "99ebc1ad5f9b149638c9e398b9d060122f6b53ca62be3445df1b57c934d4001e",
+    "z": "7de46890461ba787e9ffdf350ae2270aeea46d0ae8cb07d0c196399fdcb4855c"
+  },
+  "TSBADU::358_UCR_id_56_Facility_tr_10500_1st_29080": {
+    "T": 42000,
+    "cut": 10500,
+    "x": "1ec3aa9d82c177c0bcfd9f5eee6091f4d45508d41cfa3194ac9f2c9cef347fa5",
+    "z": "3f2120e7d9f46140f452b35ad8755217832059068544f375935f1721dbe6efae"
+  },
+  "TSBADU::371_UCR_id_69_Medical_tr_1853_1st_6200": {
+    "T": 7415,
+    "cut": 1853,
+    "x": "61fe43ccbd383c67d7b3d25b24476c399f3deaf1909963744616b5fa98e4671d",
+    "z": "7caa1ea650711bd8cddc2663066fb4ee076f37798087542d53cce1148cd5f6cf"
+  },
+  "TSBADU::381_UCR_id_79_HumanActivity_tr_16000_1st_31200": {
+    "T": 64000,
+    "cut": 16000,
+    "x": "f33e4ccfc10da72b6830167520a41b730278f24af156dfed66ae5c6b4ebc0ed3",
+    "z": "b740c5a52cffd5d7f96de31cf2375eda46043660a39731ea11aeb5f37e502fde"
+  },
+  "TSBADU::396_UCR_id_94_Medical_tr_1875_1st_5607": {
+    "T": 7501,
+    "cut": 1875,
+    "x": "e2e47843f98ced53fd0704a5c2eedb73433eafa0b9cdcdf81963e0cbf2dcf4e7",
+    "z": "a1daab4059e972a9128b7725473261e537fa5d59ee1ebfb9860ea3d827716638"
+  },
+  "TSBADU::401_UCR_id_99_HumanActivity_tr_1671_1st_5920": {
+    "T": 6684,
+    "cut": 1671,
+    "x": "4dc8dae978c454d9f7e3ba2d999c4b4bde5ee0ed9c2f7193634d5d07f509bca9",
+    "z": "408e6a96ac94ca92671130489912795b441ff50c28c60b58fa9c99513bcf9515"
+  },
+  "TSBADU::417_UCR_id_115_Sensor_tr_2750_1st_5400": {
+    "T": 11000,
+    "cut": 2750,
+    "x": "8050b4878e11725b74caef9d0fe051aa7bba227e3f609a91bf0eb42a63955f8f",
+    "z": "42c1cc2974cd42a95991051789eae5313782bd6efc5e622c8c9ad51b5b131991"
+  },
+  "TSBADU::420_UCR_id_118_Facility_tr_13750_1st_52600": {
+    "T": 55000,
+    "cut": 13750,
+    "x": "bfb2a2bb3aed8eb7f9ea87853432929001ce374f2a629428085e24ad393c945b",
+    "z": "e50dfd331a8bc195088dfca6e7d3b60f6312884eaaef4b6f4943b5d70ef5ae34"
+  },
+  "TSBADU::445_UCR_id_143_Environment_tr_6166_1st_19280": {
+    "T": 24667,
+    "cut": 6166,
+    "x": "8008e2bc89bedb67cc4382391d9a274da3cd1280a87a5149256cfba359697948",
+    "z": "26f56492313eccd3a4d860c58c02623c8fbc52da5c9183f64bd2c9f3a4819056"
+  },
+  "TSBADU::471_UCR_id_169_Facility_tr_10000_1st_35774": {
+    "T": 40000,
+    "cut": 10000,
+    "x": "6d6370998b6c4b6234d4d1c6e12fd7c9983b30d72f6337de00157b5edddae64f",
+    "z": "b4bc3ffc94d60a4ebd380566b1800b85c3bd99ed22630ffd0b82d7d0048cb66a"
+  },
+  "TSBADU::473_UCR_id_171_HumanActivity_tr_2617_1st_7290": {
+    "T": 10468,
+    "cut": 2617,
+    "x": "2d0d52d9f8835598eee7d746d16332e583c62861d44ef079406a51324168c23c",
+    "z": "7eb5a223277024a3c1563d990807de2c993dd68b37111b1afc59a3cb87bcb96a"
+  },
+  "TSBADU::494_UCR_id_192_Facility_tr_22500_1st_72150": {
+    "T": 90000,
+    "cut": 22500,
+    "x": "30df97dc209e39775dc7526506ffaf675a6e007d3289a4b606a0529389cc89da",
+    "z": "9d195a76ed3b6c36f8d16e879f82d8f2542508f75ea7b13eb021d8fd859258fe"
+  },
+  "TSBADU::500_UCR_id_198_Facility_tr_7482_1st_23357": {
+    "T": 29931,
+    "cut": 7482,
+    "x": "3d964ac94577005f052b48fb25e455a80ddfd585ab90652212e3ce8619a986b2",
+    "z": "e900677ecaae1d76b1598656b2b52fce07d39ef09fe4863c324c40f0acd9e386"
+  },
+  "TSBADU::525_UCR_id_223_Facility_tr_50000_1st_250720": {
+    "T": 299790,
+    "cut": 50000,
+    "x": "a15ca39d0dbfe0432bff1370597aef408ad4ef79f31e3ef1af3acba48e5e361b",
+    "z": "1f1978c791e6f1d3e414ddf2de4055a230b717ed5c46e4c97c2a33cb627e0024"
+  },
+  "TSBADU::530_UCR_id_228_HumanActivity_tr_16250_1st_38500": {
+    "T": 65000,
+    "cut": 16250,
+    "x": "24f2741b19826c704fda635e254e4f6c69dafa4013c81a4adfe824ded0b6b7a2",
+    "z": "dc7d711d11a64454e085226ccc5c87a0e8f46817d5533df76f9aafa73e6e1994"
+  },
+  "TSBADU::533_SMAP_id_3_Sensor_tr_2052_1st_5300": {
+    "T": 8209,
+    "cut": 2052,
+    "x": "317470c24b79b4d4cf532dcdbae77251ffa1269cf01fdad58a99cf4af81fb6bf",
+    "z": "8c5b61570e97d75f3513fba0a2793a129622089f4a66818b742a5b52617ed313"
+  },
+  "TSBADU::534_SMAP_id_4_Sensor_tr_1968_1st_4370": {
+    "T": 7874,
+    "cut": 1968,
+    "x": "8d2a0c71f0b6ac9cb1ba2ac0d3f6c8921b66de652621fd24691485292e110ff3",
+    "z": "6000125e017fc12d552925384698bae9e6ed3f81d64d29c607525d5b959f7938"
+  },
+  "TSBADU::537_SMAP_id_7_Sensor_tr_2077_1st_5394": {
+    "T": 8310,
+    "cut": 2077,
+    "x": "dd31221eb5d7e355bc97ecdcf7e6f02e5790e3611b71c59ae223c9ac75d00392",
+    "z": "f1b4ee26c5e1c4e83334497d9821272281e58614622a142fe8689a5d971841ff"
+  },
+  "TSBADU::538_SMAP_id_8_Sensor_tr_2007_1st_3650": {
+    "T": 8029,
+    "cut": 2007,
+    "x": "20edf6d67e12c48027dc9c461f1ad976fdc965b5d77f547360a623a4585873db",
+    "z": "b34a0c372fabb949db70f6f70675fd67eecc46fe6ea243c8288b7c0aea7bc242"
+  },
+  "TSBADU::539_SMAP_id_9_Sensor_tr_1857_1st_4270": {
+    "T": 7431,
+    "cut": 1857,
+    "x": "0901dad5f4074ecb94572e0ddfdd1b1d1f3074cba992e7de418a86292bf211dc",
+    "z": "86e19dbe72e0ceebfcdbe6e5f190f585979ddc283ad8983c24743cc8cdc1a7de"
+  },
+  "TSBADU::542_SMAP_id_12_Sensor_tr_1908_1st_4690": {
+    "T": 7632,
+    "cut": 1908,
+    "x": "8d8cbb3ca4b9a6c12d801f5d1f0294a0a98b909411e3c7a22fd3112d4d513999",
+    "z": "7003291ea3a52c79c87368699d198bf57c301a6985dba7441a78d6b1d4b2d935"
+  },
+  "TSBADU::545_SMAP_id_15_Sensor_tr_1173_1st_2750": {
+    "T": 4693,
+    "cut": 1173,
+    "x": "db02d337f47495378220dcc673313a6316d7dc0c87a28fdb482a88adf2e0b4bd",
+    "z": "f0caff8e0ad6e8488ed0463a4822b7cdc8347ec3e3eca48f32e5a73e648cccd3"
+  },
+  "TSBADU::546_SMAP_id_16_Sensor_tr_2117_1st_4770": {
+    "T": 8469,
+    "cut": 2117,
+    "x": "0de479c4d2911103a5add92f43c64fdb6e09b4efa347d78b43d7fac34d97ba85",
+    "z": "48fd21081a41386f28c08681e3999210a0be14aad6cd1a6905a6fb838e2197a2"
+  },
+  "TSBADU::549_SMAP_id_19_Sensor_tr_1998_1st_2098": {
+    "T": 8579,
+    "cut": 1998,
+    "x": "e401e333e9503d30c164a91860086181b7fd83a8293f403d7869ed76f537887f",
+    "z": "204dcf1e9678eb55af5c261e21c2c755a71054e54a0f9ebf71fb8c940ac7e298"
+  },
+  "TSBADU::550_SWaT_id_1_Sensor_tr_43700_1st_43800": {
+    "T": 419919,
+    "cut": 43700,
+    "x": "cd502f638e082c537bb0d23f7ff43584a5d79166dc527208e7fe01246e6f87d8",
+    "z": "3f0080f3c7de01a9a9022d7df2a87ccfea086113c0ee65354e631de1df2ce668"
+  },
+  "TSBADU::552_YAHOO_id_2_Synthetic_tr_500_1st_893": {
+    "T": 1421,
+    "cut": 500,
+    "x": "e97c7fedde06fa70ef0d9ba775cfa12b0bdea0dda4fdbdfc4f0af90255d4f152",
+    "z": "a4a8be2c7beefcce0a7a54604d75989e2f1f2dd5bad666a2358d34122c017162"
+  },
+  "TSBADU::570_YAHOO_id_20_Synthetic_tr_500_1st_658": {
+    "T": 1421,
+    "cut": 500,
+    "x": "85bdc56475d2166ab653263682e1ff4f2fd9cd10f9677317028d346afc80d00d",
+    "z": "657601a46fe6e1740d2304699c9ff2950b7ee1b51c8b2a8f852683dd542f4812"
+  },
+  "TSBADU::603_YAHOO_id_53_Synthetic_tr_500_1st_893": {
+    "T": 1421,
+    "cut": 500,
+    "x": "ae8e45146cb708818b5b8ea913053edd0cc7c9271508b426c51503744c9ef99f",
+    "z": "04c8b5c99bf4e45b42be1fcecbe9cf1efd7262245904f7203caa654ff6384f5a"
+  },
+  "TSBADU::644_YAHOO_id_94_WebService_tr_500_1st_1078": {
+    "T": 1435,
+    "cut": 500,
+    "x": "788322c165494f672355ddcf3b5f00acbdc5f4f15a8c2f5e17d00458ee8184d7",
+    "z": "5e76e8c5aadca41a87551793f614fbd0df3a4f5a8ab297f391708da9715e238e"
+  },
+  "TSBADU::649_YAHOO_id_99_WebService_tr_500_1st_1386": {
+    "T": 1680,
+    "cut": 500,
+    "x": "b71ed10d86c5007d8ccb4364e046271aee07304170de0064e53ae499592e0d78",
+    "z": "3118780a4a6fde67bde81b77bf67dee4bec9db12f1feae0b43fc54cfb777c34a"
+  },
+  "TSBADU::680_YAHOO_id_130_Synthetic_tr_500_1st_893": {
+    "T": 1421,
+    "cut": 500,
+    "x": "9756ddad6646e8c298281b1c523d62f490a23ec06d091a2610d7d62fe1efd456",
+    "z": "76eb14ca42bde87b8e09c6d348286c95269f7f59c526e537362d63ec0152c9d1"
+  },
+  "TSBADU::689_YAHOO_id_139_WebService_tr_500_1st_1073": {
+    "T": 1680,
+    "cut": 500,
+    "x": "f4e4bf95df60220c3dbb92bef547ea1f57aab5f3446a5ab4fc42ae94ba95a3b4",
+    "z": "2d9932f42f983a81f3ff25d8323e99defdd0bbb3bc7e1c055cb21359b87f0f1a"
+  },
+  "TSBADU::693_YAHOO_id_143_WebService_tr_500_1st_1003": {
+    "T": 1427,
+    "cut": 500,
+    "x": "7c9258118147ef712cd42deb4ab61b533a77c3d33f38298c22dd1e8f3cb98620",
+    "z": "e9af012bb385523f75a7f3d50235c07e2c47d5f024ea73d6bb4d971ab9e3cd27"
+  },
+  "TSBADU::741_YAHOO_id_191_WebService_tr_500_1st_1114": {
+    "T": 1680,
+    "cut": 500,
+    "x": "108e8ee64314cac4384d16da88cc7e91ac3ad40bf2ac6754b08784940523ff67",
+    "z": "1402524027f6a2872d6899db242551ac72841ef1fdc3979d5dabf6cfa48df224"
+  },
+  "TSBADU::755_YAHOO_id_205_Synthetic_tr_500_1st_893": {
+    "T": 1421,
+    "cut": 500,
+    "x": "d28ee6adb96ba402948f4447d0ef8f177e9db5eb2a486296a939db70b15976db",
+    "z": "fd1942acad94004b2fbe4df9472f5b974828433c38981fa73364ec110c37efa2"
+  },
+  "TSBADU::788_YAHOO_id_238_WebService_tr_500_1st_973": {
+    "T": 1680,
+    "cut": 500,
+    "x": "5ac3424161c67e2a371b5f4fbbd4f10184d3769646e6add8b87db5dc4712242a",
+    "z": "60ba7faddf246904ceb539d0c7f06234d523d055e4914f50fbe5ce5ee47f44b1"
+  },
+  "TSBADU::807_YAHOO_id_257_WebService_tr_500_1st_1210": {
+    "T": 1424,
+    "cut": 500,
+    "x": "09386e8e4f42aac7ccd24afea53e6fb17604edff342ca95e44a9cd1258f90454",
+    "z": "3ed9ef18b99462943e4efbd40dc75719c00ee8f4fb20f56d68df1768c1d4c875"
+  },
+  "TSBADU::811_Exathlon_id_2_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "2833e6e915e1b0a74eb1e4d1686ec46d64917e63d8a3f220311b40a976ac80cc",
+    "z": "de61a543ce9d066c80841169f259afcee32f88a30839279d60e2806a2153581b"
+  },
+  "TSBADU::814_Exathlon_id_5_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "2833e6e915e1b0a74eb1e4d1686ec46d64917e63d8a3f220311b40a976ac80cc",
+    "z": "de61a543ce9d066c80841169f259afcee32f88a30839279d60e2806a2153581b"
+  },
+  "TSBADU::816_Exathlon_id_7_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "e13e3acb181deb20937da860bba8b199803767b5e57261c9a9f366207314fb5b",
+    "z": "7483e56ce22a4d72d8d192d745e6c8f4cc2847b7307713383e49d01eb84e4a03"
+  },
+  "TSBADU::818_Exathlon_id_9_Facility_tr_11665_1st_13484": {
+    "T": 46660,
+    "cut": 11665,
+    "x": "23385c7d3d3f05ce4b98cb1b2bc97191e74799c5f3ddd696e68d1648a83c9e21",
+    "z": "b1084f899dcaedc3530a632201c64a84f8096c1414c0724d881f640faa4d03ce"
+  },
+  "TSBADU::819_Exathlon_id_10_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "a01feb4bdc570b0d61cda7b522d7a1cf0713aeff79d70f3082695988e70f71a4",
+    "z": "06d20fadc10dd78745d932383af8128f58ad4e309821d323940e216dfac4dc77"
+  },
+  "TSBADU::821_Exathlon_id_12_Facility_tr_6985_1st_7085": {
+    "T": 46649,
+    "cut": 6985,
+    "x": "8fcc0718322219c2213249435d30f3203c7bd2abecc9b942575b9bf588cd7bea",
+    "z": "22ab6219e58640be9e3819325b13ca9ba55d280d1e9f7e032cfd30c94ae3f7f4"
+  },
+  "TSBADU::823_Exathlon_id_14_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "ed063aca57e5cac89cda27524caa12561bf4000399a823d9212cbe28165ae927",
+    "z": "e05a20f15444147110c9bfed9a1fc6204726ba750a293f44ab99716c774615d2"
+  },
+  "TSBADU::826_Exathlon_id_17_Facility_tr_11665_1st_13484": {
+    "T": 46660,
+    "cut": 11665,
+    "x": "d545706c39745d01bdfb5ea0c41f8c09f021254eb23a6326d5f41102efd43d01",
+    "z": "c404ff064c42636f2bc73c3b33cead15af1dce8ba4dc49f11348542188e8eb28"
+  },
+  "TSBADU::827_Exathlon_id_18_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "dac7f5ab4433360fd151e317a061752c4966fa72080f229c6295b8333e101e7e",
+    "z": "d1d304b8547dac76d195503857c33de26c1d3e6be980e24b3a1c1c7e1f0f16a0"
+  },
+  "TSBADU::830_Exathlon_id_21_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "9ccc08dcf16b90d77ebe453e9add7fd0022511abb4b80629ff869617b88772d5",
+    "z": "af48a72aa564c29846bc6dde68749a4858ea277d744cb47d6e9c399cf5a3a90b"
+  },
+  "TSBADU::833_Exathlon_id_24_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "acfb89c16b5e5d3c6069764a923086d8fb78ec49867b36e8cebb17996b26f393",
+    "z": "8ba1055bb2d289cb9370baec33c2d0251eb05a95af151e41e31acf5e63f2208c"
+  },
+  "TSBADU::834_Exathlon_id_25_Facility_tr_11665_1st_13484": {
+    "T": 46660,
+    "cut": 11665,
+    "x": "d545706c39745d01bdfb5ea0c41f8c09f021254eb23a6326d5f41102efd43d01",
+    "z": "c404ff064c42636f2bc73c3b33cead15af1dce8ba4dc49f11348542188e8eb28"
+  },
+  "TSBADU::836_Exathlon_id_27_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "acfb89c16b5e5d3c6069764a923086d8fb78ec49867b36e8cebb17996b26f393",
+    "z": "8ba1055bb2d289cb9370baec33c2d0251eb05a95af151e41e31acf5e63f2208c"
+  },
+  "TSBADU::839_Exathlon_id_30_Facility_tr_10766_1st_12590": {
+    "T": 43066,
+    "cut": 10766,
+    "x": "e13e3acb181deb20937da860bba8b199803767b5e57261c9a9f366207314fb5b",
+    "z": "7483e56ce22a4d72d8d192d745e6c8f4cc2847b7307713383e49d01eb84e4a03"
+  },
+  "TSBADU::841_Exathlon_id_32_Facility_tr_11663_1st_13482": {
+    "T": 46655,
+    "cut": 11663,
+    "x": "522d0a59c1e8f8d77c8b90e221cf51004717a1342116aae1d9f07d3151dee5fb",
+    "z": "aea6839e0701e952034580608839fc797a2fc1a88c3623d61f49890fb3b14498"
+  },
+  "UCR2021::011_UCR_Anomaly_DISTORTEDECG1_10000_11800_12100": {
+    "T": 30000,
+    "cut": 10000,
+    "x": "2156903a4d11e94540880a4c80a4aa2890a562d2c0e500ad76e78d1e0e6cc553",
+    "z": "6d4f3d41285548da86ed392cda82f73b4af5ca752e8aa612f2cb08e0b9638f28"
+  },
+  "UCR2021::024_UCR_Anomaly_DISTORTEDInternalBleeding10_3200_4526_4556": {
+    "T": 7501,
+    "cut": 3200,
+    "x": "7ddaa1754cff886bac06fd5166f748c2bc8c995d675f8467cd1ae109994e8a47",
+    "z": "cc2fd6e359f94dac49d4e6f80e04e647237d6c5340bbc60451e75dff829bebb4"
+  },
+  "UCR2021::027_UCR_Anomaly_DISTORTEDInternalBleeding16_1200_4187_4199": {
+    "T": 7501,
+    "cut": 1200,
+    "x": "6f0988f81bc10519a7338f5e40646365c2f44d34fab464eb623058115c7f8221",
+    "z": "f8113879087c2fae60bffb917deaf65af5746ff39a99f024eef5343365868b52"
+  },
+  "UCR2021::028_UCR_Anomaly_DISTORTEDInternalBleeding17_1600_3198_3309": {
+    "T": 7500,
+    "cut": 1600,
+    "x": "e24e35a1d00ddf39762d82bcbaf7eb492b6abe83549cf4972d63c8ce1caaeca1",
+    "z": "dc4f530dc2c179bd0601918d51c75f4a5eace55531c57c51fd65d889f23f8d23"
+  },
+  "UCR2021::030_UCR_Anomaly_DISTORTEDInternalBleeding19_3000_4187_4197": {
+    "T": 7500,
+    "cut": 3000,
+    "x": "44d70405fc61d513c7a6ebcdbc5930ee51d46d828c271c069600d3291dcea905",
+    "z": "23232e1178be8ba84ce238b78681dffc2b10a5443f1fa029f439cca3b98adc0c"
+  },
+  "UCR2021::036_UCR_Anomaly_DISTORTEDInternalBleeding9_4200_6599_6681": {
+    "T": 7501,
+    "cut": 4200,
+    "x": "01f596809e080e11c209dd6b03a99b8f669edf5d26c628838726abe07b713278",
+    "z": "7f7260337de8ae2782e2f43af0ee85bdac05841bd2a7e1b7ac48e007fb4ed3e0"
+  },
+  "UCR2021::037_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG1_5000_17210_17260": {
+    "T": 30001,
+    "cut": 5000,
+    "x": "e2e68bb3ef60fc6bd8f95e945a41ab0954b46d09c465ac8465421131b0d718ef",
+    "z": "ef47cb32d0fa4053c288817d1199aa0e502c72229da202b4a233939a6f9d8c10"
+  },
+  "UCR2021::038_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG2_5000_27862_27932": {
+    "T": 29950,
+    "cut": 5000,
+    "x": "d22615d5db275ac637ce2d8019bf3887cd68c4efcd13f2de7c754d12eabc00c2",
+    "z": "05ec44e4cabc84ca269c08fe98cd0cc0ec80b72607cbeade21d83e9b25a4be5b"
+  },
+  "UCR2021::040_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG4_6000_17390_17520": {
+    "T": 30066,
+    "cut": 6000,
+    "x": "890a4373b3014f6c65ec714c0e63d7a34ac9f002302a17f68f08c4b5b1dcf7ae",
+    "z": "74ad33e19b364238ac71ba5618332a38ac46e535206fc2112483a979ff3d52ae"
+  },
+  "UCR2021::041_UCR_Anomaly_DISTORTEDLab2Cmac011215EPG5_7000_17390_17520": {
+    "T": 29826,
+    "cut": 7000,
+    "x": "509fca85168664e82f05a2118881c283398f9962cf40b44c061a332ecf45571e",
+    "z": "f5240098b1df12c84d3e8a074e4dcbd0a2bbce5471fa7c1b69a62057e364b059"
+  },
+  "UCR2021::043_UCR_Anomaly_DISTORTEDMesoplodonDensirostris_10000_19280_19440": {
+    "T": 24667,
+    "cut": 10000,
+    "x": "8008e2bc89bedb67cc4382391d9a274da3cd1280a87a5149256cfba359697948",
+    "z": "26f56492313eccd3a4d860c58c02623c8fbc52da5c9183f64bd2c9f3a4819056"
+  },
+  "UCR2021::044_UCR_Anomaly_DISTORTEDPowerDemand1_9000_18485_18821": {
+    "T": 29931,
+    "cut": 9000,
+    "x": "92bf0e17c6acf319bc1f7f506aa991a2cb14b102fc57f8aa522aff7d0c1917a8",
+    "z": "f29f3ac9deaee388be4a652f25cdc553ce9fcb5f206b84d3472b8ac45b97cbbc"
+  },
+  "UCR2021::046_UCR_Anomaly_DISTORTEDPowerDemand3_16000_23405_23477": {
+    "T": 29931,
+    "cut": 16000,
+    "x": "1ccee7831428c7f8a5801d6a5e92392ba50f65e5f27e7911a7d2a389481cb32f",
+    "z": "6b824587ec34ec6657b3fe37cb3544292b0176e1ca2deffac8d7ec7090b5c83b"
+  },
+  "UCR2021::054_UCR_Anomaly_DISTORTEDWalkingAceleration5_2700_5920_5979": {
+    "T": 6684,
+    "cut": 2700,
+    "x": "71e697303a1fc372858725db008f09ab44ea329411f404b582018aa9c7307d74",
+    "z": "c944f71a3c271885448eaed35018084db691a673f5e3c56f6cd6d8e778942fe9"
+  },
+  "UCR2021::055_UCR_Anomaly_DISTORTEDapneaecg2_10000_20950_21100": {
+    "T": 38501,
+    "cut": 10000,
+    "x": "4cf5ea670ee8b632a5f914bce209cf05b830d5f3d4fb0ccc7a52a65d4a1a88c1",
+    "z": "91d94d8f6044fa633d7ea2adbff8280518bd8006e2b7059ed084bad37296d66d"
+  },
+  "UCR2021::056_UCR_Anomaly_DISTORTEDapneaecg3_5000_11111_11211": {
+    "T": 38379,
+    "cut": 5000,
+    "x": "e8a085fce1254fa2606ed23ffc063d998fb6b8aca58f3b396985cd5fbcdcce0b",
+    "z": "4b07e689cfce494ef0481fb2835f819b01a2bb2f340d8ba4eb910b9cbf63b019"
+  },
+  "UCR2021::057_UCR_Anomaly_DISTORTEDapneaecg4_6000_16000_16100": {
+    "T": 38269,
+    "cut": 6000,
+    "x": "3c4740d61a4a01fb82682870df6ef980ab0e8a0e82f565bdf382968520ef7323",
+    "z": "d26bbd7859b5038ac5ca69ca2ee530cab739de09281d522df0ae8c3ed4fb54f6"
+  },
+  "UCR2021::060_UCR_Anomaly_DISTORTEDgait2_22000_46500_46800": {
+    "T": 65000,
+    "cut": 22000,
+    "x": "386f5daaa4f952f482b72254d0baedb674bdd5fc0a13bd41f09f1f8e4fefeca2",
+    "z": "9b86c6845efd0801c9057a130cea764724a7c101ae36b2353623b5c03681b1b4"
+  },
+  "UCR2021::063_UCR_Anomaly_DISTORTEDgaitHunt2_18500_31200_31850": {
+    "T": 64000,
+    "cut": 18500,
+    "x": "f2baf18ddacdf17f1788d517c3c13883a2ad71f301123e26d9c71c37b90ddf90",
+    "z": "2bd1ba1505b40336628dac6922a3563ec0d68eb8a7ad7e50bdf4ba068efb50e1"
+  },
+  "UCR2021::065_UCR_Anomaly_DISTORTEDinsectEPG1_3000_7000_7030": {
+    "T": 10001,
+    "cut": 3000,
+    "x": "75fb651cdd9df9ed2b7ebbb147b0c4f3d23f7c35e3b39c156b9ace04e7f88805",
+    "z": "b420b1cbec051da15b8864041d8e324485f246a7f52e8fda46353154073151d5"
+  },
+  "UCR2021::066_UCR_Anomaly_DISTORTEDinsectEPG2_3700_8000_8025": {
+    "T": 9998,
+    "cut": 3700,
+    "x": "0fda5b347d485185e841066ed17df3f7fbab5fe267e667cdc8a51b0981774c86",
+    "z": "bb2bcbcf677c19fc732df1cc352652681100644a8cd662274183bf9c36f6ee7f"
+  },
+  "UCR2021::068_UCR_Anomaly_DISTORTEDinsectEPG4_1300_6508_6558": {
+    "T": 9998,
+    "cut": 1300,
+    "x": "3c6c3c80404c33b6283ac1d2ae8c7170e26f19fc25f1d7a3b52ebca1ffa8c1e0",
+    "z": "9abac55c9284cb97167e9e09dd1017d77d8cad306a99ba8c05790bf0e06a9998"
+  },
+  "UCR2021::069_UCR_Anomaly_DISTORTEDinsectEPG5_3200_8500_8501": {
+    "T": 10028,
+    "cut": 3200,
+    "x": "bfe25911aef9028cf90de0183b7e6367361bcf7d18d4e0d0ed1aba9aea1566c7",
+    "z": "e96b952268d16beab990fefd3c61d465656a4a7a7cc13f30782f9eb6ec9bff86"
+  },
+  "UCR2021::072_UCR_Anomaly_DISTORTEDltstdbs30791ES_20000_52600_52800": {
+    "T": 55000,
+    "cut": 20000,
+    "x": "4f5d0b3192c1fef4bedf38753592327100b6f2ee5c97c4124aaaa4ddff22a157",
+    "z": "30127822e5e5b936b3583b25d2ad234a87a07bef62717ee51643a05ba7a4a8fc"
+  },
+  "UCR2021::085_UCR_Anomaly_DISTORTEDs20101m_10000_35774_35874": {
+    "T": 40000,
+    "cut": 10000,
+    "x": "b9161823ecf5b51d0052eab17bc583866abbe75f12069637f9d0b30617388d89",
+    "z": "dd50d9ded259caca58a0c241ce31653d61d0ffc265623251b5d8408e469796a1"
+  },
+  "UCR2021::086_UCR_Anomaly_DISTORTEDsddb49_20000_67950_68200": {
+    "T": 80000,
+    "cut": 20000,
+    "x": "ff304795b81ac370b85f658827c8d31b44b55c1bb25336f338b5008f0636d22a",
+    "z": "696f945c58008c561e2ed1d01aa1fc3aae2b323be4bc1f8c7368ebe5fbfde7aa"
+  },
+  "UCR2021::094_UCR_Anomaly_NOISEBIDMC1_2500_5400_5600": {
+    "T": 11000,
+    "cut": 2500,
+    "x": "8050b4878e11725b74caef9d0fe051aa7bba227e3f609a91bf0eb42a63955f8f",
+    "z": "42c1cc2974cd42a95991051789eae5313782bd6efc5e622c8c9ad51b5b131991"
+  },
+  "UCR2021::099_UCR_Anomaly_NOISEInternalBleeding6_1500_3474_3629": {
+    "T": 7654,
+    "cut": 1500,
+    "x": "cddbaa15334543135e7e23a311de4c3955f27b08edc1301dfb0e67b35b18d5d4",
+    "z": "806fbfbd2fe61de96d9c908d27b5ee7b21bc83461872738f8b7da17806feef92"
+  },
+  "UCR2021::101_UCR_Anomaly_NOISELab2Cmac011215EPG4_6000_17390_17520": {
+    "T": 30066,
+    "cut": 6000,
+    "x": "22621453ba020f6b8360c1eaf719510aa9c519f8533b71518b4c5d88b6ba4e7e",
+    "z": "d62123fb005dab5e4371b284499ff835eb3dd7138093dba238145ad2e21a66b0"
+  },
+  "UCR2021::105_UCR_Anomaly_NOISEgait3_24500_59900_60500": {
+    "T": 65000,
+    "cut": 24500,
+    "x": "99c97aa6f14ddb3781a7b23a258650b4990916bc69ec955585ca183c3cb77909",
+    "z": "1bce273291f0694b946172b1af11d124d24ab639ba8b4c1197969bc3462a5609"
+  },
+  "UCR2021::106_UCR_Anomaly_NOISEgaitHunt2_18500_31200_31850": {
+    "T": 64000,
+    "cut": 18500,
+    "x": "f33e4ccfc10da72b6830167520a41b730278f24af156dfed66ae5c6b4ebc0ed3",
+    "z": "b740c5a52cffd5d7f96de31cf2375eda46043660a39731ea11aeb5f37e502fde"
+  },
+  "UCR2021::119_UCR_Anomaly_ECG1_10000_11800_12100": {
+    "T": 30000,
+    "cut": 10000,
+    "x": "586a78c9bb2ba404d6e9966f7f0e46bd7736f6ce8bbb5f26a2107aee071426d9",
+    "z": "56541862e564439a5a2e92abb8137e2ea211018aea5784514767288f85983f30"
+  },
+  "UCR2021::132_UCR_Anomaly_InternalBleeding10_3200_4526_4556": {
+    "T": 7501,
+    "cut": 3200,
+    "x": "daeaf8f4c711b10970036a8279d33477b28c13f0cf2e28d875b3fe422e18eb98",
+    "z": "532e522a43c58fb58f777f8fedc363953abce783663be17ecdc434bfe7cd69b3"
+  },
+  "UCR2021::134_UCR_Anomaly_InternalBleeding15_1700_5684_5854": {
+    "T": 7601,
+    "cut": 1700,
+    "x": "ac5a2fb7c0f9ffac050aeb1afb09ed18c2d66c5ff381881f7200f3e5846d2b44",
+    "z": "49c23c1716436792ff27ce74cb15223da1e939f2e12a1067c62deb534c0c5703"
+  },
+  "UCR2021::135_UCR_Anomaly_InternalBleeding16_1200_4187_4199": {
+    "T": 7501,
+    "cut": 1200,
+    "x": "5e4a0009fe89df81aeade4d62ed902c8c25798d3595b9767a5ec9c201747593e",
+    "z": "3289cbe73de6ce6124774f6ad18f83f665cf9d45b711ec0506d7c71fe07788ae"
+  },
+  "UCR2021::136_UCR_Anomaly_InternalBleeding17_1600_3198_3309": {
+    "T": 7500,
+    "cut": 1600,
+    "x": "d05b08d5a44ae91d6021de9171da5becafbf021800bb34385f7e3fb529237c60",
+    "z": "104edbd7d6858b95e029a386819ba8201a506a3d5b27db8a8e8d0097e3d2522b"
+  },
+  "UCR2021::138_UCR_Anomaly_InternalBleeding19_3000_4187_4197": {
+    "T": 7500,
+    "cut": 3000,
+    "x": "55de8a3b5f6de217b8abed12c4396a0f714ac5555bb9196052260e10cc89cc29",
+    "z": "fe9edce400e763370b0914ca3526e4a34a32e56e39516a1c4b7edf2fa4fdff37"
+  },
+  "UCR2021::140_UCR_Anomaly_InternalBleeding4_1000_4675_5033": {
+    "T": 7321,
+    "cut": 1000,
+    "x": "c9b4b46324093ddb38bcf40efe7c1a6bba8633e716fbb8bcaee8848b029771ed",
+    "z": "d47af9a1525f56785178c2c1ab91df62fda74582d3cc801ba795c7ec70f7783d"
+  },
+  "UCR2021::141_UCR_Anomaly_InternalBleeding5_4000_6200_6370": {
+    "T": 7415,
+    "cut": 4000,
+    "x": "61fe43ccbd383c67d7b3d25b24476c399f3deaf1909963744616b5fa98e4671d",
+    "z": "7caa1ea650711bd8cddc2663066fb4ee076f37798087542d53cce1148cd5f6cf"
+  },
+  "UCR2021::144_UCR_Anomaly_InternalBleeding9_4200_6599_6681": {
+    "T": 7501,
+    "cut": 4200,
+    "x": "9c9e93a04ac5a9d8956b2f739411110ff9ce62a5a357801bf33beb793c4832b2",
+    "z": "b6f1f304459dfa4b5d1d5d62ae03ce9bee914e019b659c215b86784047fd44f1"
+  },
+  "UCR2021::145_UCR_Anomaly_Lab2Cmac011215EPG1_5000_17210_17260": {
+    "T": 30001,
+    "cut": 5000,
+    "x": "f47f08ade6c549c365a389a39a83d2e08c41f8cd37e842f9944db2c3fda9bca7",
+    "z": "1277f09ae58935e88678f51c7c036bf537d252e8dd9d545fb80e4a5c0a870dbe"
+  },
+  "UCR2021::146_UCR_Anomaly_Lab2Cmac011215EPG2_5000_27862_27932": {
+    "T": 29950,
+    "cut": 5000,
+    "x": "bca6dad6462c81fe794911d94119193d8a898d823f952d9d04feb0149f18b6da",
+    "z": "47961685e00e5ee8f1198ac6289a991d013fc4f454d69f53190b2ae778dbd780"
+  },
+  "UCR2021::150_UCR_Anomaly_Lab2Cmac011215EPG6_7000_12190_12420": {
+    "T": 29859,
+    "cut": 7000,
+    "x": "1d93d3007476848fc76d93b99153146a3cd7a851161fedb56cc9a5fe49b60169",
+    "z": "6a0f07410ebc908db447ea1acd0b462f33c2a8a175b7f20596b72e10c24281be"
+  },
+  "UCR2021::151_UCR_Anomaly_MesoplodonDensirostris_10000_19280_19440": {
+    "T": 24667,
+    "cut": 10000,
+    "x": "595bc2b4a570ce13a9afd29fccc1bfb16df23313741362a53ac8465e73b2cd94",
+    "z": "0a9029fda05e0c5b20e55057fded283dbc06c438dc9bcecaf0737b9ec89b66d8"
+  },
+  "UCR2021::152_UCR_Anomaly_PowerDemand1_9000_18485_18821": {
+    "T": 29931,
+    "cut": 9000,
+    "x": "de5ba3d517469df13314b2eb629fbbc7b886389b7170d7b12484ba6f3414627a",
+    "z": "066f76f7ec4c20cbb23fb09bdcbfc5811810e3ac2a3beeb2810b62dc2197ac4b"
+  },
+  "UCR2021::154_UCR_Anomaly_PowerDemand3_16000_23405_23477": {
+    "T": 29931,
+    "cut": 16000,
+    "x": "f36a14f1f044a4c2fe40918709ee57dc58bb8a58ca0e5aeca81f4b6d36bde75f",
+    "z": "266060d8dcd42bc68649255ca2138c6412ae52cfcaf0ad0f523eae2e612bebd0"
+  },
+  "UCR2021::162_UCR_Anomaly_WalkingAceleration5_2700_5920_5979": {
+    "T": 6684,
+    "cut": 2700,
+    "x": "4dc8dae978c454d9f7e3ba2d999c4b4bde5ee0ed9c2f7193634d5d07f509bca9",
+    "z": "408e6a96ac94ca92671130489912795b441ff50c28c60b58fa9c99513bcf9515"
+  },
+  "UCR2021::163_UCR_Anomaly_apneaecg2_10000_20950_21100": {
+    "T": 38501,
+    "cut": 10000,
+    "x": "7c07284d437f633594dd8d3768714338b11464165d85ee2490aeb4cefa59a40d",
+    "z": "64cd24d24bb44717151d173fc0cc82edda445dee39c954fce8522ccf9558ed4b"
+  },
+  "UCR2021::165_UCR_Anomaly_apneaecg4_6000_16000_16100": {
+    "T": 38269,
+    "cut": 6000,
+    "x": "488932d8b0e08ca5a803e764b832250ee4a167f7b2ceddf6c988eb4f3d5d5d6e",
+    "z": "3693257c175a172df1bb8b96decfa2b5567680569288243530bcaf9e4056b515"
+  },
+  "UCR2021::168_UCR_Anomaly_gait2_22000_46500_46800": {
+    "T": 65000,
+    "cut": 22000,
+    "x": "4be93b00e9e2ce072a027fba9583b383de0743e5c93e624d2bd82e4e8ce6aeda",
+    "z": "73cc9e285900f8cd2521e773a975739da24fff807aa4cd78dc01f7977ac56000"
+  },
+  "UCR2021::171_UCR_Anomaly_gaitHunt2_18500_31200_31850": {
+    "T": 64000,
+    "cut": 18500,
+    "x": "08c3f88de6c6fb9c7b00cf940e3ee60f6110606664318284befa75f43443d602",
+    "z": "b5a3fc2abf4a7958c629110f0390c7356cd924d720ac928cfff9f081ded4b1bf"
+  },
+  "UCR2021::174_UCR_Anomaly_insectEPG2_3700_8000_8025": {
+    "T": 9998,
+    "cut": 3700,
+    "x": "8ae33949694d9cc9fe524ff11f090df0136998a16c951dfe8853334ca23451cc",
+    "z": "dd92f64ab098e4f599d84a2c61dc61921c65c5ecdc2051a2b7c2ba2162287a67"
+  },
+  "UCR2021::176_UCR_Anomaly_insectEPG4_1300_6508_6558": {
+    "T": 9998,
+    "cut": 1300,
+    "x": "b0262731c0d7e86500b4178b81a75deca3ef8814f3783721b85a58878d730e08",
+    "z": "569b186d05c597661f06e0edc665b68a0001fe6c7f3b28bc2575b814ea0bdd40"
+  },
+  "UCR2021::178_UCR_Anomaly_ltstdbs30791AI_17555_52600_52800": {
+    "T": 56123,
+    "cut": 17555,
+    "x": "33355a224f0b8c8e57ce80134e4166dfaa46fda499e5bcbe74157c9cdd709841",
+    "z": "2ce52329484af579dea8786b085f0a666cb2a7657a415453fec2cceb5d1eb0b9"
+  },
+  "UCR2021::180_UCR_Anomaly_ltstdbs30791ES_20000_52600_52800": {
+    "T": 55000,
+    "cut": 20000,
+    "x": "af348c141e42a51a0fb882263933b0105bec0ced90bfc6383bc87e3bf3a05d5c",
+    "z": "8ac83fc105994f6d1a4da37a922c49c65ab05b00538331311ab7de8bb498c43b"
+  },
+  "UCR2021::181_UCR_Anomaly_park3m_60000_72150_72495": {
+    "T": 90000,
+    "cut": 60000,
+    "x": "30df97dc209e39775dc7526506ffaf675a6e007d3289a4b606a0529389cc89da",
+    "z": "9d195a76ed3b6c36f8d16e879f82d8f2542508f75ea7b13eb021d8fd859258fe"
+  },
+  "UCR2021::193_UCR_Anomaly_s20101m_10000_35774_35874": {
+    "T": 40000,
+    "cut": 10000,
+    "x": "6d6370998b6c4b6234d4d1c6e12fd7c9983b30d72f6337de00157b5edddae64f",
+    "z": "b4bc3ffc94d60a4ebd380566b1800b85c3bd99ed22630ffd0b82d7d0048cb66a"
+  },
+  "UCR2021::195_UCR_Anomaly_sel840mECG1_17000_51370_51740": {
+    "T": 60000,
+    "cut": 17000,
+    "x": "9d8977a380337caf210f45545e904671d15fc287790e1f4f1f1c292da0381c74",
+    "z": "cd035c1cf00c2b89cca43d18193a731812758f8dfe9a8493c6b765593c2e92bc"
+  },
+  "UCR2021::196_UCR_Anomaly_sel840mECG2_20000_49370_49740": {
+    "T": 57001,
+    "cut": 20000,
+    "x": "c6cf2bbd8a25da4cc3f0baf660be1c323aa13c7634b1b59cae383c6d656cf822",
+    "z": "773e01664a96b28a1d354e9b59b79847797501f69d89accfbb174ea93a316830"
+  },
+  "UCR2021::197_UCR_Anomaly_tiltAPB1_100000_114283_114350": {
+    "T": 130001,
+    "cut": 100000,
+    "x": "aa844a9bcc206b307738a48168b8ebbdc047b4f791136b06263138c9cacadbef",
+    "z": "95ef3b1ef1169be37de44b72826a115d2dbc6d80df8ad6b9dbaec4168f14b340"
+  },
+  "UCR2021::198_UCR_Anomaly_tiltAPB2_50000_124159_124985": {
+    "T": 128767,
+    "cut": 50000,
+    "x": "056be00a9228aca861e772c5787cdde4b56def0e565ea6531bd0d79893fb8a0a",
+    "z": "0fe7c5e3d160836a8f1d60afa7e986ee9d8e94c54474bb5163a3b145055fefd9"
+  },
+  "UCR2021::199_UCR_Anomaly_tiltAPB3_40000_114000_114370": {
+    "T": 129489,
+    "cut": 40000,
+    "x": "a6a034cb4eda66dc46a4162e33ec9f410499ebcf6bd44894ff2e5ee5ecef1e52",
+    "z": "5723361a4677bf45dacd49382e25bff1480a3d1a59ff44aa795e76fe13fcbeae"
+  },
+  "UCR2021::200_UCR_Anomaly_tiltAPB4_20000_67995_67996": {
+    "T": 128001,
+    "cut": 20000,
+    "x": "83410fdb0691ba5604eb8d8f4e4d565b66f0c92391ef897c6adaaed0a48359c8",
+    "z": "c8932ebc061b664e46e5226d8e9672a8cb2e40f4c339744bc91011bd946a656f"
+  },
+  "UCR2021::203_UCR_Anomaly_CHARISfive_10500_10995_11028": {
+    "T": 41612,
+    "cut": 10500,
+    "x": "c9ba1654637d42a490a436d9819f5082aace367bd87e9ad1baf9cfc484001268",
+    "z": "3aebc26ccab2f2931d5c9ccffdd243752333567eb279d52b8bb770aa24ded495"
+  },
+  "UCR2021::204_UCR_Anomaly_CHARISfive_12412_15000_15070": {
+    "T": 41999,
+    "cut": 12412,
+    "x": "6210fc81ffbc83a5b2aad4b720e8a121d73e28c32fdd1920e07855ce9636970c",
+    "z": "606e6a410fe570aa855cbc20827876b35363b177ad539affff996cd238c92aa5"
+  },
+  "UCR2021::205_UCR_Anomaly_CHARISfive_9812_28995_29085": {
+    "T": 39870,
+    "cut": 9812,
+    "x": "35c78272ee830d4a5592b176406a76e10e8c7b8a23d700a0958c4717fdc99c51",
+    "z": "1f9d8a060191dfd3fb3b7da4f309eea4604f28bc77998872fbc73a87bcc1f731"
+  },
+  "UCR2021::208_UCR_Anomaly_CHARISten_5130_27929_27989": {
+    "T": 40870,
+    "cut": 5130,
+    "x": "6a1d34ed6923db22b7a6766c09e38000e55e9d852f6bc1025b75547aa0288527",
+    "z": "ee6f2420a6509134f4ec5c30f6cbf21d4a38e6f43e2adff432e73eaf10c921a7"
+  },
+  "UCR2021::209_UCR_Anomaly_Fantasia_19000_26970_27270": {
+    "T": 92000,
+    "cut": 19000,
+    "x": "217683246812e5371944f7113b50f407634cb196bf1f29b81eaecb12d9ff6a22",
+    "z": "f7322f7e00286a9eb9a9e30beff534a377f06800ea055ce225df0bcb785e0ecc"
+  },
+  "UCR2021::212_UCR_Anomaly_Italianpowerdemand_8913_29480_29504": {
+    "T": 29931,
+    "cut": 8913,
+    "x": "65d9c6fe07a16fd417b27657e23fd18374ed2db9ca3dbce196dd6e61f2c86594",
+    "z": "f116cd83f3508a523b6fe4d33c21f3e17161c8d8485ccbf49787cdeae7ba534e"
+  },
+  "UCR2021::213_UCR_Anomaly_STAFFIIIDatabase_33211_126920_127370": {
+    "T": 300000,
+    "cut": 33211,
+    "x": "d1339818a77edf39928fbd91eb4f0be5cc272b7930d3c4fe3870b55e75b26437",
+    "z": "3620bc78e8e2831ebc5987aad45a0d7f8701e78ffdf666f26a396235fe51c847"
+  },
+  "UCR2021::214_UCR_Anomaly_STAFFIIIDatabase_34211_125720_126370": {
+    "T": 299690,
+    "cut": 34211,
+    "x": "c7fd93a0667f629be0b89ff76414e9743a21625241edb9e99a1b1d1a5195fb93",
+    "z": "ca270708041ced0d4274c22bbb07bc250bab62c9a4d7b3dea17858974648f208"
+  },
+  "UCR2021::218_UCR_Anomaly_STAFFIIIDatabase_41117_210720_211370": {
+    "T": 299940,
+    "cut": 41117,
+    "x": "ab0b06faf078afe8550285f645cbfcf1f98f8e7144edeb983d9d40d931e80cc4",
+    "z": "05790a85ff97cf9b751a45a591c1e1cbab2165a9777f165e2776b30409926ce1"
+  },
+  "UCR2021::223_UCR_Anomaly_mit14046longtermecg_74123_131200_131700": {
+    "T": 180386,
+    "cut": 74123,
+    "x": "28ffea5c2afb855d7b11465410e0d7dc7b02c21a14b1e98fab3d8967ed4c61e9",
+    "z": "506d65e1f05c66d0ec947fbf410a7c63c98cd4ea149281a52c602577b681b8d4"
+  },
+  "UCR2021::224_UCR_Anomaly_mit14046longtermecg_76123_191200_191700": {
+    "T": 199753,
+    "cut": 76123,
+    "x": "86d26dc606597804886509d2bed37c12b928d60053c18b255b64440a5f356abf",
+    "z": "adb7f3498d47ad31936b316ea06844adbc0c18e2df7a9e5da18a1484025fb79b"
+  },
+  "UCR2021::228_UCR_Anomaly_mit14134longtermecg_11361_47830_47850": {
+    "T": 59000,
+    "cut": 11361,
+    "x": "ac6a359018ba3d7a6310d072ff9f7e29291617d7ed29c887aafc3388a41f8e0e",
+    "z": "22b0801ddfb78aa07597fc6611007425283673d9487f5e7e339edb18b2a8e6d3"
+  },
+  "UCR2021::230_UCR_Anomaly_mit14134longtermecg_19363_19510_19610": {
+    "T": 59000,
+    "cut": 19363,
+    "x": "4e1282c46beb69cb6309112fbd81860b0dadd6a968da4a4d4feab15434424256",
+    "z": "f95372bf857a73e62aa1a94559f2b115e564f5e9ab28007d58dedef956d4ad4d"
+  },
+  "UCR2021::232_UCR_Anomaly_mit14134longtermecg_8763_57530_57790": {
+    "T": 59000,
+    "cut": 8763,
+    "x": "2c90ad8a5a59e6779bdf171668cc02e3fd9e7e52ea660a0501da4e44529ee68b",
+    "z": "4f99b6250385430fa0db7a2d8f466aa6e41cbbb70e1dc254f3e3d090cb0ee5b5"
+  },
+  "UCR2021::239_UCR_Anomaly_taichidbS0715Master_190037_593450_593514": {
+    "T": 897667,
+    "cut": 190037,
+    "x": "dd026e8e716472cf909a2773882dfa69395a8f0d59a31bc5c7590177c0ecebe5",
+    "z": "d7f3ea2ed9dbe8af59e68edf4ffdabbebd8e5d9102b53094bef02ed29c0eb2e1"
+  },
+  "UCR2021::240_UCR_Anomaly_taichidbS0715Master_240030_884100_884200": {
+    "T": 900000,
+    "cut": 240030,
+    "x": "20e39a417f12c2b8c20c21307c6682392fbdc9c752e9895878310bb29c36b4e1",
+    "z": "4620ea3be9f11370a3791015512016ef7ef9e1f2eee3fec0650a4195682b5d0c"
+  },
+  "UCR2021::242_UCR_Anomaly_tilt12744mtable_100000_104630_104890": {
+    "T": 286667,
+    "cut": 100000,
+    "x": "ddf6343a83bd8d2d6450b372f86d7b855ba8546ec706caa905ee90f1decc20bc",
+    "z": "19ab24ec0b9a788df3a799a9bc5f9e3933da5e0e011303e95554d0c981e0eaa7"
+  },
+  "UCR2021::245_UCR_Anomaly_tilt12754table_100211_270800_271070": {
+    "T": 298747,
+    "cut": 100211,
+    "x": "165a9e33482da525088694a7a77ed793898a64fd32ee1b744646a1f2384ce846",
+    "z": "b76e511835fc94084e8aa46504c819c18685b731a3eef3e05c79408d02b75ef4"
+  },
+  "UCR2021::246_UCR_Anomaly_tilt12755mtable_100211_270800_271070": {
+    "T": 299867,
+    "cut": 100211,
+    "x": "4be30c5337039bebaec41b8a8dbab5c47d78f4e93d7c3b3d517ff2190ecca85e",
+    "z": "b4ae826c8071b4a2ab16c6a1fe8828c21fa408e7293a8f6411feaef20f56b1c0"
+  },
+  "UCR2021::247_UCR_Anomaly_tilt12755mtable_50211_121900_121980": {
+    "T": 200000,
+    "cut": 50211,
+    "x": "89c6806e30c9494fb5bbb4fd3c7758e3ac5bfbdddccb79c3f33f46f8176243d0",
+    "z": "f0869d8c4e962ef4d07de34b6965ad769e4169bbf27cc09e2014d4483d9a8c6e"
+  },
+  "UCR2021::248_UCR_Anomaly_weallwalk_2000_4702_4707": {
+    "T": 8432,
+    "cut": 2000,
+    "x": "5722aa24538a5f28530244b7a2eccef9cd65adc7e4f9a7997e7fd6d4d02f2985",
+    "z": "b389d083a7b1d2747c7c0a30c3555430495d7943727bb3b100065998d88cb2c1"
+  }
+}

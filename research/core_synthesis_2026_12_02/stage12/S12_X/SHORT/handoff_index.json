@@ -1,0 +1,155 @@
+{
+  "scope": "E=1 only; 109 IDs; 78 distinct input SHA-256; 9 source groups",
+  "read_limit_disclosure": "Earlier preview of a few E=0 hit fields was not computed or used; not fully blind.",
+  "input_sha_dedup": {
+    "ids": 109,
+    "distinct_inputs": 78,
+    "multiplicity": {
+      "singletons": 47,
+      "two_id_aliases": 31
+    },
+    "id_level_rows_preserved": true,
+    "input_weighting_rule": "for input-weighted metrics, average IDs sharing input_sha256, then average distinct inputs"
+  },
+  "method": {
+    "W": 240,
+    "stride": 60,
+    "NMS_distance": 120,
+    "K": "ceil(1% * candidate windows)",
+    "candidate_origin": "absolute train_end, complete windows only, end at floor(T/60)*60",
+    "window_mean": "float64 direct per-window mean; no prefix-sum subtraction",
+    "pool_max_arm": "B0 point scores unchanged; max over each 240-point candidate window",
+    "readout_pair": "L6/native and W6/OM-PERM use same W240/S60 L6 token cache"
+  },
+  "event_length_bins": {
+    "definitions": [
+      "1 point",
+      "2–59 points",
+      ">=60 points"
+    ],
+    "source": "Review 6 E1/P0 saved audit; ID counts and input SHA counts cross-checked to aliases CSV"
+  },
+  "pooling_precision_audit": {
+    "short_handoff": "already direct float64; no prefix-sum selection change to apply",
+    "part_v_synthetic": "Review 6 constant-tail/tie probe; see handoff_pooling_precision.csv",
+    "p0_e1": "see handoff_pooling_precision.csv"
+  },
+  "inputs_E1_only": {
+    "pool_E1.csv": {
+      "bytes": 10119,
+      "sha256": "13c05ad6123a67b208c989c1311fb51551c553ab8418f477a4618a22321e709a"
+    },
+    "period_E1.csv": {
+      "bytes": 8173,
+      "sha256": "a8b32c87b7334dd49e0fc0c536ff7887b559131572a75ed3b7a53a25a0a6dd02"
+    },
+    "taxonomy_E1.csv": {
+      "bytes": 8572,
+      "sha256": "8c5cb06d77c33bd265b2b474da876eaffaf95daff965b44d2d46440e79b463da"
+    },
+    "review6_aliases.csv": {
+      "bytes": 36855,
+      "sha256": "b144a8dba95d162ad4b5471898157e640f630a09aaf16e792e3220868781e5cf"
+    },
+    "review6_results.txt": {
+      "bytes": 16793,
+      "sha256": "d27a329922b3c6b3140d83eb1c2371ba92c669620284f04ed27e7467ebe604ba"
+    },
+    "CODEX_STAGE12_REVIEW6.md": {
+      "bytes": 29376,
+      "sha256": "216da8502af090866d2888c10854fb40478d823dd1ba4d4c90a1d464661a31b7"
+    },
+    "P0_tables.md": {
+      "bytes": 28841,
+      "sha256": "d00b27f68371155838eacaf3801893efb8cf16e7818fe11d81d60f0bc6e24e62"
+    },
+    "P0_p0_analyze.py": {
+      "bytes": 16782,
+      "sha256": "10b6d00b2e8540593618d6a20383d2d5909501c5df6a5afdf408ac602e31f624"
+    },
+    "PartV_run_part_v.py": {
+      "bytes": 32651,
+      "sha256": "bf93d756656c80f3afb0ee7ee07231a3f748d08466840db2db478ee992f6c194"
+    },
+    "PartV_eval_part_v.py": {
+      "bytes": 23635,
+      "sha256": "0cab3bf7c7486e1fe226c14551fef6ede07d02cd94ffe3c9b05a76ad4a5aedb0"
+    },
+    "PartV_test_eval_part_v.py": {
+      "bytes": 7715,
+      "sha256": "832fc56e86c4b5f751a0074bfb033239503165231b59e2886a27204ae01ea96d"
+    }
+  },
+  "files": {
+    "handoff_A_arms.csv": {
+      "path": "handoff_A_arms.csv",
+      "bytes": 15169,
+      "sha256": "78d1edfeb026ccbe2aa44914577ab8c945df8357c178205e3bb240f6e7c75671",
+      "rows": 16
+    },
+    "handoff_B_series_arm.csv": {
+      "path": "handoff_B_series_arm.csv",
+      "bytes": 1473989,
+      "sha256": "086146c7187e456d71ff6b5c647c8c10647966dd1b9b723c87b8c06dd60fe524",
+      "rows": 1744
+    },
+    "handoff_C_events.csv": {
+      "path": "handoff_C_events.csv",
+      "bytes": 593544,
+      "sha256": "b00c851427bd803d9ae9ae3dc7c611b8f45c2f84cc1b6ee55b4f0a5b8a05a9ff",
+      "rows": 1744
+    },
+    "handoff_pairs.csv": {
+      "path": "handoff_pairs.csv",
+      "bytes": 398157,
+      "sha256": "8cccf5430366a6b513f9d281b4bac0752b1a2fc95cf0ca203922280f98bc70bd",
+      "rows": 1744
+    },
+    "handoff_loso.csv": {
+      "path": "handoff_loso.csv",
+      "bytes": 17708,
+      "sha256": "ab87dfa07430799a12bd5fc3ef502a7064b6df3bd30090e44b023b6228174686",
+      "rows": 144
+    },
+    "handoff_review6_event_lengths.csv": {
+      "path": "handoff_review6_event_lengths.csv",
+      "bytes": 247,
+      "sha256": "b18dd8ecd815148d4193b91e744bce7df887179991bd0f229877eb601f2b25ae",
+      "rows": 3
+    },
+    "handoff_input_aliases.csv": {
+      "path": "handoff_input_aliases.csv",
+      "bytes": 36855,
+      "sha256": "b144a8dba95d162ad4b5471898157e640f630a09aaf16e792e3220868781e5cf",
+      "rows": 109
+    },
+    "handoff_pooling_precision.csv": {
+      "path": "handoff_pooling_precision.csv",
+      "bytes": 299,
+      "sha256": "252bb8b09d9374e866848567759ab33313a989a9d0c3b59c234a011eabb4690a",
+      "rows": 4
+    },
+    "C_candidates.csv.gz": {
+      "path": "/home/p76141495/short_gpu_20261217/handoff/C_candidates.csv.gz",
+      "bytes": 32859474,
+      "sha256": "6110d0ca17706cb702f1feab003411ddfab5b37fb9f82b88510509ad8fc44c01",
+      "rows": 1195280,
+      "format": "gzip CSV; UTF-8; exact float64 repr"
+    },
+    "REPORT.md": {
+      "path": "REPORT.md",
+      "bytes": 5521,
+      "sha256": "da4bc8b19e378cb874d33145749ee0ada68f7d8db7c4815103bcdad6472bd178"
+    },
+    "HANDOFF.md": {
+      "path": "HANDOFF.md",
+      "bytes": 7190,
+      "sha256": "fe2ff34185cf8355e227d7d8c9649978a1d464d69d326d7cc2330cd293fdc2ac"
+    }
+  },
+  "forward_cost": {
+    "unit": "new rendered input images/views per 1000 raw series points; batch size 32",
+    "fine_scale": "computed from actual GPU metadata n_views * 1000 / T",
+    "first_two_columns": "incremental image views 0; reuse B0/same-window tokens"
+  }
+}

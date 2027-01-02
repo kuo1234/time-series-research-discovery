@@ -1,0 +1,100 @@
+{
+  "id": "m2-n0-cpu-v1",
+  "status": "planned_post_hoc_exposed_data",
+  "execution": "lab_cpu_only",
+  "parent_review": "5b79a30f1d8f01496751f8e168d75bcf147a903c",
+  "allow_model_inference": false,
+  "allow_retuning": false,
+  "input": {
+    "eva_tag": "s12-autofocus-eva350-c309fbe4",
+    "seal_sha256": "c309fbe4ae51ba69e85821fef769dc676f5cb549631e9b5cddb251f742ad730e",
+    "curves_manifest_sha256": "9780d10fe3cadb30081bacf3fbd79158e1b17209e9e48f3a7803dd315f90229d",
+    "t01_tag": "s12-autofocus-dev-v1-b5736f43",
+    "u_reference_tag": "s12-tsb-u-detector-v1-8ba1cea",
+    "primary": ["M2", "N0"],
+    "controls": ["B0_new", "B0_old"],
+    "eva_fields": {"M2": "AF", "B0_new": "B0"},
+    "t01_fields": {"N0": "H__N0__none", "B0_old": "H__B0__none"},
+    "coordinates": "zero_based_half_open_after_dropna",
+    "precision": "float64",
+    "score_tolerance": 1e-9,
+    "scopes": {
+      "U350": {"files": 350, "sources": 23},
+      "U279": {"files": 279, "sources": 21, "overlap": 0}
+    },
+    "excluded_for_U279": {"YAHOO": 30, "NAB": 18, "SMAP": 16, "MSL": 7}
+  },
+  "rank": {
+    "primary": "VUS-PR",
+    "direction": "NONE",
+    "fair_direction": "Bi",
+    "weight": "equal_file",
+    "upstream": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+    "window": "find_length_rank(x.reshape(-1,1), rank=1)",
+    "version": "opt",
+    "thre": 250,
+    "normalization_for_vus_only": "per_file_minmax_constant_to_zero"
+  },
+  "readout": {
+    "directions": ["NONE", "F", "Bi", "CAP240"],
+    "span": "max(1,T//100)",
+    "adjust": true,
+    "bidirectional": "average_independent_forward_and_reversed_backward",
+    "cap240": "bidirectional_min(span,240)",
+    "threshold": "mean(H)+ndtri(1-alpha)*std(H,ddof=0)",
+    "comparison": ">",
+    "alpha_order": ["0.1", "0.01", "0.001"],
+    "fixed_primary_alpha": "0.1",
+    "primary_merged": false,
+    "merge_control": {"gap_lt": 240, "fill_and_repeak": true},
+    "peak": "earliest_argmax_of_own_raw_in_alarm",
+    "matched_points": {"reference": "N0", "alpha": "0.1", "same_direction": true, "merged": false, "rank": "H_desc_then_index_asc", "peak": "raw_self"}
+  },
+  "event_f1": {
+    "primary": "author_F1max",
+    "direction": "Bi",
+    "merged": false,
+    "aggregation": "pool_counts_in_source_then_max_over_alpha_then_equal_source",
+    "tp": "intersecting_alarm_event_pairs",
+    "control": "maximum_one_to_one_F1max",
+    "zero_denominator": "zero_and_flag",
+    "tie": "first_in_alpha_order_report_all",
+    "author_evaluator_sha256": "1bc86c8475c303c9232e96d3aaa0812ecd3908f3ddec391ec7caf962044626ae"
+  },
+  "risk": {
+    "direction": "Bi",
+    "merged": false,
+    "alpha": "0.1",
+    "primary_rates": ["10000*sum(FP)/sum(T)", "100*sum(outside)/sum(normal_points)"],
+    "guard_counts": ["FN", "missed_all"]
+  },
+  "events": {
+    "direction": "Bi",
+    "merged": false,
+    "primary_rules": ["fixed_0.1", "matched_points"],
+    "width": {"one": [1,1], "two60": [2,60], "short": [1,60], "long": [61,null]},
+    "dense_nearest_normal_gap_lt": 240,
+    "near_gap_lt": 60,
+    "metrics": ["covered_over_all", "exact_over_all", "exact_over_covered"],
+    "peak_swap": {"bounds": ["N0", "M2"], "raw_peaks": ["N0", "M2"], "alpha": "0.1"},
+    "chance": {"shifts": 200, "rng": "PCG64", "seed_prefix": 20261222, "seed_suffix": "int(key[1:])", "range": "[1,T)"}
+  },
+  "paired": {
+    "left_minus_right": [["M2","N0"],["M2","B0_new"],["B0_new","B0_old"],["B0_old","N0"],["B0_new","N0"]],
+    "cluster": "dataset",
+    "source_sort": "ascending_utf8",
+    "rng": "PCG64",
+    "draws": 10000,
+    "rank_seed": 0,
+    "rank_sensitivity_seed": 4218402,
+    "event_and_risk_seed": 4218402,
+    "percentiles": [2.5,97.5],
+    "quantile_method": "linear",
+    "file_near_band_vus": 0.005,
+    "leave_one_source_out": true,
+    "stable_gain_both_scopes": "complete && delta>0 && lo>0 && min_drop>0",
+    "stable_reduction_both_scopes": "complete && delta<0 && hi<0 && max_drop<0",
+    "observed_short_guard": "both_scopes_both_rules_one_and_two60_covered_and_exact_each_nondecreasing"
+  },
+  "delivery": ["m2_n0_cpu_v1.zip", "m2_n0_cpu_v1.zip.sha256"]
+}

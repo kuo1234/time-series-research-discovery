@@ -1,0 +1,118 @@
+N A B both Aonly Bonly neither union
+Old period peak. A=L6 B=L12
+main 36 20 22 20 0 2 14 22
+shift 36 20 22 20 0 2 14 22
+odd 36 16 18 16 0 2 18 18
+disjoint 36 12 9 9 3 0 24 12
+position 36 2 4 2 0 2 32 4
+shuffle 36 0 0 0 0 0 36 0
+template 36 0 0 0 0 0 36 0
+fixed-sub0 20 11 10 6 5 4 5 15
+fixed-sub1 20 8 8 8 0 0 12 8
+uneven-sub0 20 13 7 4 9 3 4 16
+uneven-sub1 20 14 20 14 0 6 0 20
+Same 20, uneven, sub0 vs sub1
+6 20 13 14 9 4 5 2 18
+12 20 7 20 7 0 13 0 20
+Local injection under frozen rendering, reference & PCW. A=patch at given layer, B=L12patch
+L3 mean_width=1.986 72 26 56 21 5 35 11 61
+L6 mean_width=2.236 72 51 56 47 4 9 12 60
+L9 mean_width=2.472 72 58 56 56 2 0 14 58
+L12 mean_width=3.042 72 56 56 56 0 0 16 56
+DEV events, A=layer B=native B0
+L4 109 77 76 62 15 14 18 91
+L4-all_cuts 78 51 52 39 12 13 14 64
+mean fusion: retained of Aonly, lost B, fusion_only, group_pp, leave_one_group_range 9 1 0 23.566 [14.012 28.595]
+L6 109 90 76 75 15 1 18 91
+L6-all_cuts 78 63 52 51 12 1 14 64
+mean fusion: retained of Aonly, lost B, fusion_only, group_pp, leave_one_group_range 11 0 0 26.307 [17.095 29.595]
+L8 109 85 76 76 9 0 24 85
+L8-all_cuts 78 59 52 52 7 0 19 59
+mean fusion: retained of Aonly, lost B, fusion_only, group_pp, leave_one_group_range 5 0 0 2.222 [0.  2.5]
+L10 109 82 76 76 6 0 27 82
+L10-all_cuts 78 57 52 52 5 0 21 57
+mean fusion: retained of Aonly, lost B, fusion_only, group_pp, leave_one_group_range 2 0 0 0.889 [0. 1.]
+A=layer B=B0max, and A-only vs both B0 and B0max
+L4 109 77 92 71 6 21 11 98
+unique vs both ID, all cuts win vs both 4 1
+L6 109 90 92 84 6 8 11 98
+unique vs both ID, all cuts win vs both 4 1
+L8 109 85 92 83 2 9 15 94
+unique vs both ID, all cuts win vs both 0 0
+L10 109 82 92 79 3 13 14 95
+unique vs both ID, all cuts win vs both 1 0
+union_IDs / all-cuts on union / union of all-cuts 92 65 65
+exclusive by L4/6/8/10/12 [1 0 0 0 0]
+P8
+P8 step hit10 hit2 edge10 33.5 weak low neg_open gain loss full_only10 full_only_neg
+1 179 156 71 0 0 0 0 0 0 180 0
+0.5 179 156 71 0 0 0 0 0 0 180 0
+0.25 179 156 71 0 0 0 0 0 0 180 0
+QD N 10 2 near10 neg P33.5 180 180 156 72 0 0
+DH N 10 2 near10 neg P33.5 180 161 131 68 0 0
+Period: N H10 H2 D10 D2 union10 grid_feasible2
+33.0 12 12 12 11 0 12 0
+35.0 12 11 11 10 0 12 0
+37.0 12 12 12 8 0 12 0
+40.0 12 12 12 7 7 12 1
+44.0 12 12 12 12 12 12 1
+48.0 12 12 12 12 12 12 1
+55.0 12 12 12 12 12 12 1
+79.0 12 12 12 12 12 12 1
+126.0 12 12 12 11 11 12 1
+183.0 12 12 12 9 9 12 1
+259.0 12 12 12 6 6 12 1
+347.0 12 12 6 6 6 12 1
+453.0 12 12 6 9 9 12 1
+520.0 12 12 6 11 11 12 1
+587.0 12 12 7 12 12 12 1
+P9
+Matched all predictions 2544
+P9 step hit10 hit2 edge10 33.5 weak low neg_open gain loss full_only10 full_only_neg
+1 182 134 61 0 10 10 0 0 0 195 2
+0.5 189 139 68 13 11 10 0 16 9 200 2
+0.25 203 150 82 13 13 10 0 21 0 212 2
+QD N 10 2 near10 neg P33.5 300 218 154 93 1 15
+DH N 10 2 near10 neg P33.5 300 211 128 88 1 15
+Period: N H10 H2 D10 D2 union10 grid_feasible2
+33.5 20 0 0 15 0 15 0
+36.0 20 14 14 9 9 14 1
+38.75 20 9 9 13 0 15 0
+42.0 20 14 14 14 0 16 0
+45.5 20 11 11 16 0 16 0
+47.0 20 13 13 16 0 16 0
+63.25 20 16 16 14 14 17 1
+92.0 20 13 13 14 14 14 1
+147.5 20 14 14 14 12 14 1
+214.0 20 13 13 14 13 14 1
+289.75 20 12 12 13 13 13 1
+362.0 20 13 0 12 12 13 1
+429.5 20 12 0 12 12 12 1
+514.0 20 14 0 12 12 14 1
+578.25 20 14 5 9 9 14 1
+wave noise N H10 H2 D10 D2 union10 H_half H_abstain H_full_before_gates10
+base 0.06 30 28 20 30 20 30 0 2 30
+base 0.24 30 27 19 27 18 29 0 3 29
+low 0.06 30 10 7 18 6 23 0 20 27
+low 0.24 30 0 0 0 0 0 0 30 11
+pulse 0.06 30 26 18 28 18 30 0 3 27
+pulse 0.24 30 27 20 29 19 30 0 3 28
+saw 0.06 30 27 19 30 20 30 0 3 30
+saw 0.24 30 27 21 29 19 30 0 2 28
+weak 0.06 30 9 9 6 0 14 15 6 15
+weak 0.24 30 1 1 0 0 1 16 13 10
+N, H reject, ungated right among rejects, ungated double or half among rejects 120 57 35 6
+N, H reject, ungated right among rejects, ungated double or half among rejects 180 28 18 1
+N, H reject, ungated right among rejects, ungated double or half among rejects 60 19 15 1
+N, H reject, ungated right among rejects, ungated double or half among rejects 60 50 28 4
+Negatives: N, full R2>=.5 without half gate, final H 512 2 0
+H near-boundary trough
+H vs D 72 54 68 51 3 17 1 71
+H vs D 108 108 105 105 3 0 0 108
+Matched all predictions 600
+LUDB step hit10 hit2 edge10 33.5 weak low neg_open gain loss full_only10 full_only_neg
+1 150 26 0 0 0 0 0 0 0 152 0
+0.5 150 26 0 0 0 0 0 0 0 152 0
+0.25 150 24 0 0 0 0 0 0 0 152 0
+QD N 10 2 near10 neg P33.5 152 152 26 0 0 0
+DH N 10 2 near10 neg P33.5 152 152 149 0 0 0

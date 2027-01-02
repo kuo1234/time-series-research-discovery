@@ -1,0 +1,60 @@
+{
+  "id": "u-final-v1",
+  "parent": "936ea7d7d04782470d862c22acf5943102d07c42",
+  "execution": "lab_only",
+  "detector_rounds": 1,
+  "allow_vlm_in_this_round": false,
+  "upstream": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+  "lab_sources": {
+    "tri": "4841f6ead653b90b6573fee5dd7906f076c95838",
+    "tri_v2": "f2f886257e555685bc51ccd8c4da20952566a168",
+    "neural": "edfcc62793975e5aac13017b3f2fb9ee16e8c808",
+    "tsb_score": "../tsb_score.py",
+    "metrics_only": "../protocol.json"
+  },
+  "roster": {
+    "path": "Datasets/File_List/TSB-AD-U-Eva.csv",
+    "dataset_zip_sha256": "0c47020d3423723c70773736dbd800369f2b487328becbf339450d1ae5020961",
+    "U350": 350,
+    "dataset_count_U350": 23,
+    "known_overlap": {"YAHOO": 30, "NAB": 18, "SMAP": 16, "MSL": 7},
+    "U279": 279,
+    "key": "u plus one-based four-digit row ordinal, header excluded",
+    "coordinates": "after_dropna_zero_based_half_open"
+  },
+  "detectors": {
+    "required": ["N0", "N1", "N2", "N6"],
+    "optional": ["N4"],
+    "optional_fixed_only": ["V2"],
+    "fixed_seed": 0,
+    "learned_seed": 26011,
+    "directions": ["F", "Bi"],
+    "alphas": ["0.1", "0.01", "0.001"],
+    "primary": "N2",
+    "reference": "N0",
+    "direction": "Bi",
+    "alpha": "0.1",
+    "vus_pr_weight": "equal_file",
+    "author_f1max_weight": "equal_dataset_after_per_dataset_max",
+    "paired_clusters": {"unit": "dataset", "rng": "PCG64", "seed": 4218402, "draws": 10000, "percentiles": [2.5,97.5], "method": "linear"}
+  },
+  "peaks": {
+    "mandatory": ["N2", "U", "L", "G", "D000"],
+    "optional_if_presealed_complete": "p7",
+    "additional_baseline": "vote",
+    "tie": "N2_if_modal_else_earliest_modal",
+    "default_call_cap": null,
+    "cap_order": "SHA256(ASCII(key|zero_based_alarm_id|26011)),key,alarm_id",
+    "selection_universe": "U350",
+    "fallback": "N2",
+    "bins": {"one": [1,1], "two60": [2,60], "long": [61,null], "short": [1,60], "all": [1,null]}
+  },
+  "decision": {
+    "both_scopes": ["U350", "U279"],
+    "D": ["VUS-PR_N2 >= VUS-PR_N0", "one_covered_N2 >= one_covered_N0", "two60_covered_N2 >= two60_covered_N0"],
+    "C": "N_short > 0 and 100 * (K_cand_short - P_best_short) >= 2 * N_short",
+    "entry": "complete and denominators_available and D_both and C_both",
+    "future_only": {"min_pp_U350": 2, "strictly_positive_U279": true, "protect_bins_vs_N2": ["one","two60","long"], "delete_one_positive_vs_each": true}
+  },
+  "delivery": ["tsb_u_detector_v1.zip", "tsb_u_detector_v1.zip.sha256"]
+}

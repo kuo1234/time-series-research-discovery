@@ -1,0 +1,4 @@
+event_length_bin,id_count,distinct_input_sha256_count,B0_hits,B0max_hits,L6_hits,W6_hits,B0+W6/mean_hits,B0+L6/mean_hits,any_of_21_methods_hits
+1 點,20,16,6,10,9,9,8,9,11
+2–59 點,36,21,19,32,30,30,26,27,36
+≥60 點,53,41,51,50,51,53,51,51,53

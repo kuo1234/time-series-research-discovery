@@ -1,0 +1,635 @@
+{
+  "labels_read": false,
+  "pass": true,
+  "targets": [
+    {
+      "T": 1421,
+      "arms": {
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 959,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "d35a9fa66b50f152e04c626b66394c2c8e589b72a7b57c306577b0fd2561d13b",
+      "emitted_windows": 4,
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "later_windows": 7,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 500,
+      "x_sha256": "721dd25415604d8a933a32a3f560b03fcdf32d5163084a0bad467ecc08248536"
+    },
+    {
+      "T": 1421,
+      "arms": {
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 1199,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "18f63b5ef30c9d7d54e97206a4557e3f0e7131f6c0b18332a36c222792621c95",
+      "emitted_windows": 8,
+      "id": "TSBADU::780_YAHOO_id_230_Synthetic_tr_500_1st_893",
+      "later_windows": 3,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 500,
+      "x_sha256": "721dd25415604d8a933a32a3f560b03fcdf32d5163084a0bad467ecc08248536"
+    },
+    {
+      "T": 79795,
+      "arms": {
+        "F1_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K1500": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "ppp_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 50099,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "631c13e8bb663262cd5dedd33ab143b28f235c59d8e022f910b7817fd0154091",
+      "emitted_windows": 248,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "later_windows": 494,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 35000,
+      "x_sha256": "128492ea748959eabc097980faa803005bedf584061874e612a9fc8a3a3fda25"
+    },
+    {
+      "T": 79795,
+      "arms": {
+        "F1_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Ccross_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rcross_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K1500": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K16": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K256": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K3": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "F1_Cself_Rself_K64": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "fff_OFFLINE": {
+          "calibration_identical": false,
+          "causal": false,
+          "emitted_identical": {
+            "test": false,
+            "test_alert_class": false,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        },
+        "ppp_ALL": {
+          "calibration_identical": true,
+          "causal": true,
+          "emitted_identical": {
+            "test": true,
+            "test_alert_class": true,
+            "test_reason": true,
+            "test_refs": true
+          },
+          "later_windows_changed": true
+        }
+      },
+      "as_of": 64919,
+      "causal_arms_pass": true,
+      "changed_x_sha256": "574164fa677a77bfd69ce30b5bb4364e0a2c9ad7d69edd4cdc7abfb93eaae99e",
+      "emitted_windows": 495,
+      "id": "UCR2021::001_UCR_Anomaly_DISTORTED1sddb40_35000_52000_52620",
+      "later_windows": 247,
+      "noncausal_control_changed_emitted": true,
+      "train_end": 35000,
+      "x_sha256": "128492ea748959eabc097980faa803005bedf584061874e612a9fc8a3a3fda25"
+    }
+  ],
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+}

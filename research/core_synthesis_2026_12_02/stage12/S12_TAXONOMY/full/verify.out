@@ -1,0 +1,1 @@
+joins 1171 max z abs error 3.264680847556389e-07 max raw rel error 1.0448167491586523e-10 max raw abs error 3.272316462243907e-07 skipped [('TSBADU::331_UCR_id_29_Facility_tr_50000_1st_837400', 'long'), ('UCR2021::241_UCR_Anomaly_taichidbS0715Master_250000_837400_839100', 'long')]

@@ -1,0 +1,79 @@
+{
+  "calibration": "fusions use each branch's test-segment median/IQR; B0 fallback on unusable branch/calibration",
+  "candidate_grid": "absolute starts train_end+60*j; W=240; stop=floor(T/60)*60",
+  "candidate_nms": "score descending, earlier absolute start breaks ties, suppress distance <120; full survivor ranks retained",
+  "candidate_score_dtype": "<f8",
+  "candidate_score_semantics": "all eval-window scores before NMS; each record declares its score_unit; B0_window_max is an additional comparator using max over the same B0 points",
+  "created_utc": "2026-12-17T10:09:45.500628+00:00",
+  "files": {
+    "A_arms.csv": {
+      "bytes": 28471,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/A_arms.csv",
+      "sha256": "703ef0c8db741e1c6ccd1f006594b8078864778c092a08f4aff0a69c9d7fc0fc"
+    },
+    "B_series_arms.csv": {
+      "bytes": 1953954,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/B_series_arms.csv",
+      "sha256": "e7149079d79dc69da2ebe3ba6077b98ba753a0e36615ea41101872a68d00f056"
+    },
+    "candidate_records.csv.gz": {
+      "bytes": 35160433,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/candidate_records.csv.gz",
+      "sha256": "25f14a5caa4d8efb9e80c29424954a2f491ab435d3b5666223b7c0afcae36ca3"
+    },
+    "candidate_scores.f64le.bin": {
+      "bytes": 12550440,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/candidate_scores.f64le.bin",
+      "sha256": "28309d12bc66f93dccddb588558fbb454438909681b9b4530d4aadd447c26f92"
+    },
+    "candidate_scores.index.json": {
+      "bytes": 1355934,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/candidate_scores.index.json",
+      "sha256": "f419d66dd15c995b9ce6ed841648857e134213d9c638692fcbcb8aef14868210"
+    },
+    "event_candidates.csv.gz": {
+      "bytes": 49113,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/event_candidates.csv.gz",
+      "sha256": "e8d96ad11a90b9b8aeff117b3c3b2e60e725ee81d7454150ee64b43ff576b8cc"
+    },
+    "leave_one_group_out.csv": {
+      "bytes": 15665,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/leave_one_group_out.csv",
+      "sha256": "4e3ac6666e69ed39fc1f15c55291c106967b0c3d977e4e54ead32259b8bc1397"
+    },
+    "paired_event_details.csv.gz": {
+      "bytes": 13464,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/paired_event_details.csv.gz",
+      "sha256": "23e0f839be89bbae29a4ebf1ae1559fd4a54c722de730a0aa729d1cc7a90522f"
+    },
+    "paired_group_results.csv": {
+      "bytes": 13201,
+      "path": "/home/p76141495/layer_handoff_s12_layer_20261217/paired_group_results.csv",
+      "sha256": "70d460fa2e2b35ddb52ce74a433990433cc82ac267c44b2ac3b85031f8aa3300"
+    }
+  },
+  "group_count": 9,
+  "only_pool": "pool.csv, verified 109 E==1 IDs / 9 groups",
+  "pairing": {
+    "comparators": [
+      "B0_window_max",
+      "L12 same x30 readout when available",
+      "W6 = L6 OM-PERM unrestricted-position readout"
+    ],
+    "loo": "drop each source group and recompute equal-group mean of per-group event-recall deltas",
+    "not_available": "L12 OM-PERM was not run; no missing layer/readout combination was recomputed",
+    "paired_outputs": "single layer/readout branches L4/L6/L8/L10/L12/M5/W6; fused systems remain in A/B/C"
+  },
+  "pool_count": 109,
+  "pool_csv_sha256": "c8b2ca2fb00c5f256436855c9128ff57d7dc5a9967604fda85be3b879c7c028a",
+  "reference_validity": "B valid_mask_sha256 hashes encoded query-window legal-ref counts >=3 where start+240>train_end; candidate valid records whole-arm usability",
+  "report": {
+    "bytes": 14994,
+    "path": "/home/p76141495/tsrd-core/research/core_synthesis_2026_12_02/stage12/S12_X/LAYER/REPORT.md",
+    "sha256": "81e346ba9cd0734dac533b704aac996304d8968b860987f70ddd4acb2e88432c"
+  },
+  "run": "S12-X-LAYER-FP32-v1-fcbb10b95707",
+  "run_json_sha256": "c2130d3f57abe07c5ffad4c02f89162935457f7b4cd0576911b70fb5e3716878",
+  "runner_exit_status": 0,
+  "schema": "PR123-VIT-P0-HANDOFF-v1"
+}

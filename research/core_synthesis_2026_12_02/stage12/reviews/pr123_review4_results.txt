@@ -1,0 +1,47 @@
+V candidate windows, K, T-only differences, K differences 390812 4131 202 1
+  tail TSBADU::236_SED_id_3_Medical_tr_3740_1st_3840 601 600 6
+Pilot elapsed total, B0 share, L6 PCW+OM share, unique raw hashes 16025.86 0.74693 0.05796 4
+Cost sensitivities (not ETAs): views, n<=1500, linear h, total n^2 h, total n*min(n,1500) h 489018 372 6.35 15.174 26.831
+PREFIX E0 calibration IDs, mask and constant ['005', '013', '026', '147'] ['531', '534']
+PREFIX published estimates/n/groups/CI reproduced comparisons 1638
+PREFIX published estimates/n/groups/CI reproduced p2_groups 36
+PREFIX published estimates/n/groups/CI reproduced controls 42
+F1 − ppp VUS-PR 0.1133932 0.0785029 0.1506246
+F1 − ppp AUC-PR 0.0834863 0.0512652 0.116741
+F1 − ppp recall 0.1661888 0.1145481 0.2196797
+F1 − fff VUS-PR -0.0936402 -0.1281881 -0.0611699
+F1 − fff AUC-PR -0.1134564 -0.1504886 -0.078431
+F1 − fff recall -0.0390179 -0.0796024 0.0001268
+F1 share of ppp-to-fff gap (VUS, AP, recall)
+VUS-PR 0.547705
+AUC-PR 0.423911
+recall 0.80986
+Corner ppp 489 0 0.0
+Corner fff 489 110 0.00010143743634238866
+E1 n/groups, strata 109 9 {'UCR': 75, 'TSB-SINGLE': 34}
+E1 complete prefix windows per donor group [5, 5, 5, 1034, 1045, 1191, 1924, 4060, 18561]
+E1 prefix budget: K, self eligible series/groups before legality 3 109 9
+E1 prefix budget: K, self eligible series/groups before legality 6 106 6
+E1 prefix budget: K, self eligible series/groups before legality 16 106 6
+E1 prefix budget: K, self eligible series/groups before legality 64 54 4
+E1 prefix budget: K, self eligible series/groups before legality 256 32 3
+E1 prefix budget: K, self eligible series/groups before legality 1500 2 1
+E1 insufficient IDs at first PREFIX query ['780', '797', '806']
+E verified columns: all selected starts, budget, hits, normal windows 567 364707
+C mean+sh hit/fp 5 50885
+C max+sh hit/fp 4 99062
+C_unit mean+sh hit/fp 5 50877
+C_unit max+sh hit/fp 4 99062
+C_partial mean+sh hit/fp 6 51143
+C_partial max+sh hit/fp 5 99373
+E calibration: 77 recorded selections, 44 Z rankings independently rebuilt; ZR vs Z75 identical lists 10
+W6 ['001', '048', '387', '419', '780', '797', '806'] 3543 152
+mean+W6 ['001', '387', '419', '780', '806'] 3644 143
+F ['001', '387', '419', '780', '806'] 4708 173
+F-IND-PERM ['001', '189', '387', '419', '780'] 5714 224
+Z25 ['001', '048', '387', '419', '780', '806']
+Z50 ['001', '387', '419', '780', '806']
+R50 ['001', '387', '419', '780']
+FIX240 450 arrays rebuilt; all 5 COST raw-value SHA match release 91b5a5a961f1721e086ff3b9461d2cf14ad25c23a436317ff21e3d07abd84fce
+E1 B0 only, fixed Part E region. FP points/runs: prefix vs test p99 [3513, 134, 3960, 132]
+E1 per case {'001': (959, 35, 28, 4), '048': (44, 5, 79, 6), '081': (699, 23, 1451, 60), '189': (586, 16, 1451, 30), '234': (122, 4, 797, 16), '387': (601, 23, 19, 2), '419': (194, 9, 46, 2), '496': (249, 13, 61, 5), '780': (34, 2, 9, 2), '797': (17, 2, 10, 3), '806': (8, 2, 9, 2)}
