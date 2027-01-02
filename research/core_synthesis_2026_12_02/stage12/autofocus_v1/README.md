@@ -4,11 +4,17 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
-## NIGHT33 原機接手
+## NIGHT34 原機接手
+
+[本地工單](night34_plan/README.md) · [34 項派工](night34_plan/jobs.csv) · [歷史查重與方法](night34_plan/METHODS.md) · [分支放行與自主研究](night34_plan/RETURN.md) · [計畫 ZIP](night34_plan.zip) · [SHA-256](night34_plan.zip.sha256)
+
+保留 RES_RX 和原警報，首批八線並行。固定 35 檔追查訊號損失，U350 分別驗 PULSE 同量提名、長短分離的額外提示，並清點進出條件下可比的狀態段。只為已通過的分支補其餘 520 檔，W90 另按每千張 CLIP 輸入的淨收益放行。尚無 NIGHT34 真實結果。
+
+## NIGHT33 已結案
 
 [唯一工單](night33_plan/README.md) · [33 項派工](night33_plan/jobs.csv) · [歷史核對與長短共存](night33_plan/NEST.md) · [圖數及放行](night33_plan/RETURN.md) · [計畫 ZIP](night33_plan.zip) · [SHA-256](night33_plan.zip.sha256) · [NIGHT32 正式結果與更正](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8282554122)
 
-真實 U350 先行。MIX、INTRA_ONLY、NEST 與 SHIFT_CHILD 共用同一批 W240 三層特徵。共存分支可獨立晉級，不買小窗。另按事件選 W90／120／180，高信心才讀 W60。通過的分支才補 520。尚無 NIGHT33 真實得分。
+[U350 正式結果](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8286734287) · [Dot 複審](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8287046258)。RES_RX .717791，MIX .159882，NEST .161727。所有擴量條件均未通過，未補其餘 520 檔。保留原工單供追溯。
 
 ## ViT 並行研究
 
