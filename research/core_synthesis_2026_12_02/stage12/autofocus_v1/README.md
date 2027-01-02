@@ -4,11 +4,17 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
-## NIGHT34 原機接手
+## NIGHT35 原機接手
+
+[唯一工單](night35_plan/README.md) · [21 項平行派工](night35_plan/jobs.csv)
+
+保留 RES_RX，短件、長段與降分專家獨立驗證後再融合。先跑真實 U350，通過才補其餘 520 檔。程式由原機撰寫，已授權本地追加研究。
+
+## NIGHT34 已結案
 
 [本地工單](night34_plan/README.md) · [34 項派工](night34_plan/jobs.csv) · [歷史查重與方法](night34_plan/METHODS.md) · [分支放行與自主研究](night34_plan/RETURN.md) · [計畫 ZIP](night34_plan.zip) · [SHA-256](night34_plan.zip.sha256)
 
-保留 RES_RX 和原警報，首批八線並行。固定 35 檔追查訊號損失，U350 分別驗 PULSE 同量提名、長短分離的額外提示，並清點進出條件下可比的狀態段。只為已通過的分支補其餘 520 檔，W90 另按每千張 CLIP 輸入的淨收益放行。尚無 NIGHT34 真實結果。
+保留 RES_RX 和原警報，首批八線並行。固定 35 檔追查訊號損失，U350 分別驗 PULSE 同量提名、長短分離的額外提示，並清點進出條件下可比的狀態段。只為已通過的分支補其餘 520 檔，W90 另按每千張 CLIP 輸入的淨收益放行。[U350 正式結果](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8296782186) 未通過擴量，新增圖片 0。
 
 ## NIGHT33 已結案
 
