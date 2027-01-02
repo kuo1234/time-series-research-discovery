@@ -4,11 +4,17 @@
 
 [2026-12-24 全線複審與核對程式](review_20261224/README.md)　涵蓋公開封存至 M3-38、四輪判定重算及 M3-39 單次交換上限。
 
-## NIGHT37 原機接手
+## NIGHT40 原機接手
 
-[唯一工單](night37_plan/README.md) · [29 項平行派工](night37_plan/jobs.csv)
+[唯一工單](night40_plan/README.md) · [26 項平行派工](night40_plan/jobs.csv)
 
-保留 RES_RX。主線 B′ 用獨立左右 CLIP 圖驗證中央正常形態是否隨情境改變。平行查 A′ 多起點修訂、PULSE 適用範圍與方向、段內定位、選段及退榜風險。由原機實作，已授權本地依結果追加研究。
+保留 RES_RX。沿用 N39 的 CLIP 特徵，分開驗證候選搜尋與情境判決、逐欄反事實交互和同額跨檔分配。真實 U350 共 221 席，每檔 0–2 席。由原機實作，已授權依問題追加研究。
+
+## NIGHT37、39 已結案
+
+[N37 原工單](night37_plan/README.md) · [29 項派工](night37_plan/jobs.csv) · [N37 結果](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8304302768) · [N39 自主研究](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8304671597) · [Dot 複審](https://github.com/kuo1234/time-series-research-discovery/pull/128#issuecomment-8305159825)
+
+N37 的 B′ 主臂未通過反轉門檻。N39 的情境提示在同一批 221 席得 8 件，RES 選格得 15 件。兩輪均未擴到 R520，保留原主榜和警報。
 
 ## NIGHT35、36 已結案
 
