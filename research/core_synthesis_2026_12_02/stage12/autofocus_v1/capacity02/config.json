@@ -1,0 +1,14 @@
+{
+  "alpha": 0.1,
+  "arm": "M2",
+  "blas_threads": 1,
+  "budget": "K",
+  "groups": "panel only; no singleton-source disclosure",
+  "max_short": 60,
+  "mode": "post-open original E6",
+  "primary": "fixed for Ulock and slot endpoints",
+  "smooth": "Bi",
+  "split": "REAL",
+  "tolerance": 0,
+  "workers": 1
+}

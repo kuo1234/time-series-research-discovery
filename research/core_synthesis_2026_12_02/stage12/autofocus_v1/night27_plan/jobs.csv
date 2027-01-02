@@ -1,0 +1,13 @@
+job,after,machine,priority,output
+P27_BASE,S0,CPU,0,baseline+support+receipts
+P27_C,P27_BASE,isolated_CPU,1,cause_by_axis+rank_bins
+P27_P,P27_BASE,CPU,1,projection
+P27_Z,P27_BASE,CPU,1,nine_way+per_center
+V27,P27_BASE,CPU,1,common_visual_proposals
+A27,V27,CPU,1,first_contact
+B27,V27,CPU,1,interior
+R27,P27_BASE,CPU,1,route
+D27_R,P27_BASE,CPU,1,region_swap
+D27_Z,P27_Z,CPU,1,zoom_swap
+E27,each_S2,isolated_CPU,2,native+paired+protection
+Z27,all_statuses,CPU,3,verify+release+download

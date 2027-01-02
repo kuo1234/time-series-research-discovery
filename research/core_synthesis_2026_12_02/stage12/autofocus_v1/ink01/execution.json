@@ -1,0 +1,18 @@
+{
+  "original_scripts_sha256": {
+    "identity.py": "e911f2dfa09d189bd869f47674db6d1a6805866347a913b0f4bc324d07cf4fdb",
+    "margin.py": "4b05d72edd0dc114c367a655c1c3a2127668086342280a988dcdb74573d1251f",
+    "predict.py": "031d57f202484b483e5431583b36a60f1a8e18a192894ff8620f822fabf17c00",
+    "render.py": "3b7b9f1655699c001372c408149b0da47f82103d7cb0fd4b7785020fd262f3ff",
+    "score.py": "bd4c3f94121531f752aed7ac951f847f7ca3240c83109ab6b066b02a75fa0ded",
+    "verify.py": "92b78db78d8338205694091b0147a5e6ee219551400d9631f0e069e809db844e"
+  },
+  "private_audit_fields": 602,
+  "w60_views": {
+    "CHECK2": 82020,
+    "OLD": 24055,
+    "OVER": 4479,
+    "REST": 274287,
+    "SHIFT2": 41160
+  }
+}

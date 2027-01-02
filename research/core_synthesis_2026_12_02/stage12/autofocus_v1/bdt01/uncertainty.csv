@@ -1,0 +1,7 @@
+panel,arm,baseline,method,seed,sources,draws,zero_denominator,short_total,delta_pp,q025_pp,q975_pp,reason
+U350,P,ZD,paired_source_PCG64,4218402,23,10000,0,13640,0.0,0.0,0.0,OK
+U350,P,B2,paired_source_PCG64,4218402,23,10000,0,13640,0.0,0.0,0.0,OK
+U350,P,T2,paired_source_PCG64,4218402,23,10000,0,13640,0.0,0.0,0.0,OK
+U279,P,ZD,paired_source_PCG64,4218402,21,10000,0,13582,0.0,0.0,0.0,OK
+U279,P,B2,paired_source_PCG64,4218402,21,10000,0,13582,0.0,0.0,0.0,OK
+U279,P,T2,paired_source_PCG64,4218402,21,10000,0,13582,0.0,0.0,0.0,OK

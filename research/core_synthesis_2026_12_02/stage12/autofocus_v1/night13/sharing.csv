@@ -1,0 +1,17 @@
+panel,status,n,arm,policy,reference,files,windows,exact,visible,windows_hit,multi,multi_exact,extra_exact,full_dense,no_exact
+U350,OK,350,ink3,context.5windows,one_per_hit_window,350,1750,262,412,92,80,250,170,25,0
+U350,OK,350,pool,context.5windows,one_per_hit_window,350,1750,248,412,89,72,231,159,24,3
+U350,OK,350,reject,context.5windows,one_per_hit_window,350,1750,13,412,11,2,4,2,0,81
+U350,OK,350,s3,context.5windows,one_per_hit_window,350,1750,241,412,91,76,226,150,21,1
+U350,OK,350,ink3,group.5windows,one_per_hit_window,350,1750,259,431,89,82,252,170,27,3
+U350,OK,350,pool,group.5windows,one_per_hit_window,350,1750,264,431,91,77,250,173,27,1
+U350,OK,350,reject,group.5windows,one_per_hit_window,350,1750,13,431,11,2,4,2,0,81
+U350,OK,350,s3,group.5windows,one_per_hit_window,350,1750,261,431,91,79,249,170,26,1
+U350,OK,350,ink3,single.5windows,one_per_hit_window,350,1750,201,303,86,64,179,115,28,3
+U350,OK,350,pool,single.5windows,one_per_hit_window,350,1750,209,303,85,64,188,124,33,4
+U350,OK,350,reject,single.5windows,one_per_hit_window,350,1750,22,303,19,3,6,3,1,70
+U350,OK,350,s3,single.5windows,one_per_hit_window,350,1750,190,303,85,60,165,105,23,4
+U350,OK,350,ink3,m2.5windows,one_per_hit_window,350,1750,206,308,84,67,189,122,27,0
+U350,OK,350,pool,m2.5windows,one_per_hit_window,350,1750,202,308,79,60,183,123,25,5
+U350,OK,350,reject,m2.5windows,one_per_hit_window,350,1750,16,308,14,2,4,2,1,70
+U350,OK,350,s3,m2.5windows,one_per_hit_window,350,1750,193,308,82,58,169,111,21,2

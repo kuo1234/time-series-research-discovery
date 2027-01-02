@@ -1,0 +1,13 @@
+job,after,device,priority,deliverable
+BASE28,S0,CPU,0,master and cache alignment
+P28_H,BASE28,isolated_CPU,0,corrected_pairs and old arm ceilings
+S28,BASE28,CPU,0,phase spans and fit
+O28,S28,CPU,0,objects and allocation controls
+P28_Q,O28_S2,isolated_CPU,0,quota and size diagnostics
+R28,O28,CPU,0,three full ranking arms and controls
+C28_T,O28,CPU,1,archived column deletion
+C28_S,BASE28,GPU,1,synthetic scale and masking
+C28_F,O28_S2+C28_S_gate,GPU,2,fixed real interventions
+D28,O28,CPU,1,protected single and pair receipts
+E28,each_S2,isolated_CPU,1,native ranking protection and stats
+Z28,all_statuses,CPU,2,anonymous ZIP and independent checks

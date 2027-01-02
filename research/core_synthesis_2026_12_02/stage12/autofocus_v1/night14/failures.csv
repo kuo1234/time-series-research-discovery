@@ -1,0 +1,51 @@
+panel,arm,reference,mode,policy,n,status,reason
+blind,CPU,freeze,blind,replay,396,PASS,原型與補件反序逐位元一致
+U350,preflight,NIGHT13,Bi,a0.1,350,PASS,歷史曲線逐檔及原母框和 D0 定位窗逐列回歸通過
+U350,native,NONE,NONE,native250,350,PASS,18 個原型與 4 個補臂各 350 筆，快算只作核對
+U350,get_metrics,NONE,NONE,get_metrics,350,PASS,九臂各 350 筆完整套件，N0 為既有同協議重現
+U350,ViT4TS,NONE,NONE,native250,0,UNAVAILABLE,缺原始方法相同協議逐檔值，不能用 N0 代替
+U350,P1_CORE_70,0.700000,NONE,native250,350,FAIL,未捨入 VUS-PR 0.6929468309122383
+U350,P1_CORE_AP,LOCAL,NONE,native250,350,PASS,差 0.0013597065047128432
+U350,P1_CORE_standard,LOCAL,NONE,native250,350,PASS,差 0.0011504147335249515
+U350,P1_CORE_stable_LOCAL,LOCAL,NONE,native250,350,FAIL,配對下限 -0.000214077，等權差 0.000478507，逐刪最小差 0.000441583
+U350,P1_CORE_stable_R7,R7,NONE,native250,350,PASS,配對下限 0.002271830，等權差 0.007450839，逐刪最小差 0.006465483
+U350,P1_CORE_stable_W2,W2,NONE,native250,350,PASS,配對下限 0.002603831，等權差 0.007986572，逐刪最小差 0.007091423
+U350,J14_70,0.700000,NONE,native250,350,FAIL,未捨入 VUS-PR 0.6948496263364365
+U350,J14_AP,LOCAL,NONE,native250,350,PASS,差 0.015885370381644837
+U350,J14_standard,LOCAL,NONE,native250,350,PASS,差 0.01236410818999123
+U350,J14_stable_LOCAL,LOCAL,NONE,native250,350,PASS,配對下限 0.000310148，等權差 0.001840381，逐刪最小差 0.001446268
+U350,J14_stable_R7,R7,NONE,native250,350,PASS,配對下限 0.003991767，等權差 0.008812714，逐刪最小差 0.008950406
+U350,J14_stable_W2,W2,NONE,native250,350,PASS,配對下限 0.004364724，等權差 0.009348446，逐刪最小差 0.009576345
+U350,P1_position,P1_RANDOM,NONE,native250,350,PASS,僅核平均差符號，對同帶同額隨機 2.6554250359404778e-05
+U350,P1_position_stability,P1_RANDOM,NONE,native250,350,FAIL,區間跨零，來源等權和逐刪最小差均負，無法確認核心優於隨機
+U350,context.5,ink_g3_r5,P2,ink_g3_r0,350,PASS,單點毛得 17 毛失 11，正常少 33，新相異事件多 6，D0 長峰毛失 0
+U350,context.5_stability,ink_g3_r5,P2,ink_g3_r0,350,FAIL,只有三個來源淨增，單點配對區間下限為零
+U350,spacing_stability,ink_g3_r0,P2,ink_g2_r0,350,FAIL,探索間距 2 多 13 個單點，但去兩個正貢獻來源後打平
+U350,mix,S,P2,matched,350,FAIL,共同前綴少 14 個新單點且正常標點多 118
+U350,dynamic,mix,P2,equal.dynamic.mix,350,FAIL,同額前綴少 12 個新單點，正常多 174
+CLEAN16,calibrated,dynamic,P2,dynamic,16,FAIL,固定檔長的中秩上限造成拒答，較長正常檔仍有 9 檔觸發
+U350,peaks_3,fixed,P2,batch,350,FAIL,等額新單點少 82，重新分配後配對區間仍全負
+U350,P0_KEEP,C_JOINT,both,a0.1,350,FAIL,相對 C_JOINT，固定 Bi 多 364 空框，CAP240 多 215
+U350,J14_KEEP,J14,both,a0.1,350,FAIL,固定 Bi 多 653 空框，CAP240 多 439；同框同點未救回原框外候選
+U350,P0_VETO,P0_WIDTH,both,veto,350,FAIL,兩模式撤 2 和 3 空框，與同撤框數的最短框對照打平
+U350,J14_Bi_stable_point_f1,M2,Bi,a0.1,350,FAIL,配對下限 -0.002556326，等權差 0.000121066，逐刪最小差 -0.001132281
+U350,J14_Bi_stable_one_f1,M2,Bi,a0.1,350,FAIL,配對下限 -0.003211474，等權差 0.003078079，逐刪最小差 0.001440688
+U350,J14_Bi_stable_author_f1,M2,Bi,a0.1,350,FAIL,配對下限 -0.006824018，等權差 0.000287350，逐刪最小差 -0.001476892
+U350,J14_Bi_F1,M2,Bi,a0.1,350,FAIL,作者和一對一均升，但固定檔均點 F1 下降
+U350,J14_Bi_cost,M2,Bi,a0.1,350,PASS,正常點差 -4021，空框差 -17
+U350,J14_Bi_a0.1,M2,Bi,a0.1,350,FAIL,短長覆蓋毛失 12、7；短長峰毛失 16、9
+U350,J14_Bi_points,M2,Bi,points,350,FAIL,短長覆蓋毛失 13、5；短長峰毛失 16、8
+U350,J14_CAP240_stable_point_f1,M2,CAP240,a0.1,350,FAIL,配對下限 -0.002719737，等權差 0.000182606，逐刪最小差 -0.001334287
+U350,J14_CAP240_stable_one_f1,M2,CAP240,a0.1,350,FAIL,配對下限 -0.000034531，等權差 0.005787908，逐刪最小差 0.003868774
+U350,J14_CAP240_stable_author_f1,M2,CAP240,a0.1,350,FAIL,配對下限 -0.004112878，等權差 0.003231948，逐刪最小差 0.001196634
+U350,J14_CAP240_F1,M2,CAP240,a0.1,350,FAIL,作者和一對一均升，但固定檔均點 F1 下降
+U350,J14_CAP240_cost,M2,CAP240,a0.1,350,FAIL,正常點差 6414，空框差 4
+U350,J14_CAP240_a0.1,M2,CAP240,a0.1,350,FAIL,短長覆蓋毛失 11、10；短長峰毛失 16、19
+U350,J14_CAP240_points,M2,CAP240,points,350,FAIL,短長覆蓋毛失 13、9；短長峰毛失 16、18
+U350,J14_ALL,M2,both,joint,350,FAIL,固定點 F1、毛失、長件覆蓋與 CAP240 誤報未過
+synthetic,P3_SYNTHETIC,early.pass4,P3,recall.pass_veto,1422,FAIL,未過項目：background、late_regular、regular、regular83、seam、step
+U350,P3_REAL,J14,P3,veto,0,NOT_RUN,未通過合成進場條件
+independent,UNSEEN,NONE,NONE,confirmation,0,NOT_RUN,無獨立未曝光真實確認組
+independent,normal,NONE,NONE,confirmation,0,NOT_RUN,無未見真實純正常組，CLEAN16 已曝光
+independent,low_prevalence,NONE,NONE,confirmation,0,NOT_RUN,無未見低盛行率面板
+independent,drift,NONE,NONE,confirmation,0,NOT_RUN,無未見真實背景漂移面板

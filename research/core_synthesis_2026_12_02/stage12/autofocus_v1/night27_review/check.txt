@@ -1,0 +1,62 @@
+ZIP 3ebe027a87ce32fc2619fa4ecf3d58a47e73bbe7a7104d9687b79d25905d12a2 18 CSVs / 16951 rows including suppressed and NA
+60 means x 3; 36 native, 24 FAST_ONLY; native calls incl. subsets and fresh42 2485
+A27 vus 0.705250006 delta -0.000000344 public20 95% [-0.000001997,0.000002769] Holm3 0.745625
+  native bands +0.000000000 +0.000000000 +0.000000582 +0.000003382 -0.000004308 all-distinct delta -0.000000073
+B27 vus 0.704937777 delta -0.000312573 public20 95% [-0.000980788,-0.000052375] Holm3 0.249375
+  native bands +0.000000000 -0.000006400 +0.000008389 -0.000350828 +0.000036265 all-distinct delta -0.000446843
+R27 vus 0.681164806 delta -0.024085544 public20 95% [-0.047269232,-0.001292010] Holm3 0.069893
+  native bands -0.047075151 +0.020073865 +0.003248205 -0.000111654 -0.000220809 all-distinct delta -0.009186085
+FAST_ONLY vs NATIVE cross-engine W+L > comparable files: 12 of 12
+R27 baseline gap in score-sum 4.132195346; positive 3.48 (+/- .015 rounding)
+  perfect accept/revert 0.709250350 ; conservative upper 0.709267592
+  revert RX only approx 0.705095841
+  mixed in RX 8 / 163 true mixed 52
+  count-preserving 573/297 null mean VUS/AP/F1 0.696666928 0.593095583 0.633011440
+  observed minus this null -0.015502122
+  visible-only random assignment: conservative mean lower bound 0.695524601
+  RX All_long files 96 score delta sum -11.74
+  RX All_short files 59 score delta sum -9.24
+  RX All_mixed files 8 score delta sum 0.16
+  label diagnostic RES S RX 0.711497592 0.601601112 0.640889322
+  label diagnostic RES S S 0.710866817 0.600460181 0.640295602
+  label diagnostic WIDE_RX S S 0.708787314 0.600825186 0.640071007
+P27 1 A 0.0003493 B 0.0000000
+P27 2-15 A 0.0038318 B 0.0041163
+P27 16-60 A 0.0357976 B 0.0033531
+P27 61-240 A 0.0755171 B 0.0167474
+P27 241-960 A 0.0823802 B 0.0922821
+P27 961+ A 0.0020094 B 0.0224880
+A27 All870 events 31389 29631 1400 24 4 picks 120/480/960 1865 423 59 misses/probes 451 759
+A27 All_longfile events 1908 1897 45 13 1 picks 120/480/960 422 116 2 misses/probes 266 288
+  rank bands 61-240 164 329 410 500 recoveries 1 0 0 0
+  rank bands 241-960 102 117 71 30 recoveries 0 0 0 0
+A27 Other735 events 29481 27734 1355 11 3 picks 120/480/960 1443 307 57 misses/probes 185 471
+B27 lower/earlier 119.991
+  B27 All870 61-240 advanced/lowered 1112.0 27655.0 interior point mean shift -14.5978
+  B27 All870 241-960 advanced/lowered 476.0 26370.0 interior point mean shift -5.4594
+  B27 All870 961+ advanced/lowered 323.0 19420.0 interior point mean shift 179.2936
+  B27 All_longfile 61-240 advanced/lowered 908.0 25730.0 interior point mean shift -19.3184
+  B27 All_longfile 241-960 advanced/lowered 310.0 25920.0 interior point mean shift -7.5431
+  B27 All_longfile 961+ advanced/lowered 308.0 16128.0 interior point mean shift 473.8990
+P27_Z within W15=33/8 W30=28/8 W60=11/8
+P27_Z all_nine W15=33/8 W30=28/8 W60=11/8
+P27_Z same_centers W15=31/8 W30=25/8 W60=9/8
+A27 floor gains/losses 1,2-60,61+,dense 1/0 1/0 2/0 0/0 long declines 2
+B27 floor gains/losses 1,2-60,61+,dense 0/0 0/0 0/0 0/0 long declines 0
+R27 floor gains/losses 1,2-60,61+,dense 13/24 17/11 60/15 9/25 long declines 330
+alarm R27 Bi/0.1 author delta 0.0066169 FP/empty deltas 103628 229
+alarm A27 Bi/0.1 author delta -0.0291895 FP/empty deltas 683166 767
+alarm B27 Bi/0.1 author delta -0.0284900 FP/empty deltas 683320 769
+alarm R27 Bi/points author delta -0.0022582 FP/empty deltas -1549 61
+alarm A27 Bi/points author delta -0.0223004 FP/empty deltas 17551 130
+alarm B27 Bi/points author delta -0.0228144 FP/empty deltas 17543 131
+alarm R27 CAP240/0.1 author delta 0.0072787 FP/empty deltas 137656 382
+alarm A27 CAP240/0.1 author delta -0.0458290 FP/empty deltas 1101400 1647
+alarm B27 CAP240/0.1 author delta -0.0454653 FP/empty deltas 1101406 1646
+alarm R27 CAP240/points author delta -0.0009577 FP/empty deltas 1374 89
+alarm A27 CAP240/points author delta -0.0137005 FP/empty deltas 18867 -151
+alarm B27 CAP240/points author delta -0.0135170 FP/empty deltas 18751 -152
+D27_R entered gain1 lost1 normal_delta runs_delta dense_lost decline 824 1 1 -5 808 0 9 normal in 809
+D27_Z entered gain1 lost1 normal_delta runs_delta dense_lost decline 108 1 0 0 76 0 7 normal in 100
+4752 events rows; 5106 alarm rows; 522 swaps; 1080 factor effects
+Public aggregate checks passed. Private inputs, per-file seals and 23-source draws remain host attestations.

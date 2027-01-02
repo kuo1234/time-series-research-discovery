@@ -1,0 +1,18 @@
+NIGHT13 | anonymized validation log, 2026-12-27 UTC
+Pre-opening: scoring host plan suite 13/13 OK. Four-file smoke OK.
+Blind forward/reverse CPU decisions: 396/396 OK, 22 curves. Additional prefixes: 396/396 OK.
+Duplicate audit: 30/30 OK. Unique evaluation: 350 real + 16 clean. Real source count: 23.
+Original D0 centers, boxes and windows: 350/350 OK. No missing or unsupported rows.
+Alarm history: 20 checks OK. Marking and replay: 30 checks OK.
+Synthetic CPU: first load stopped before inference. Second run: replay OK; FAIL_DISCRIMINATION.
+Synthetic Windows CUDA: replay OK; FAIL_DISCRIMINATION. No real D predictions.
+Native receipt audit: 700 primary, 1750 full, 5250 VUS, 350 quick bundles. No missing receipts.
+Repeated primary vs full VUS-PR: max absolute difference 0, n=700.
+22 x 350 native vs fast250 VUS-PR: max absolute difference 5.551115123125783e-16.
+Exploratory LOCAL full vs native VUS-PR: 350/350 identical. All 350 native receipt digests match.
+Score host: plan 13/13 OK, NIGHT13 50/50 OK, synthetic unit tests 8/8 OK.
+Windows: plan 13/13 OK, NIGHT13 50/50 OK, synthetic unit tests 8/8 OK via portable().
+macOS: plan 12 OK, 1 skipped (optional torch); NIGHT13 50/50 OK; synthetic unit tests 8/8 OK.
+Harness issues resolved: -I hid score-host numerical dependencies; tests use -P and the score environment.
+The Windows interpreter lacks resource; synthetic tests use check_windows.py with the pinned CUDA adapter.
+Offline release verification uses -IB and has no third-party dependency.

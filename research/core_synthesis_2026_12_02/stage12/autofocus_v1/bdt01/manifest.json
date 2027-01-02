@@ -1,0 +1,33 @@
+{
+  "CAPACITY02_commit": "7c1801a01a87a5b17fd91d939393cd02b5726c8f",
+  "E6_commit": "12a9a3d6187bbf328722472140374dacb7dc0895",
+  "E6_zip": "56e8f5ca0ae7d830a95a26c5aa57b87d793b3a59d8d65ed987bbd18b4654ccb0",
+  "capacity_zip": "417bc2b83ee6485930f9327b24eb4d85f81dc4949f1d93deabbfb88b26c3c457",
+  "code": {
+    "blind.py": "acd2f36d777fe0f0b49cf0c32a2a190135751f8291246571563d3621199cb513",
+    "bounds.py": "0892101e227e3f6650e00aa53330ba71d4e18a9433ff94a840bf965c7dd11825",
+    "export_blind.py": "08698f42c0c31efadae0c0c5889bf22511b75d6c4472b40534e5782ed04c978b",
+    "geometry.py": "c20eabf361cb12047dafd215ab8a10cb332aa04cb7798e4c1e8a2e687f2d2a1a",
+    "metrics.py": "af3f1c26770cbdcd61ab85245cc7378aa821f1cb6dfca2b31864e6ebed1c1aeb",
+    "score.py": "c077f68e6ba5336e290bc0e4a7522260fcd8eaee49c2d09df4a5e4c41966807e",
+    "seal.py": "43c0e6d6abdd8765d609f3afdd8d421c09783e724ae0301fcf96b4235f8b3594",
+    "selector.py": "d0025decd8c452ceb739ae81a53f986ac36bca307dfb11fac792e7a77f39f8a5",
+    "validate_run.py": "dd64d8bdd6125ca712f02dcc0e8aa03972581530b7f3665ad4e9924f87f34bcd"
+  },
+  "cohort": "exposed E6",
+  "diagnostic_draft": "NOT_SCORED: pre-final cost module; identical choices and reasons across 350 records",
+  "draft_elapsed_s": 7.3,
+  "end_utc": "2026-12-26T17:00:31.309846+00:00",
+  "environment": "Linux Python 3.12.3 numpy 1.26.4 BLAS 1",
+  "evaluation_cpu_s": 14.567193792,
+  "evaluation_rss_KiB": 456860,
+  "export_utc": "2026-12-26T16:54:06.066315+00:00",
+  "extra_panels": "NOT_RUN",
+  "implementation": "42e4737584ba6eee7f0da7af995fcebe1d5cd38f",
+  "parent": "vp2-f9c49c6e556e",
+  "plan": "1a09652011b80746f6964e74e14fd52da7b3cca7",
+  "research_goal": "NO",
+  "scoring_revision": "same predictions; 15/15 shared table fields checked; added strata and validation",
+  "status": "PASS",
+  "study": "BDT01"
+}

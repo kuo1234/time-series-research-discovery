@@ -1,0 +1,16 @@
+PASS four official lists at the pinned revision; 870 unique names, 822+48 disjoint.
+PASS 870 visual inputs, 12367 D0 centers and projection windows.
+PASS smoke 3 + remaining 517; W240 258719, W480 126258, 0 restored blocks.
+PASS overlap 350 x 17 exact, including rank and outside decisions.
+PASS new 520 x 17 forward/reverse; both panel hashes published before opening.
+PASS synthetic aggregation; duplicate and omission tests in ranking, outside, source F1.
+PASS 870 x 510 alarm readouts, 1900 summaries, 120 review summaries.
+PASS independent reverse replay of 10440 paid window records in 17.229548 seconds.
+PASS 520 x 17 native: 6483 MISS, 2357 HIT, 6506 fresh opt-250, 2334 shared within file.
+PASS maximum error 4.440892098500626e-16 across VUS-PR, AP, Standard-F1 and check.
+PASS U350 regression 17 ranking rows, 12 outside rows, 190 alarm rows.
+PASS two aggregations agree byte-for-byte for alarm, outside and f1_source.
+PASS 7 public table hashes agree on Linux and macOS.
+Ledger 80340a6c936084571c4d319ac81567609cbd50b950d7adbd2641e5a6f4c0802b
+PASS release rehearsal on Linux and macOS, 5600 paired summaries, 18810 source F1 rows.
+PASS rejected illegal CONF promotion on a damaged copy.

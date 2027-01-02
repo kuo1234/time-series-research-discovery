@@ -1,0 +1,49 @@
+audit.json SHA256 88d13874a1f1ad5fbf5913627674606c85c1f8fe50f943f2059721acaf8c843f
+On-host CLS cache verified: 852 unique normalized signals, 870 receipts
+On-host and independent local verification: 32/32 mutations rejected on each platform
+PASS preregistered gate boundaries
+REJECTED native fresh
+REJECTED ranking VUS-PR
+REJECTED regression failures
+REJECTED edits unchanged
+REJECTED stress delta
+REJECTED strata score
+REJECTED top below
+REJECTED overlap both
+REJECTED pair_cost tie_delta2
+REJECTED retrieval trusted
+REJECTED mechanism positive_in
+REJECTED anchors candidates
+REJECTED reference_overlap queries
+REJECTED blind_checks byte_errors
+REJECTED cost fresh
+REJECTED oracle wins_M2
+REJECTED oracle_source total
+REJECTED mapping points
+REJECTED alarm points
+REJECTED f1_source author
+REJECTED gain_loss lost_contact_single
+REJECTED parent_edges edges
+REJECTED dense raw_lost
+REJECTED trigger same
+REJECTED cluster total
+REJECTED paired holm2
+REJECTED influence total
+REJECTED edits untouched_delta
+REJECTED native n
+REJECTED oracle eligible
+REJECTED alarm boxes
+REJECTED status substituted oracle verdict
+PASS mutation coverage 28
+NIGHT19 MATCH ranking 400
+NIGHT19 MATCH alarm 200
+NIGHT19 MATCH oracle 100
+R20 -0.00010957637579592236 -0.00117183497156382 0.00040128987226043845 0.7539246075392461 1.0
+C20 1.8519611340570547e-05 -0.0006280307924183343 0.0008070761104655061 0.9516048395160484 1.0
+R20 native STOP floor;NoYAHOO;NoUCR;SHIFT
+R20 alarm KEEP_M2
+R20 joint FAIL
+C20 native STOP floor;New248
+C20 alarm KEEP_M2
+C20 joint FAIL
+NIGHT20 PASS: 40020 records, 294 replays, paired intervals, Holm2, alarms, retrieval, pair costs and oracle

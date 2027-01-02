@@ -1,0 +1,8 @@
+panel,arm,reference,policy,n,status,weight,initial_failure,same_m2,same_r15
+U350,R_SAFE,R15,raw,22,OK,0.0625,both,0,0
+U350,R_SAFE,R15,raw,249,OK,0.0,both,249,0
+U350,R_SAFE,R15,raw,38,OK,1.0,accepted,0,38
+U350,R_SAFE,R15,raw,15,OK,0.25,both,0,0
+U350,R_SAFE,R15,raw,1,OK,0.0,CAP240,1,0
+U350,R_SAFE,R15,raw,18,OK,0.125,both,0,0
+U350,R_SAFE,R15,raw,7,OK,0.5,both,0,0

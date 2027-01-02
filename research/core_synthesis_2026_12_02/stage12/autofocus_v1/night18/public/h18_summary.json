@@ -1,0 +1,21 @@
+{
+  "version": "H18 v1",
+  "panel": "All870",
+  "files": 870,
+  "d0_centers_and_windows": 12367,
+  "eligible": 662,
+  "zero": 208,
+  "shared": "da32d89c1b35e64a5d19573e338a6e2f49536ef18ecf2eba4a2deabc20d11def",
+  "shared_order": "SHA256 of compact JSON array of h digests in sorted private file order; no question IDs",
+  "comparison": "https://github.com/kuo1234/time-series-research-discovery/pull/129#issuecomment-8140419266",
+  "aggregate_match": true,
+  "vlm": "NOT_RUN",
+  "true_p3": "NOT_RUN",
+  "rel3_release_sha256": "7c9f1e50d369f2e59736067efb68df141cb2974d1170da3eb02292ff25114650",
+  "rel3_common_panels": 6,
+  "Full822": {
+    "eligible": 623, "zero": 199, "stay_new": 33, "other_new": 28,
+    "protected_pair_max_new": 52, "protected_pair_max_short": 48,
+    "protected_increment_second_short": 3, "sources": 2, "without_largest": 1
+  }
+}

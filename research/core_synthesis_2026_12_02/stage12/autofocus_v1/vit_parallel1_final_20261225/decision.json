@@ -1,0 +1,20 @@
+{
+ "baseline": "M2-P0",
+ "detail": "No splicing of ablation results. DEV not used to pass the gate.",
+ "gate": "STOP_UNSAFE",
+ "join": "NOT_RUN",
+ "primary": "V6_FULL",
+ "promotion": false,
+ "real_exposed": true,
+ "reason": [
+  "CHECK & SHIFT long-event fragmentation and additional empty children",
+  "U350 and U279 raw VUS-PR declined vs M2",
+  "See paired.csv and individual safety files for all tests"
+ ],
+ "required_rows": {
+  "FAIL": 52,
+  "INSUFFICIENT": 24,
+  "PASS": 92
+ },
+ "run": "vp1-e110fb592f9b"
+}

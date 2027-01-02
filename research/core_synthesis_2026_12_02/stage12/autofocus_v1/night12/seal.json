@@ -1,0 +1,9 @@
+{
+  "manifest": "7c6400768f33ebe15a8c9c1abfb0ecdea1315bd2f0607657f55749bf98003ef5",
+  "freeze": "e961c567a7600c8b97afe99f6cc8184ef9e34712ec3ddf25fc71862a83196422",
+  "predictions": "d9a331ae0ffb57421a810a2a3fbbad2cba5b91e60fe2ea317e0533b91745dfef",
+  "reverse": 396,
+  "exploratory_predictions": "122beec23bb0d4c474364999ccf66ac7ae0f2ee6641c33675d96c646214e6feb",
+  "exploratory_reverse": 396,
+  "exposed": true
+}

@@ -1,0 +1,2 @@
+# Post hoc path attribution
+After initial report, do not choose new settings. Identify which of the L_RAW proposal gains and losses come from the reserved branch vs its RAW fillers. Contrast deep vs cached and half-shifted proposals with identical RAW filler (the main CACHE and SHIFT controls used SHORT). Compare RAW retained + extra long vs equally many extra RAW slots by event identity, not net count. Fixed previous batches, no tuning, no new forward. These comparisons do not override the primary test.

@@ -1,0 +1,12 @@
+version,panel,arm,reference,mode,policy,n,missing,status,receipts
+21.1,All870,historical,native,NONE,accounting,870,0,OK,40020
+21.1,All870,fresh,native,NONE,accounting,870,0,OK,12180
+21.1,All870,shared,native,NONE,accounting,870,0,OK,0
+21.1,All870,independent,native,NONE,accounting,870,0,OK,630
+21.1,All870,base21,S1,sealed,units,4350,0,OK,4350
+21.1,All870,extra21,S1,sealed,units,12309,0,OK,12309
+21.1,All870,g21,S1,sealed,units,870,0,OK,870
+21.1,Synthetic,local21,S1,sealed,units,3780,0,OK,3780
+21.1,All870,payments,S1,sealed,units,870,0,OK,870
+21.1,Synthetic,peer21,S1,sealed,units,8820,0,OK,8820
+21.1,Extremes42,phase21,S1,sealed,units,42,0,OK,42

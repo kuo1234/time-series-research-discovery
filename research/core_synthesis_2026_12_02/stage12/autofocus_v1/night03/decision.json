@@ -1,0 +1,25 @@
+{
+  "by_panel": {
+    "MIX10-C": {
+      "AGREE/EDGE": {
+        "also_window_cost": false,
+        "center_policy": false
+      },
+      "PIX/EDGE": {
+        "also_window_cost": false,
+        "center_policy": false
+      }
+    },
+    "SINGLE10-B": {
+      "AGREE/EDGE": {
+        "also_window_cost": false,
+        "center_policy": true
+      },
+      "PIX/EDGE": {
+        "also_window_cost": false,
+        "center_policy": false
+      }
+    }
+  },
+  "overall": "STOP"
+}

@@ -1,0 +1,50 @@
+{
+  "start_utc_s": 1798367663.366816,
+  "seed": 13,
+  "pins": {
+    "cf13.py": "ff28b518ad172f779d9ceb2b1bf200d2e082e9da8e76f415c6151347fd9f9fc2",
+    "clip.safetensors": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840",
+    "eng.py": "e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee",
+    "frame.npy": "276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9"
+  },
+  "tolerance": 1e-06,
+  "device": "cpu",
+  "thp": false,
+  "max_rss_mib": 3072,
+  "real_files": 0,
+  "blind": "NOT_RUN_AWAITING_AUTHORIZATION",
+  "phase": "NOT_RUN_GATE_ONLY",
+  "criterion": "min(single,double) > max(regular,seam) on two-donor acceptance rates",
+  "code": {
+    "d13_gate.py": "a40ac6fcec8a872194691b36157edc405cf81f6a6b4863aa88d0b7a230639199",
+    "test_gate.py": "7950f774d45b90e5ebd2cd549dcdf5603cb3e008c3f61ea9827966e24c1163df",
+    "run.sh": "44f4a0d135bcc8408979f1757409561af7dff10d93a0293571dc67bfd3d7e192"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "arch": "aarch64",
+    "numpy": "1.26.4",
+    "torch": "2.13.0+cu130",
+    "open_clip": "3.2.0",
+    "tf32": false,
+    "threads": 1
+  },
+  "render_sha256": "6444cab2b28381750992f3006f924ef3a91189042b1e57e510eac08369a34383",
+  "rates": {
+    "single": 1.0,
+    "double": 1.0,
+    "regular": 1.0,
+    "seam": 1.0
+  },
+  "reverse_equal": true,
+  "restore_equal": true,
+  "max_token_error": 0.0,
+  "max_effect_error": 0.0,
+  "status": "FAIL_DISCRIMINATION",
+  "end_utc_s": 1798368065.0720398,
+  "tables": {
+    "gpu_controls.csv": "864ab51a35b76037dd12910031d29c8f5aad4608236911618352c4693b6ac194",
+    "phase.csv": "86fc889fd1e269e0fcad6b9f62cfe70cecc795d67af08ca58245f9591db4dc2b",
+    "gpu_cost.csv": "e44cb8babcb2f74fb2bb4d3d9b50585b0a801918deb40530843f9b40d9a5a4c2"
+  }
+}

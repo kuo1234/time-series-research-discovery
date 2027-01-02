@@ -1,0 +1,29 @@
+{
+  "name": "GUARD01",
+  "scope": "Exploratory reuse of both existing NIGHT01 panels, ten disjoint records each. No selection, training, new encoding, retrieval or series features. CPU budget 1 12, BLAS=1. Logical blinding, not unseen data.",
+  "pins": {
+    "seal": "f417b51fc10ff6e417ccc57f212a2c20c69424abb42e6e154291b1ac3f0df72e",
+    "freeze": "ef70f42aa7e7ca7ac78421426c1ef779aa36d7f080dacb982a72e82e4ad285c4",
+    "inputs": "92ec7de1b8d42c3b6bfc8f84d7d00a9926e475205d9edf0830b1be04eca3e24e",
+    "roster": "7cf700e8c7baf6e30bb157382807ded445dc27e509ecc407f0ad32c21395d1f6",
+    "groups": "3c6d602a690d86ea63c8bb95b894847fe9f808748fc7881983189e9e5d240fb8",
+    "job": "3aa8434a68f3ae715fed931a90cc91e23e614a9e4cec0a7097b4d887cc346aaf",
+    "maps_code": "f2e11abe4524a936330d53b69b7ea8ea748516d84f61816d72c7c4b3247a774e",
+    "maps": {
+      "OLD": "59c25eb00067a3d84ed29a05e369c6dce6adb98547967f45b461c650ff9d4145",
+      "OVER": "f32821b3f6bd25a930aa94a242c9776360ac04717c0a2242bfcd3617d58a882d",
+      "REST": "22d68183e666162ff9f0d1e50482dd55c2bfbcbf91beeda86d022e7c5693b581"
+    },
+    "score_manifest": "a85fa51a8ecf68db08580ee58bcee8fdc5d1b0c9a5c7bd73b47d0033b28ffc11"
+  },
+  "allow": {
+    "night": ["starts", "pts", "p0", "boxes"],
+    "exchanges": "arms.GAIN",
+    "maps": ["s60", "embed", "ref4", "refconv"],
+    "model": "only donor cell L4 vectors and reference indices; ignore recipient features. Metadata joins via roster[3] only for maps. No groups or truth read during prediction.",
+    "score_only": ["panels", "roster[1]", "truth", "y"]
+  },
+  "rule": "Use frozen ordered GAIN pairs without reassignment. First view with end exclusive > donor, floor within-view offset/4. Reshape stored row-major whole-view normalized L4 to N x 15 x 896, no column rescaling. Float64 centered affine PCA on eight same-column vectors, top two right singular vectors, Euclidean reconstruction residual. Refit independently on seven for each held-out reference. z=(target-median(LOO))/max(1.4826*MAD(LOO),1e-12). Reject iff z>=2.5, or abstain (keep old) on missing/invalid/nonfinite references. Missing map cache or bad digest stops run. No refetch.",
+  "controls": "Original points; all GAIN accepted; same test swapping only reference IDs to refconv; exact uniform random veto matched to GUARD count within each file (keep mandatory abstentions; seal every possible remaining subset; average metrics within file before summing).",
+  "validation": "Seal both panels and all arm subsets before separate opening. For every subset verify P0, K, donor/recipient identity, five-point eligibility and all 61-window coverage even before adding recipients. Exact contiguous-event hits for short 1-60, singleton subset, long >=61. Compare old losses and new hits by identity against original separately, count normal centers and files increasing normal. No tuning after opening. Export only panel aggregates and validation hashes."
+}

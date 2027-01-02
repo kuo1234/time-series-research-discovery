@@ -1,0 +1,12 @@
+version,panel,arm,reference,mode,policy,n,missing,status,test,reason
+16.1-870,All870,ALL17,absolute,NONE,native,14790,0,PASS,coverage,正式評分完整且相異曲線有獨立核算
+16.1-870,U350,ALL17,absolute,NONE,native,350,0,FAIL,U350_70,無臂達 .70
+16.1-870,Full822,ALL17,absolute,NONE,native,822,0,FAIL,Full822_70,無臂達 .70
+16.1-870,All870,ALL17,absolute,NONE,native,870,0,FAIL,All870_70,無臂達 .70
+16.1-870,Full822,R16,J14,NONE,native,822,0,FAIL,R16,三項檔均均低於 J14
+16.1-870,Full822,R16,M2,Bi+CAP240,points,822,0,FAIL,protection,同額仍失長件
+16.1-870,Full822,B16,CTX,Bi,K5,822,0,FAIL,B16,可見與原位均退
+16.1-870,Full822,CTX_C16,CTX,Bi,K5,822,0,FAIL,C16,正常標點增且原位退
+16.1-870,New472,ALL17,absolute,NONE,native,472,0,EXPLORE,sensitivity,四來源與去 YAHOO
+16.1-870,Tuning48,ALL17,absolute,NONE,native,48,0,EXPLORE,tuning,僅作描述
+16.1-870,All870,ALL17,absolute,NONE,native,0,NA,NOT_RUN,CONF,已曝光

@@ -1,0 +1,10 @@
+NIGHT16.1 CPU | Linux aarch64 7.0.0-1019-nvidia, Python 3.12.3
+NumPy 1.26.4, SciPy 1.16.3, pandas 2.3.3, scikit-learn 1.7.2
+CPU CUDA disabled. OMP/MKL/OPENBLAS/NUMEXPR threads 1. NUMPY_MADVISE_HUGEPAGE=0.
+night10/run.sh 6050e5aea622820e16a427811504bb6b6f3202dbed5114338244a73dbf973815
+scorecache02/cache.py f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6
+One shared worker slot per job; shared ceiling 12. Source PCG64 seed 16, 10000 draws.
+NIGHT16.1 plan 36 files incl. 12 pinned parents. SHA-256 in protocol.md.
+CPU inputs: NIGHT11 blind cache, NIGHT14 CPU predictions. Regression against
+NIGHT15 blind rank and box seals. No new real forward passes.
+Synthetic only: Windows RTX 3070, OpenCLIP 3.2.0. See gpu_lock.json for runtime and code pins.

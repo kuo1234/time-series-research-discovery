@@ -1,0 +1,14 @@
+{
+  "pilot": {
+    "opening": "f4fcb318584bcf8d4f18a6251319b72a6b1c5026867c04bbc085a499928ac43f",
+    "receipt": "851a1d328bdf302619c7daf369286070a151520b091b8dd96cbeb2041a7224fa",
+    "summary": "a2da0965fc17afe8f6db38664a41dd62b72c39fdef294385838afe6e032acb6e"
+  },
+  "followup": {
+    "freeze": "e7f55368b4ed73a18800c82d6aa642b28aef554679e512221e45aa5f42599728",
+    "predictions": "6e50e14f0c704e84abb30d793c4ef1db311b0effe469efbcfb8edc6dcf1c952e",
+    "opening": "547db76774bacb394811280afc6699bd14e7c11295825251848157b3b61ccaae",
+    "receipt": "c0a3d036a62e95e18613ae37069b17c3809d5cb8ced5474dd31eb8327eee8fed",
+    "summary": "58495e7a22b0cdea21fb808cc356af27648c7346e6209ceda9daea38dd7277cb"
+  }
+}

@@ -1,0 +1,7 @@
+panel,arm,reference,policy,n,status,reason,failed
+U350,CROSS,PEAK,B1,350,FAIL,window; normal; box; no in-box gain; short; lost long,6
+U350,CROSS,SAME,B1_SAME,350,FAIL,no window advantage,1
+U350,CROSS,RANDOM,B1_RANDOM,350,PASS,,0
+U350,CROSS,MISPAIR,B1_MISPAIR,350,FAIL,no window advantage,1
+U350,CROSS,CTX,B2,350,FAIL,single windows; events; lost long; lost visible long,4
+U350,VETO,M2,B3,350,FAIL,no veto; normal; empty,3

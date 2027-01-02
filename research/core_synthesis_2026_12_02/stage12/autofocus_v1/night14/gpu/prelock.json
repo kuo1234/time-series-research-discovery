@@ -1,0 +1,175 @@
+{
+  "code": {
+    "PLAN.md": "98a4fbf44c10b1e08fbf89ad600c50041e71c9abf5ff8d68b84c868f0386b3bc",
+    "RETURN.md": "827a165fc195eaf8b892459c88b7eddda53efbf6ba61e0cb6cda426ac22d56c9",
+    "RUN.md": "8b097ab0f59448e813f72107a8c191bcd4a827d5aed6e2abc7f4d67a14e21acb",
+    "deps14.py": "ebdf2f96f6cbb031492c766e076782360c38a551f2e58d8ae43bb4c0f22e25c9",
+    "gpu14.py": "d384a556846762a3afa6c1e3ef9ee90537bf563670fa961382a63101163808b6",
+    "p3.py": "94bd371fc8200d50573b9a094f8ba5488626c15086bce4b3ea0454523900d22b",
+    "test_p3.py": "c37175e30eac94b247ff1e74945dd2f8afd38e22b55f484a57ce7fc947cb8e15"
+  },
+  "dependencies": {
+    "branches13.py": "569c5528ff80d6d2a9e309b92e617091ddd9499c0a01e39081e3b800cd2856af",
+    "cf13.py": "ff28b518ad172f779d9ceb2b1bf200d2e082e9da8e76f415c6151347fd9f9fc2",
+    "rank13.py": "853d9e897d813fefccd1074cae1ac1db036dc6265bc259664e4bb619f73f0956",
+    "seal13.py": "ade28e760bb3beca97b13b3ab586f1b8d58c8e9d5cff2c971796acbcbbc82792",
+    "shared12.py": "c6740f905e5c6bd20f574e27c6d83a965001df5116dc9c1f03d68011fbad5419"
+  },
+  "environment": {
+    "arch": "AMD64",
+    "batch": 8,
+    "cuda": "12.8",
+    "driver": "621.47",
+    "gpu": "NVIDIA GeForce RTX 3070",
+    "inference_mode": true,
+    "memory_fraction": 0.5,
+    "os": "Windows",
+    "packages": {
+      "numpy": "1.26.4",
+      "open_clip_torch": "3.2.0",
+      "pandas": "2.3.3",
+      "safetensors": "0.8.0",
+      "scipy": "1.16.3",
+      "timm": "1.0.22",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128"
+    },
+    "precision": "fp32",
+    "python": "3.12.0",
+    "tf32": false,
+    "threads": 1
+  },
+  "gate": {
+    "decisions_identical": true,
+    "effect_replay_max": 1e-06,
+    "negative": [
+      "regular",
+      "late_regular",
+      "regular83",
+      "seam",
+      "background"
+    ],
+    "negative_den": "matched",
+    "negative_max": 0.1,
+    "panel": "holdout",
+    "positive": [
+      "single",
+      "double",
+      "mixed_short",
+      "changed_regular",
+      "step",
+      "mixed_long"
+    ],
+    "positive_den": "all",
+    "positive_min": 0.9,
+    "scope": "all conditions required; no real inference even if passed",
+    "unit": "mean over seeds, equal polarity weights; noisy flat_control diagnostic only",
+    "valid_min": 0.9,
+    "zero_arms": "all",
+    "zero_false_accept": [
+      "columns.flat_control",
+      "null.*"
+    ]
+  },
+  "inputs": {
+    "columns": {
+      "n": 360,
+      "sha256": "bb3d1cfbb5ba7ea5c3475d3ee1c781f604ef104b769f6ef2c867bfd420f879e6"
+    },
+    "crop": {
+      "n": 32,
+      "sha256": "fc890ab330b390a1349720d59c1ec31abbca779b8f5f859918395142a6080986"
+    },
+    "engineering": {
+      "n": 480,
+      "sha256": "a6ffbb2118ed9b2637d9ecf930e59bf544da4a28684eaca85bcd047d2f42367d"
+    },
+    "holdout": {
+      "n": 480,
+      "sha256": "8615bb4ad92aaec73c30cc8056929da77628e481e34913c58694b287e8f8c30e"
+    },
+    "null": {
+      "n": 12,
+      "sha256": "440a7b892aa73c38cb75e50cf4edcd1517334b0b040993993f8756afcfa53d87"
+    },
+    "short_grid": {
+      "n": 4,
+      "sha256": "2059ce09fa3614f463294a5e97f56f92f142c7937f0905a4c83295ce830be12a"
+    },
+    "smoke": {
+      "n": 24,
+      "sha256": "9e1f1a288e7da76e0265ea4953cb6244e9a7e3a3766fddefa5e40f15af9fec87"
+    },
+    "splice": {
+      "n": 2,
+      "sha256": "9a9e742b9ceefa3bb426f66cbc1a8dd895420dff7740899edb421b0884c9eb02"
+    },
+    "tail": {
+      "n": 4,
+      "sha256": "c55b919761484fc666f5fce34c83dbee01c2bc7f1727410c1566e73a85ae8f4c"
+    },
+    "time_reverse": {
+      "n": 24,
+      "sha256": "10bbddf213a2d193a8e755221087932866c7e5e2d7b63e1a7f1e414314f62471"
+    }
+  },
+  "locked_utc": "2026-12-27T13:19:04.275311+00:00",
+  "model_seed": 14,
+  "pins": {
+    "eng.py": "e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee",
+    "frame.npy": "276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9",
+    "weights": "f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840"
+  },
+  "plan_commit": "79f260a39c3853fdce6de86dfc2f1b21511f5ab3",
+  "primary": "recall.pass_veto",
+  "real": "NOT_RUN_SYNTHETIC_ONLY",
+  "real_files": 0,
+  "reference": "early.pass4",
+  "seeds": {
+    "engineering": [
+      14001,
+      14002,
+      14003,
+      14004,
+      14005,
+      14006,
+      14007,
+      14008,
+      14009,
+      14010,
+      14011,
+      14012,
+      14013,
+      14014,
+      14015,
+      14016,
+      14017,
+      14018,
+      14019,
+      14020
+    ],
+    "holdout": [
+      14101,
+      14102,
+      14103,
+      14104,
+      14105,
+      14106,
+      14107,
+      14108,
+      14109,
+      14110,
+      14111,
+      14112,
+      14113,
+      14114,
+      14115,
+      14116,
+      14117,
+      14118,
+      14119,
+      14120
+    ]
+  },
+  "selection_seed": 14
+}

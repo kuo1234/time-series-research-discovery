@@ -1,0 +1,11 @@
+--- a/night28_plan/pack28.py
++++ b/night28_plan/pack28.py
+@@ -117,7 +117,7 @@
+                 n,i,j = counts(r,'total matched unmatched')
+                 need(i+j==n,key)
+             if t=='objects':
+-                n,i,j,m = counts(r,TABLES[t])
++                n,i,j,m = counts(r,'proposals accepted rejected merged')
+                 need(i+j+m==n,key)
+             if t=='counter':
+                 n,i,j = counts(r,'eligible tried valid')

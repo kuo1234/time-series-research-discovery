@@ -1,0 +1,27 @@
+NIGHT19 v1
+PASS pinned plan archive and nine Git/host members, previous release, VP4 evaluator and transport hashes.
+PASS length and tail tests at 1,749,750,751,1000,2999,3000,11999,12000,12017.
+PASS direct 32-group counts, neighboring exclusion and direct segment contrast at 24,25,66,197 frames.
+PASS wrong digest, swapped feature payload, missing frame, shifted axis, reversed axis, missing arm, nonfinite values and invalid time rejected.
+PASS independent hooks, raw CLS at blocks 4/8/12; batch 32 vs 7 max abs < 6e-6 and 0/28 ORDER rank changes per layer on the spot check.
+PASS check_host.py on one short and one long real file at all three layers.
+PASS restricted read probes: denied labels, registry, sample, prior ledger; two-file forward and reverse replay identical.
+PASS D19 all three anchors; 870 legacy audits, transfer, tie partitions and 125 x 125 intersection.
+PASS A19 dry run with prior curves only: two real files, 140 policies and 270 paired event comparisons per file; old certificates exact.
+PASS generated fixtures for aggregate schema, counts and source statistics; fixtures excluded from results.
+PASS matched six local archive hashes and both rendering dependencies; rejected int32 timeline, retested with int64.
+PASS cross-device calibration: four pixel batches identical, 12 layer checks, 0/336 ORDER center rank changes.
+PASS cache reads on both devices' samples and hard-link reuse; changed input misses, changed dtype, batch, weights, receipt and partial snapshot rejected.
+PASS float64 normalization: synthetic one-ULP example changes 83/250 threshold sets; actual J14 vs J_RANK changes 0/217500 sets despite one merged pair.
+PASS RTX 3070: verified 755/755 receipt and NPZ hashes at destination, 737 unique inputs, 412916 images computed, 28795 reused. No new payload files in the helper workspace.
+PASS GPU production: 870/870 receipts, 115 host and 755 helper. Verified all nine duplicate signal groups against their input arrays and read the indexed CLS. 852 distinct NPZ inodes.
+PASS sealed private index: 843 singleton, 3 double, 3 triple, 3 quadruple groups, 870 verified files and 852 distinct inputs.
+PASS S1 Landlock forward/reverse replay across 8700 curves and 870 support masks; independent S2 key, shape, hash, clock and mask checks.
+PASS schedule: 8700 distinct new same-file native jobs plus 42 source extremes times 11 uncached jobs.
+RECOVERED one F19 AP = AUC-PR = nextafter(1,2). Strict bounds rejected it; uncached diagnosis reproduced all 12 fields and opt. Perfect separation and compensated AP = 1 verified. Native values preserved.
+PASS test_ap19.py: synthetic overshoot reproduced, ten invalid variants rejected.
+PASS 870/870 rank checks in a fresh directory, 538 earlier partial data records matched, original scores and alarms unchanged.
+PASS 34800 formal records and 462 uncached checks, both with maximum error 5.551115123125783e-16 or less. J_RANK AP and Standard-F1 exact, VUS-PR max drift 4.440892098500626e-16.
+PASS 870 alarm receipts, 2200 summary rows, 21780 source F1 rows and 4300 direct contrasts per event, edge and dense table.
+PASS host and independent local verification, 4440 comparisons, 43956 source rows, shared primary resampling and Holm2. Both hosts rejected 22/22 mutations. See verify.log.
+PASS prior19.py: NIGHT18 release matched 300 ranking rows, 200 alarm rows and 50 protected-library rows. All five D19 preview tables matched byte for byte.

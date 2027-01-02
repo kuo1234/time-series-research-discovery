@@ -1,0 +1,17 @@
+job,device,stage,needs,scope,output
+P22,CPU,0,three public archives and private inventory,prior,cache and regression
+S0,CPU,0,P22,all,protocol and hashes
+LC1,CPU,1,S0,blind,geometry and slots for both lines
+D22,CPU,1,S0,old only,attribution and oracle breakdown
+G22,CPU,1,S0,blind,platform probes
+R22,CPU,1,S0,blind,energy cache and controls
+D_SIGN,GPU,1,S0,blind,signed30 or explicit missing
+CONTEXT,GPU,1,S0,synthetic,context and seam checks
+W22,CPU,1,S0,blind,ten window slates
+S22,CPU,2,D_SIGN,blind,signed maps and controls
+S1,CPU,3,LC1+G22+R22+S22+W22 or frozen omissions,blind,receipts curves and outputs
+S2,CPU,4,S1,integration,key and time validation
+RANK,CPU,5,S2,open,native and paired
+ALARM,CPU,5,S2,open,four cells and event sets
+LOC,CPU,5,S2,open,paired costs and protected witnesses
+ZIP,CPU,6,D22+RANK+ALARM+LOC+CONTEXT or explicit omissions,public,night22_results_v1.zip

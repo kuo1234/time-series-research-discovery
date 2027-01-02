@@ -1,0 +1,2 @@
+version,panel,arm,reference,mode,policy,n,missing,status,points,boxes,alarms,normal,empty,total,centers,single,short,long,covered_single,covered_short,covered_long,d0_single,d0_short,d0_long,windows_checked,peak_hit,cpu_seconds,wall_seconds,peak_rss_kib,workers,highs_threads
+NIGHT16.1,U350,M2,CTX,Bi,K5,350,0,EXPLORE,18160361,1902,1908840,1488905,960,16308,5551,11536,13640,2668,1312,1907,1101,72,449,619,350,296,2360.8110223040003,2363.416944101453,694724,1,1

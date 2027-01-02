@@ -1,0 +1,7 @@
+panel,graph,scope,source,files,boxes,slots,events,edges,zero_degree_left,zero_degree_right,witnessed_edges,unwitnessed_edges,all_match,only_path1,only_path2,length_mismatch
+U350,BOX,panel,ALL,350,1902,5551,16308,3025,960,13300,1140,1885,925,0,0,0
+U350,SLOT_A,panel,ALL,350,1902,5551,16308,2005,3552,15305,NA,NA,997,0,0,0
+U350,SLOT_B,panel,ALL,350,1902,5551,16308,1962,3601,15212,NA,NA,1084,0,0,0
+U279,BOX,panel,ALL,279,1690,5116,16202,2918,844,13297,1059,1859,833,0,0,0
+U279,SLOT_A,panel,ALL,279,1690,5116,16202,1850,3272,15275,NA,NA,921,0,0,0
+U279,SLOT_B,panel,ALL,279,1690,5116,16202,1820,3308,15183,NA,NA,1007,0,0,0

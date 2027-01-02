@@ -1,0 +1,13 @@
+panel,arm,reference,n,missing,status,reason
+Full822,R18,J14,822,0,RETAIN_BASELINE,CI overlaps zero and Holm gate failed
+Full822,R18_BAND,J14,822,0,STOP,negative VUS-PR difference
+Full822,A18,M2,822,0,RETAIN_BASELINE,long event losses
+Full822,trim,M2,822,0,DIAGNOSTIC,unchanged author F1
+Full822,C18,W0_M0,822,0,RETAIN_BASELINE,114 prior exact singles lost
+Full822,H18,stay,822,0,STOP_SUPPLY,3 protected opportunities for a second short event
+Synthetic960,G18,L4_original,960,0,DIAGNOSTIC,synthetic only
+Synthetic960,four_phase,L4_original,960,960,NOT_RUN,no cache with the same field of view
+All870,P3,M2,870,870,NOT_RUN,real GPU expansion stopped
+All870,VLM,stay,870,870,NOT_RUN,no model calls in this branch
+All870,ViT4TS,absolute,870,870,NOT_RUN,no same-protocol author receipts
+Unseen,confirmation,J14,NA,NA,NOT_RUN,no verified unseen cohort

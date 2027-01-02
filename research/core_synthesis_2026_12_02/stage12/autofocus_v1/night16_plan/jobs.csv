@@ -1,0 +1,20 @@
+id,lane,depends,host,provided,operator,scope
+T0,all,-,CPU,test16.py,版本與輸入預檢及新反例,required
+R0,R,T0,CPU,seal16.py rank,四鍵及正式盲封與既有曲線回歸,required
+B0,B+C,T0,CPU,seal16.py outside,四鍵及框外候選與同窗點位盲封,required
+X0,R+B+C,T0,CPU,PLAN.md,格原點代理置換與相同插槽去ink反證先另封,diagnostic
+G0,B,T0,GPU,gpu16.py smoke/dev,渲染座標及合成開發與等成本控制,synthetic
+G1,B,G0,GPU,gpu16.py holdout,凍結門檻及新增對照後才執行新種子,synthetic
+L0,C,T0,CPU,rel16.py,核對REL1新檔及既有收據是否相符,conditional
+L1,C,L0,GPU,PR129 REL1,只跑已授權新檔缺少的已規劃題,conditional
+S0,all,R0+B0,CPU,seal16.py,盲封公告含X0及GPU已定版或未跑狀態,required
+R1,R,S0,CPU,score16.py native,U350全量5950筆原生及獨立核對（原機決定紀錄沿用與補算）,required
+R2,R,S0,CPU,score16.py alarm,雙讀出和同點同框補查,required
+R3,R,R1+R2,CPU,PLAN.md,雙庫上限與名次流動及回退損失,required
+B1,B+C,S0,CPU,score16.py outside,固定名額與異常身分守恆,required
+B2,B,B1,CPU,capacity16.py,固定池三種保護精確上限及固定ink枚舉,required
+C1,C,B1,CPU,local16.py,逐件保護及2x2聯合增量和密集群,required
+C2,C,L0,CPU,rel16.py,以現成或L1已封存答卷審計聯集與重複,conditional
+S1,all,R1+R2+B1,CPU,summary16.py,配對重抽及補齊來源和缺件表,required
+S2,all,S1,CPU,verify_public.py,核科學守恆與各線狀態並人工去識別,required
+Z,all,S2,CPU,pack16.py,建立ZIP及摘要後上傳並回報PR128,required

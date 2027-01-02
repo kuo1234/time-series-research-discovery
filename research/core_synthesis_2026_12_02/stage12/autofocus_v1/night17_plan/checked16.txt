@@ -1,0 +1,29 @@
+night16_results_v1 verified members 174
+night16_all870_results_v1 verified members 104
+Method-file count implied by three separate marginals 14790 U350 shared marginal values 17850
+All870 reuse/new/opt-new/opt-shared 8307 6483 6506 2334
+Source F1 components 18810 alarms 1900 outside 120 paired point estimates 5600
+U350 best R_SHIFT 0.6961456587758778
+New472 best R_TAPER 0.6484526223804737
+Full822 best R_TAPER 0.6684693370935749
+Tuning48 best R_SHIFT 0.6814694456283735
+All870 best R_TAPER 0.6690061154409731
+New248 best R_TAPER 0.5402359162306096
+New472_Stock best R_NOF 0.5344664940305861
+New472_UCR best R_TAPER 0.5002541590560189
+New472_WSD best R_OUT 0.6153220492167416
+New472_YAHOO best R_TAPER 0.7682639756178233
+J14 vs M2 New472 weighted delta sum ('Stock', 0.023245) ('UCR', 1.901069) ('WSD', 2.206217) ('YAHOO', 12.6981) total 16.828631
+R16 vs J14 New472 weighted delta sum ('Stock', -0.00013) ('UCR', -0.016173) ('WSD', -0.709823) ('YAHOO', -0.262382) total -0.988508
+R_TAPER vs J14 New472 weighted delta sum ('Stock', -0.000301) ('UCR', 0.810388) ('WSD', -0.183704) ('YAHOO', 0.257029) total 0.883413
+U350 deficit to .70 from J14 1.8026307822471779
+New472 deficit to .70 from J14 25.21377479649783
+Full822 deficit to .70 from J14 27.01640557874498
+Full822 if U350=.70 and New472 stays J14 0.6693263080334575
+New472 needed if U350 held at J14 0.7038191330132355
+Full822 truth 1/2-60/long 23493 4286 2811 K5 exact CTX/B16/CTX_C16 671 633 658
+New472 truth 1/2-60/long 11957 2182 143 K5 exact CTX/B16/CTX_C16 403 366 398
+New472_Stock truth 1/2-60/long 10786 1546 0 K5 exact CTX/B16/CTX_C16 144 148 148
+New472_UCR truth 1/2-60/long 5 30 117 K5 exact CTX/B16/CTX_C16 0 0 0
+New472_WSD truth 1/2-60/long 0 410 23 K5 exact CTX/B16/CTX_C16 0 0 0
+New472_YAHOO truth 1/2-60/long 1166 196 3 K5 exact CTX/B16/CTX_C16 259 218 250

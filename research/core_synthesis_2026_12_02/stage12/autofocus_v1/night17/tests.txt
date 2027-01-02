@@ -1,0 +1,17 @@
+NIGHT17 on-site checks
+PASS plan ZIP 273118cc806fe89e70f0859f345f120dbd45277b1f7421f874b4f6510f2a1101; 16 files match Git and SHA256SUMS.
+PASS 11 prototype tests, smoke both lanes on 4 inputs, 234 lengths and 4 integrity negatives.
+PASS 870 rank and 870 locate reverse replays; separate seal inventories verified at bind and opening.
+PASS announcement body and UTC verified before opening 320068e9b472db75821bd257a4fd3117d214e4b0517dadaccd543fb6190e3ce3.
+PASS 870 x 21 location records; 870 x 12 legacy records exactly reproduced.
+PASS 870 x 720 alarms; 870 x 510 legacy records exactly reproduced.
+PASS G16 raw replay 696 cases; forward/reverse tie choices and early regression.
+PASS G17 smoke 32 cases, G16 same-image regression; reverse maps, decisions and two-case exhaustive plateau comparison.
+PASS G17 dev 256 cases, reverse maps and decisions; 30 thresholds locked before holdout.
+PASS all 15660 MILPs optimal. Original alarm and outside aggregate regressions 1900/1900 and 120/120.
+PASS public checks on 3000 alarm and 210 outside rows, including matched budgets and source F1.
+PASS 870 native receipts (439 central, 253 and 178 on two peers), 20880 method-files, maximum internal discrepancy 4.440892098500626e-16.
+PASS 170/170 historical ranking rows; 34800 nested oracle cells; 10440 A17 length certificates.
+PASS GPU reverse replay and readout: 32 smoke, 256 dev, 1280 holdout; 25200 controls, 40 holdout seeds, 4 table hashes.
+PASS 18 files x 24 arms uncached with independent opt-250, maximum discrepancy 2.220446049250313e-16.
+PASS 7 mutation tests: ranking, location, alarm, capacity, oracle, cluster, synthetic payments.

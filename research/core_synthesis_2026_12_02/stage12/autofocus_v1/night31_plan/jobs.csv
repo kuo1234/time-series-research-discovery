@@ -1,0 +1,16 @@
+id,depends,resource,widths,work,deliver,stop
+B31,,CPU,shared,freeze manifest and old receipts,baseline+inventory+locks,invalid roster or old replay
+P31,B31,CPU_isolated,shared,expert disagreements and constrained hindsight bounds,disagreement+oracle,labels must stay isolated
+W31,B31,CPU_then_GPU,60|90|120,dependency audit and actual XA plus F features,views+coverage+cost,incomplete on missing mandatory inputs
+R31,W31,CPU,60|90|120,PATH and fixed ablations,route+trade+curve_receipt,invalid locks or inventory
+D31,W31,CPU,60|90|120,layer pools through delivery budget,pool+seats+reject,no extrapolated phases
+L31_SUPPORT,W31,CPU,60|90|120,MAIN and equal union controls,long_supply,report true gaps
+L31_VIEW,W31,CPU_then_GPU,60|90|120,per layer temporal feature inventory,expert_views,no inferred embeddings
+L31,L31_SUPPORT|L31_VIEW|R31|D31,CPU,60|90|120,live freeze shifted and isolated plus end to end bridges,experts+bridge,shadow only
+A31,R31|D31,CPU,60|90|120,recut trim single stack markers and matched controls,output+alarm+markers,incomplete without sealed masks
+C31,A31,GPU_CPU,60|90|120,standalone cold rebuild and warm replay,cost+dependencies+replay,invalid on mismatched outputs
+Z31_BOUND,B31,CPU_isolated,60|90|120,common geometry and historical matched upper bounds,zoom_bound,below threshold stops only new local GPU
+Z31_SYN,Z31_BOUND,CPU_then_GPU,60|90|120,synthetic shared gate and forced location,zoom_syn,fail prevents all real local GPU
+Z31_REAL,Z31_SYN|A31,CPU_then_GPU,60|90|120,seven fixed center views and STACK_Z,zoom+zoom_cost,shadow only
+E31,A31|C31|P31,CPU_isolated,60|90|120,native metrics and triplet gates,summary+decision,KEEP on missing core gates
+PACK,E31|Z31_REAL|L31,CPU,shared,include completed rows and explicit noncompletion receipts,ZIP+SHA256,verify before upload

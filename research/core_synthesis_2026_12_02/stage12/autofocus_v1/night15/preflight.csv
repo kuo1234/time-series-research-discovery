@@ -1,0 +1,28 @@
+panel,arm,reference,policy,n,status,check,observed,expected,detail
+PLAN,ALL,80ea28c6,SHA256,23,PASS,prototype_files,23,23,Git plan ZIP and installed files
+PLAN,ALL,80ea28c6,smoke,8,PASS,prototype_tests,8,8,macOS and Linux
+BLIND,R15,NIGHT14,reverse,396,PASS,blind_raw,396,396,meta and all raw ranks
+BLIND,CROSS,PEAK,reverse,396,PASS,blind_review,396,396,full order and outside selections
+BLIND,controls,CROSS,reverse,396,PASS,blind_rebuild,396,396,three disjoint partitions and original main decisions
+BLIND,ALL,NIGHT11,aliases,30,PASS,aliases,30,30,raw review and supplemental lanes
+U350,VP2,REAL,views,350,PASS,aligned,350,350,129 OLD 71 OVER 150 REST; ink DUAL and s60
+U350,VP2,REAL,views,350,PASS,s60_views,302821,302821,previously encoded W60
+CLEAN16,VP2,REAL,views,16,NOT_RUN,clean_vectors,0,16,no REAL vectors; preserve order
+U350,ALL,NIGHT14,book,350,PASS,unique,350,350,aliases removed
+U350,ALL,NIGHT14,book,350,PASS,groups,23,23,paired resampling units
+CLEAN16,ALL,NIGHT14,book,16,PASS,clean,16,16,alarm only; no ranking denominator
+U350,M2,NIGHT14,mask,350,PASS,mask,350,350,Bi 0.1 full intervals
+U350,M2,NIGHT14,P0,350,PASS,anchors,1902,1902,interval and first maximum
+U350,D0,NIGHT14,windows,350,PASS,centers,5551,5551,full center lists and windows
+U350,PEAK,NIGHT14,first,350,PASS,box,306,306,selected parent
+U350,PEAK,NIGHT14,first,350,PASS,window,296,296,61 points
+U350,PEAK,NIGHT14,first,350,PASS,point,254,254,exact
+U350,PEAK,NIGHT14,first,350,PASS,normal,9138,9138,normal reading points
+U350,CTX,NIGHT14,K1,350,PASS,CTX1,52,52,1750 marks
+U350,CTX,NIGHT14,K3,350,PASS,CTX3,168,168,5250 marks
+U350,CTX,NIGHT14,K5,350,PASS,CTX5,268,268,8750 marks
+U350,M2,NIGHT14,NONE,350,PASS,M2,0.6775200208320329,0.6775200208320329,historical full precision
+U350,J14,NIGHT14,NONE,350,PASS,J14,0.6948496263364365,0.6948496263364365,historical full precision
+U350,LOCAL,NIGHT14,NONE,350,PASS,LOCAL,0.6917874136363409,0.6917874136363409,historical full precision
+U350,ViT4TS,original,NONE,350,NOT_RUN,original_per_file,NA,350,unavailable; N0 is a reproduction
+UNSEEN,ALL,independent,confirmation,0,NOT_RUN,unseen,NA,NA,no independently sealed unseen panel

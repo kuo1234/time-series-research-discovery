@@ -1,0 +1,13 @@
+job,requires,hardware,scope,output,priority
+P25,S0,CPU,All870,replay+fixtures+cache_manifest,0
+W25,P25,CPU,All870,X960+SUSTAIN61+controls,1
+Q25,P25,CPU,All870,queue+geometry+edge_controls,1
+C25,W25+Q25,CPU,All870,CACHE5+controls,1
+U25,C25+Q25+W25+domain_seal,isolated_CPU,All870,domain_ceiling+risk,1
+G25S,P25,GPU,synthetic,unit+paired+counterexamples,1
+G25F,G25S_pass+Q25,GPU,All870,transport+ablations,2
+R25,G25F+C25,CPU,All870,REVIEW5+BRIDGE5+controls,2
+A25,W25+C25,CPU,All870,CACHE5_alarm_exchange,2
+A25G,R25,CPU,All870,REVIEW5_alarm_exchange,3
+E25,per_lane_S2,isolated_CPU,All870,native+events+alarm+sources,2
+Z25,all_statuses,CPU,public,verify+download+PR128,3

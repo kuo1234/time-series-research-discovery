@@ -1,0 +1,5 @@
+panel,arm,reference,policy,n,status,curves,cache_hits,worker_seconds
+U350,ALL,roster,quick,350,OK,7700,2776,703.5193641893566
+U350,ALL,roster,primary,700,OK,700,NA,2765.578809850849
+U350,ALL,roster,full,1750,OK,1750,70,13615.600587463938
+U350,ALL,roster,vus,5250,OK,5250,NA,15463.751531356946

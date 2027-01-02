@@ -1,0 +1,11 @@
+version,panel,arm,reference,mode,policy,n,missing,status,test,reason
+NIGHT16.1,U350,B16,CTX,Bi,K5,350,0,FAIL,B16,"exact,distinct,noise"
+NIGHT16.1,U350,C16,CTX,Bi,K5,350,0,FAIL,C16,"normal,exact,distinct,dense"
+NIGHT16.1,U350,C16_B16,CTX,Bi,K5,350,0,FAIL,C16_B16,"normal,exact,distinct,dense"
+NIGHT16.1,U350,B16_keep_CTX,CTX,Bi,K5,350,0,FAIL,B16_keep_CTX,"lost_short,lost_long,visible_lost_short,visible_lost_long"
+NIGHT16.1,U350,CTX_C16_keep_CTX,CTX,Bi,K5,350,0,FAIL,CTX_C16_keep_CTX,lost_short
+NIGHT16.1,U350,B16_C16_keep_CTX,CTX,Bi,K5,350,0,FAIL,B16_C16_keep_CTX,"lost_short,lost_long,visible_lost_short,visible_lost_long"
+NIGHT16.1,U350,B16_C16_keep_B16,CTX,Bi,K5,350,0,FAIL,B16_C16_keep_B16,lost_short
+NIGHT16.1,U350,B_upgrade,CTX,Bi,K5,350,0,FAIL,B_upgrade,"B16,B16_keep_CTX"
+NIGHT16.1,U350,C_upgrade,CTX,Bi,K5,350,0,FAIL,C_upgrade,"C16,CTX_C16_keep_CTX"
+NIGHT16.1,U350,joint_upgrade,CTX,Bi,K5,350,0,FAIL,joint_upgrade,"B16,C16,C16_B16,B16_C16_keep_CTX,B16_C16_keep_B16"

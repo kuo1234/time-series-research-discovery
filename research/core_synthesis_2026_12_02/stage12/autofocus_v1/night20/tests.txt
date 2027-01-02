@@ -1,0 +1,26 @@
+PASS GitHub bundle vs Git and original host: ten files, CRC and SHA-256.
+PASS NIGHT19 release, 189 code files, audit, ledger, cache recipe, 852 distinct inputs and 870 receipts.
+PASS audit19.py output matched the plan; post20.py matched explicit positive-negative pair enumeration.
+RECOVERED pre-S0 test import collision and standalone isolated interpreter path. See deviations.md.
+PASS six real samples: inactive, one/two/three scales, both devices and duplicate inputs; contract and scalar search at first, middle, last and threshold-nearest queries.
+PASS identical backgrounds, repeated peaks, novel center, nonperiodic anchor cap, constant curves, plateaus, ties, terminal margins, thresholds plus/minus one, center exclusion.
+REJECTED extra raw series, identity and labels: exact input allowlist.
+REJECTED different file, layer swap and wrong hash: per-array pins.
+REJECTED missing frame, NaN and zero vector: predictor validation.
+REJECTED missing key including abstention, reversed opening time, missing arm, wrong SHIFT, original anchor as BREAK and half-window offset.
+PASS Landlock denied eight read probes including truth with scoring window, registry, internal roster, ledger and old input.
+PASS 870 forward and reverse replays: all 5220 predictions plus masks and reference records matched. Independent S2 validated the complete set.
+REJECTED duplicate job, wrong file truth commitment, unequal curve bytes, missing edge proof and missing readout cell.
+PASS synthetic multi-sector long event, endpoint singleton, dense pair, fragmented long coverage, empty edits and nested protection.
+PASS production replay 870/870. Exact older winners and eligible counts for 870 files x two libraries x five levels.
+PASS 1820 alarm rows, 23240 source rows and 3510 direct comparisons for each of gain_loss, parent_edges and dense.
+PASS eligible candidate counts and 250-threshold memberships vs explicit enumeration.
+PASS a synthetic long event in two remote sectors can be detected even when it is unrelated to the query.
+PASS all 50 scoring workers returned; 3,397 unique job tags matched the sealed job list, S2 and curve digests.
+PASS 3,103 fresh jobs and 294 uncached jobs: maximum within-receipt error 3.3306690738754696e-16. No new AP above 1.
+PASS 40,020 records (34,800 legacy + 3,103 fresh + 2,117 shared); max error 5.551115123125783e-16.
+PASS 42 distinct keys x 7 arms, 13 comparisons each. Maximum replay error 4.440892098500626e-16.
+PASS independent receipt-based reconstruction of scores and both primary paired intervals.
+PASS prior archive regression: 400 ranking, 200 alarm and 100 constrained upper-bound rows.
+PASS original host and separate local environment: 32/32 corruptions rejected on each, covering 27 aggregate tables and status.csv.
+PASS all 90 decision rows reconstructed. See verify.log for each rejection and both primary results.

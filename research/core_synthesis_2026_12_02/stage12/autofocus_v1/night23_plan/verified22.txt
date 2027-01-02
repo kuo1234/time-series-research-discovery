@@ -1,0 +1,63 @@
+ZIP OK 31 members 22 tables 84398 rows 67 code files match
+fresh/shared/legacy/rechecked [9465, 8805, 4350, 924]
+All870 R22 0.667973924 diff +0.000066797 [-0.000150661,0.000223900] p 0.4697530
+All870 S22 0.667760676 diff -0.000146451 [-0.000404754,0.000091437] p 0.2836716
+All870 R22_TAIL 0.668144715 diff +0.000237589 [0.000106213,0.000466359] p 0.0211979
+Full822 R22 0.667115469 diff -0.000017857 [-0.000181774,0.000093691] p 0.7201280
+Full822 S22 0.666992044 diff -0.000141282 [-0.000405606,0.000104912] p 0.3122688
+Full822 R22_TAIL 0.667385716 diff +0.000252389 [0.000111551,0.000515414] p 0.0292971
+Tuning48 R22 0.682674962 diff +0.001516505 [-0.000040594,0.004342659] p 0.1986801
+Tuning48 S22 0.680923500 diff -0.000234957 [-0.000537423,0.000051063] p 0.1268873
+Tuning48 R22_TAIL 0.681142586 diff -0.000015871 [-0.000155249,0.000112574] p 0.8014199
+U350 R22 0.694838373 diff -0.000011253 [-0.000292425,0.000212059] p 0.9233077
+U350 S22 0.694673063 diff -0.000176564 [-0.000508208,0.000190173] p 0.3173683
+U350 R22_TAIL 0.694994436 diff +0.000144810 [-0.000178499,0.000551756] p 0.4733527
+New472 R22 0.646558231 diff -0.000022754 [-0.000124196,0.000000384] p 0.2109789
+New472 S22 0.646465865 diff -0.000115121 [-0.000348510,0.000099375] p 0.4569543
+New472 R22_TAIL 0.646913148 diff +0.000332162 [0.000021699,0.000683417] p 0.0622938
+R22 total score contribution full/tune -0.01467873 0.07279224
+S22 total score contribution full/tune -0.11613421 -0.01127792
+explore R22_TAIL minus R22 mean/lower/upper/p 0.000270247 0.000111267 0.000606883 0.04579542
+explore R22_TAIL minus R_FLOOR mean/lower/upper/p -7.741e-06 -0.000979552 0.000608641 0.98410159
+explore S22 minus R22 mean/lower/upper/p -0.000123425 -0.000394796 0.000150022 0.405859414
+R22 changed/top/exit/net-normal 4918023 2063 441 1
+R22_CLEAN_DIAGNOSTIC changed/top/exit/net-normal 4879316 1840 456 17
+S22 changed/top/exit/net-normal 4891412 2996 725 123
+S22_CLEAN_DIAGNOSTIC changed/top/exit/net-normal 4813438 3064 760 118
+Bi/0.1 R22 F1/normal diff/lost long edges 0.5213468 -2659 6
+Bi/0.1 S22 F1/normal diff/lost long edges 0.5203561 -6470 7
+Bi/points R22 F1/normal diff/lost long edges 0.516017 71 7
+Bi/points S22 F1/normal diff/lost long edges 0.5153946 150 8
+CAP240/0.1 R22 F1/normal diff/lost long edges 0.5494297 21993 12
+CAP240/0.1 S22 F1/normal diff/lost long edges 0.5498622 20604 17
+CAP240/points R22 F1/normal diff/lost long edges 0.5454186 599 13
+CAP240/points S22 F1/normal diff/lost long edges 0.5454358 1620 14
+All870 LC1 edits/hit/gain/loss/net/leave/unsafe 3727 751 57 41 16 -10 49
+All870 L1 edits/hit/gain/loss/net/leave/unsafe 2055 752 43 26 17 -6 32
+All870 equal_ink edits/hit/gain/loss/net/leave/unsafe 3727 739 54 50 4 -15 53
+All870 equal_random edits/hit/gain/loss/net/leave/unsafe 3727 717 33 51 -18 -22 54
+Full822 LC1 edits/hit/gain/loss/net/leave/unsafe 3532 684 49 36 13 -13 46
+Full822 L1 edits/hit/gain/loss/net/leave/unsafe 1956 687 37 21 16 -7 29
+Full822 equal_ink edits/hit/gain/loss/net/leave/unsafe 3532 674 47 44 3 -16 51
+Full822 equal_random edits/hit/gain/loss/net/leave/unsafe 3532 651 27 47 -20 -22 51
+strict geometry 711 753 gains [('17', 30), ('18', 4), ('19', 5), ('22', 1)]
+strict score 706 741 gains [('17', 28), ('18', 4), ('19', 3)]
+strict r 706 741 gains [('17', 28), ('18', 4), ('19', 3)]
+strict L3b 701 713 gains [('17', 26), ('18', 4)]
+strict fixed 698 708 gains [('17', 23), ('18', 4)]
+strict move 699 710 gains [('17', 24), ('18', 4)]
+strict active 697 706 gains [('17', 22), ('18', 4)]
+strict accepted 697 706 gains [('17', 22), ('18', 4)]
+strict two 698 708 gains [('17', 23), ('18', 4)]
+strict offers 690 691 gains [('17', 16), ('18', 3)]
+strict paid_subset 695 695 gains [('17', 21), ('18', 3)]
+clean energy_15 reject/singles/exact/double/paid/normal 0 0 0 0 3535 3535
+clean energy_both reject/singles/exact/double/paid/normal 0 0 0 0 3428 3428
+clean signed_both reject/singles/exact/double/paid/normal 0 0 0 0 3470 3470
+single energy_15 reject/singles/exact/double/paid/normal 0 900 840 0 2926 2086
+single energy_both reject/singles/exact/double/paid/normal 0 900 823 0 2808 1985
+single signed_both reject/singles/exact/double/paid/normal 0 900 410 0 3384 2974
+pair energy_15 reject/singles/exact/double/paid/normal 0 1974 1595 445 3105 1510
+pair energy_both reject/singles/exact/double/paid/normal 0 1974 1504 392 3027 1523
+pair signed_both reject/singles/exact/double/paid/normal 0 1974 712 124 3326 2614
+PASS public aggregates only

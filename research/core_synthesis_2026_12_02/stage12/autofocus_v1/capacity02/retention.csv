@@ -1,0 +1,13 @@
+panel,family,solution,scope,source,old_long,kept_long,lost_long,new_long,base_short,kept_short,lost_short,new_short,short_hits,feasible_files,replay_failures
+U350,DONLY,actual,panel,ALL,571,571,0,1,380,374,6,42,416,350,0
+U350,DONLY,keep,panel,ALL,571,571,0,0,416,413,3,12,425,350,0
+U350,DONLY,plus,panel,ALL,571,571,0,0,416,416,0,9,425,350,0
+U350,L4,actual,panel,ALL,619,619,0,0,396,392,4,57,449,350,0
+U350,L4,keep,panel,ALL,619,619,0,0,449,445,4,20,465,350,0
+U350,L4,plus,panel,ALL,619,619,0,0,449,449,0,16,465,350,0
+U279,DONLY,actual,panel,ALL,524,524,0,1,351,345,6,42,387,279,0
+U279,DONLY,keep,panel,ALL,524,524,0,0,387,384,3,12,396,279,0
+U279,DONLY,plus,panel,ALL,524,524,0,0,387,387,0,9,396,279,0
+U279,L4,actual,panel,ALL,572,572,0,0,367,363,4,56,419,279,0
+U279,L4,keep,panel,ALL,572,572,0,0,419,415,4,20,435,279,0
+U279,L4,plus,panel,ALL,572,572,0,0,419,419,0,16,435,279,0

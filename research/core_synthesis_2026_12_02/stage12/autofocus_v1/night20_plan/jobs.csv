@@ -1,0 +1,13 @@
+stage,job,needs,device,input,output,truth
+0,H20,night19,CPU,receipts+CLS+J14,host_tests,trust_boundary
+0,S0,H20,CPU,config+digests+methods,frozen_manifest,no
+1,D20_old,S0,CPU,prior_ledger,diagnostic_private,old_only_isolated
+1,V20,S0,CPU,anonymous_J14+CLS,6_curves+masks+refs,no
+2,S1,V20,CPU,reverse_replay,blind_seal,no
+3,S2,S1,CPU,verify_all_870,open_permit,no
+4,N20,S2,CPU,6_new+40_old,native_ledger,yes
+4,A20,S2,CPU,fixed_system+shadow,alarm+event_proofs,yes
+4,D20_new,S2,CPU,retrieval+curves,pairs+strata+edits,yes
+5,U20,N20+A20,CPU,locked_libraries,oracle+controls,yes
+6,F20,U20+D20_new+D20_old,CPU,receipts,public_tables+verifier,aggregate
+7,Z20,F20,CPU,clean_release,zip+sha256,public_only

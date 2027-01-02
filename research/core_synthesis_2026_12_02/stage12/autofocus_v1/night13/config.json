@@ -1,0 +1,19 @@
+{
+  "plan": "88a300d2f8e0296e444ad34ca0c1e25ee612d336",
+  "bundle": "a945644ef6f3aa5eed40326afa466b917a33b036",
+  "seed": 13,
+  "bootstrap_source_draws": 10000,
+  "primary": ["PERM-W2", "C_JOINT", "context.pool-context.ink3"],
+  "rank_targets": [0.69,0.70],
+  "smoothing_for_rank": "NONE",
+  "controls": ["M2","W2","R7","N2","U2"],
+  "historical_official": ["N0","M2","W2"],
+  "native_full_queue": ["C_JOINT","PERM","R7","N2","U2"],
+  "quick": "SCORECACHE02 exact curve + y + w + evaluator namespace, all 22 CPU arms",
+  "native": "SCORECACHE02 full for queued curves; VP2 signed history as separate control; other CPU arms generate_curve opt250",
+  "cpu_slot_limit_including_other_work": 12,
+  "blas_threads": 1,
+  "panels": {"U350":350,"U279":279,"OMIT30":320,"OTHER71":71,"CLEAN":16},
+  "exposed": true,
+  "output": "aggregate_only"
+}

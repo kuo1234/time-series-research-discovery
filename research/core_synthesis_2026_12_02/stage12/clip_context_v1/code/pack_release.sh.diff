@@ -1,0 +1,5 @@
+--- pack.sh
++++ pack_release.sh
+@@ -15 +15 @@
+-"$PY" -B "$WORK/code/check_bundle.py" "$PUB" "${SEALS[@]}"
++"$PY" -B "$WORK/code/check_release.py" "$PUB" "${SEALS[@]}"

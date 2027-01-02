@@ -1,0 +1,10 @@
+version,mode,panel,arm,reference,policy,n,missing,status,metric,delta,lo,hi,p,holm,wins,ties,losses,drop1,drop2,histogram
+16.1,synthetic,smoke,G16,zero,fixed,1,0,EXPLORE,single_exact,-1.0,-1.0,-1.0,9.999000099990002e-05,0.00029997000299970003,0,0,1,NA,NA,1:0:0:0:0:0:0:0:0
+16.1,synthetic,smoke,G16,wrong_offset,fixed,1,0,EXPLORE,single_exact,-1.0,-1.0,-1.0,9.999000099990002e-05,0.00029997000299970003,0,0,1,NA,NA,1:0:0:0:0:0:0:0:0
+16.1,synthetic,smoke,G16,redraw,fixed,1,0,EXPLORE,single_exact,-1.0,-1.0,-1.0,9.999000099990002e-05,0.00029997000299970003,0,0,1,NA,NA,1:0:0:0:0:0:0:0:0
+16.1,synthetic,dev,G16,zero,fixed,8,0,EXPLORE,single_exact,-0.375,-0.75,-0.125,0.060993900609939006,0.12198780121987801,0,5,3,-0.42857142857142855,-0.5,3:0:0:0:5:0:0:0:0
+16.1,synthetic,dev,G16,wrong_offset,fixed,8,0,EXPLORE,single_exact,-0.5,-0.875,-0.125,0.0086991300869913,0.0260973902609739,0,4,4,-0.5714285714285714,-0.6666666666666666,4:0:0:0:4:0:0:0:0
+16.1,synthetic,dev,G16,redraw,fixed,8,0,EXPLORE,single_exact,-0.375,-0.75,-0.125,0.060993900609939006,0.12198780121987801,0,5,3,-0.42857142857142855,-0.5,3:0:0:0:5:0:0:0:0
+16.1,synthetic,holdout,G16,zero,fixed,20,0,FAIL,single_exact,-0.25,-0.45,-0.1,0.0150984901509849,0.0301969803019698,0,15,5,-0.2631578947368421,-0.2777777777777778,5:0:0:0:15:0:0:0:0
+16.1,synthetic,holdout,G16,wrong_offset,fixed,20,0,FAIL,single_exact,-0.45,-0.65,-0.25,0.00029997000299970003,0.0008999100089991002,0,11,9,-0.47368421052631576,-0.5,9:0:0:0:11:0:0:0:0
+16.1,synthetic,holdout,G16,redraw,fixed,20,0,FAIL,single_exact,-0.25,-0.45,-0.1,0.0150984901509849,0.0301969803019698,0,15,5,-0.2631578947368421,-0.2777777777777778,5:0:0:0:15:0:0:0:0

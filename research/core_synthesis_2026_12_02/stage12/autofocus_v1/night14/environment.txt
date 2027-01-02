@@ -1,0 +1,28 @@
+NIGHT14 / versions used
+
+CPU predictions, reverse replay, normal calibration and isolated evaluation
+Linux aarch64, kernel 7.0.0-1019-nvidia, Python 3.12.3
+NumPy 1.26.4, SciPy 1.16.3, pandas 2.3.3, scikit-learn 1.7.2
+torch 2.13.0, safetensors 0.8.0, open-clip-torch 3.2.0
+CUDA_VISIBLE_DEVICES empty; OMP, MKL, OpenBLAS and NUMEXPR threads 1
+Shared CPU slot limit 12, per-process advisory lock; run.sh from night10.
+Predictions 4 slots, supplemental predictions 3, scoring 1 per worker.
+Frozen OpenCLIP ViT-B-16-plus-240, no fine-tuning or RL.
+The CPU prediction job used sealed visual inputs. Only the isolated scoring
+processes used the original official windows and label files.
+
+P3 synthetic experiment
+Windows AMD64, Python 3.12.0, GeForce RTX 3070, CUDA 12.8
+torch 2.8.0+cu128, FP32, TF32 off; full versions in gpu/prelock.json
+The pinned renderer, frame and weight digests also appear in freeze_public.json.
+
+Packaging and independent verification
+macOS arm64, Python 3.14.6, NumPy 2.5.3, SciPy 1.18.1, pandas 3.1.1
+Public verifier requires only Python 3.11+ standard library and assertions.
+
+External scoring dependencies (not redistributed), SHA-256
+basic_metrics.py 1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707
+scorecache02/cache.py f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6
+vit_parallel4/post/native4.py 1823e2de8057a6b4e67ab320863af6c0529256c111aa543dbcee926af964f1b5
+vit_parallel4/post/budget.py bac51b92e44e3751efdb2492139943f881b1cf9d530b95ed8397118e6cc375ce
+night10/run.sh 6050e5aea622820e16a427811504bb6b6f3202dbed5114338244a73dbf973815

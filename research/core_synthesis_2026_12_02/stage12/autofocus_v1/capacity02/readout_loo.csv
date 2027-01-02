@@ -1,0 +1,5 @@
+panel,contrast,files,sources,folds_expected,folds_checked,summary_pp,local_min_pp,abs_error_pp,display_pp,receipt_status,reason
+U350,both_keep,350,23,23,23,1.4695115157846088,1.469511515784605,3.774758283725532e-15,+1.470,VERIFIED,two_estimators
+U350,both_clip,350,23,23,23,2.1034668620438133,2.1034668620438124,8.881784197001252e-16,+2.103,VERIFIED,two_estimators
+U279,both_keep,279,21,21,21,1.4338210395612867,1.4338210395612894,2.6645352591003757e-15,+1.434,VERIFIED,two_estimators
+U279,both_clip,279,21,21,21,1.8194611929902578,1.819461192990257,6.661338147750939e-16,+1.819,VERIFIED,two_estimators

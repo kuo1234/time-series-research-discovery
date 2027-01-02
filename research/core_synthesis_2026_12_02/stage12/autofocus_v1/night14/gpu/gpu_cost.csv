@@ -1,0 +1,4 @@
+panel,arm,reference,mode,policy,n,status,device,matched,no_six,batch,images,calls,prototype_images,images_per_arm,renders,seconds,images_per_second,peak_allocated_bytes,peak_reserved_bytes,cpu_renders,different_pixels,mean_pixel_error,max_pixel_error,effect_replay_max,token_sample_replay_max,decision_mismatches,reason
+synthetic,all_five,early.pass4,forward,pass4+pass_veto,1422,PASS,cuda,1418,4,8,346080,43260,5760,68064,67258,2150.344000000041,160.94169118987168,939695104,1077936128,1140,78677,5.26375712765123e-09,1.52587890625e-05,NA,NA,NA,NA
+synthetic,all_five,early.pass4,reverse,pass4+pass_veto,1422,PASS,cuda,1418,4,8,340320,42540,0,68064,67258,2114.4219999999623,160.95178729695684,939695104,1077936128,1140,78677,5.26375712765123e-09,1.52587890625e-05,0.0,0.0,0,NA
+real,recall,early.pass4,both,pass_veto,0,NOT_RUN,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,SYNTHETIC_GATE_FAILED

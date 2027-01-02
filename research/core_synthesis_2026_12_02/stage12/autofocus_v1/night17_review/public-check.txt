@@ -1,0 +1,60 @@
+NIGHT17 verified 162 members 28997d8c68034d3451c172f0ee45305baaccbc9e
+R17 delta CI p -0.005408804 -0.027180236 0.013194057 0.655134487
+A17 delta CI p -0.000012465 -0.000037396 0.000000000 0.623637636
+C17 delta CI p 0.001216545 0.000000000 0.002762431 0.430156984
+C17 Holm 1.0
+A17 Holm 1.0
+R17 Holm 1.0
+R17-J14 short 451 mean 0.0102135 file sum 4.606293
+R17-J14 mixed 49 mean -0.0501575 file sum -2.457716
+R17-J14 long1_5 286 mean -0.0237181 file sum -6.783368
+R17-J14 long6plus 36 mean 0.0052432 file sum 0.188754
+R17-J14 duplicate0 549 mean -0.0201026 file sum -11.036316
+R17-J14 duplicate1 273 mean 0.0241402 file sum 6.590279
+New472 identical c/c2 224 / 472
+New472_YAHOO identical c/c2 224 / 224
+New248 identical c/c2 0 / 248
+Max mean regret for .70 0.004051961
+Peak sets: panel mode type smooth raw both smooth-only raw-only union D0
+Full822 Bi single 149 163 42 107 121 270 345
+Full822 Bi short2 358 638 310 48 328 686 901
+Full822 Bi long 542 561 486 56 75 617 737
+Full822 CAP240 single 150 163 42 108 121 271 345
+Full822 CAP240 short2 398 726 347 51 379 777 901
+Full822 CAP240 long 1320 1302 1243 77 59 1379 737
+A17 changed / fallback 48 774
+CTX K5: panel target-files eligible visible exact protected-ceiling exact/eligible file-mean
+U350 21 10224 412 268 344 0.026213 0.16758752576281344
+New472 104 10030 565 403 494 0.040179 0.6895496301416095
+Full822 125 20254 977 671 838 0.033129 0.6018599966059717
+not visible / visible missed / exact 19277 306 671
+protected +1 files possible / visual / chosen 24 2 2
+Tuning48 6 2910 103 64 85 0.021993 0.1986467131026716
+All870 131 23164 1080 735 923 0.031730 0.5833922126287213
+New248 12 9659 288 144 189 0.014908 0.015535827749648604
+New472_Stock 10 9657 286 144 187 0.014911 0.018642993299578324
+New472_UCR 2 2 2 0 2 0.000000 0.0
+New472_WSD 0 0 0 0 0 NA NA
+New472_YAHOO 92 371 277 259 305 0.698113 0.7774644739318652
+G16 L4 holdout fixed window two marks: kind gap rule n visible-both hit both
+pair all early 160 128 70 21
+pair gap59 early 32 0 8 0
+pair all mean 160 128 102 59
+pair gap59 mean 32 0 31 0
+pair all pair 160 128 109 62
+pair gap59 pair 32 0 10 0
+pair gap16 early 32 32 2 0
+pair gap16 mean 32 32 32 29
+pair gap16 pair 32 32 13 12
+pair gap3 early 32 32 20 20
+pair gap3 mean 32 32 3 3
+pair gap3 pair 32 32 23 23
+single all early 160 0 4 0
+single all mean 160 0 156 0
+single all pair 160 0 42 0
+pair gap2 early 32 32 31 0
+pair gap2 mean 32 32 5 0
+pair gap2 pair 32 32 32 0
+pair gap6 early 32 32 9 1
+pair gap6 mean 32 32 31 27
+pair gap6 pair 32 32 31 27

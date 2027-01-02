@@ -1,0 +1,12 @@
+NIGHT16.1
+PASS plan 9; controller 13; alarm 11; review 5; GPU fixtures 6; GPU public verification 7.
+PASS 396 keys per lane x 3, forward/reverse, 30 aliases per lane.
+PASS 350 files x 17, HIT 4042 MISS 1908; opt historical 2475 shared 1481 new 1994.
+PASS maximum cross-check error 4.440892098500626e-16; 192 paired statistics.
+PASS 12444 fixed alarm reconstructions x 8 fields.
+PASS CTX history and 1134 paired review records.
+PASS synthetic raw replay 216 smoke/dev and 480 holdout; 534528 images.
+Rank ledger a234e02e182619ad03a883b397c148bb52ae0b022c716d7a74c5cdabcc7e5984
+Review main 70aa4f2226be550bf45a528cba40d0b467758c5e8d13156dc93fa0e8af8c44e6
+Alarm receipt bca713802dd0bf389c654c7b5798bc6e8ac0009fae10fedf47c67f6f47d52e11
+GPU audit cf8910e3091a6365b18726efe964d95bb0878405b68ff9d6c754b32a7679cd1d

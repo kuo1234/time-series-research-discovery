@@ -1,0 +1,7 @@
+panel,arm,baseline,files,sources,net,files_up,files_down,files_equal,sources_up,sources_down,sources_equal,loo_min,loo_max,residual
+U350,P,ZD,350,23,0,0,0,350,0,0,23,0,0,0
+U350,P,B2,350,23,0,0,0,350,0,0,23,0,0,0
+U350,P,T2,350,23,0,0,0,350,0,0,23,0,0,0
+U279,P,ZD,279,21,0,0,0,279,0,0,21,0,0,0
+U279,P,B2,279,21,0,0,0,279,0,0,21,0,0,0
+U279,P,T2,279,21,0,0,0,279,0,0,21,0,0,0

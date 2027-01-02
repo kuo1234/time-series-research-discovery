@@ -1,0 +1,3 @@
+panel,arm,reference,policy,n,status,device
+synthetic,D_PHASE,D_ALL,two_donors,0,NOT_RUN_GATE_ONLY,cuda
+blind,D_PHASE,D_ALL,two_donors,0,NOT_RUN_SYNTHETIC_REPLAY_ONLY,cuda

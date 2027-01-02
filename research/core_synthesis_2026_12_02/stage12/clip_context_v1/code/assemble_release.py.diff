@@ -1,0 +1,13 @@
+--- assemble.py
++++ assemble_release.py
+@@ -29 +29 @@
+-HERE = Path(__file__).resolve().parent
++HERE = Path(os.environ["WORK"]) / "code"   # derived copy kept in $WORK/logs: code dir from WORK
+@@ -760 +760 @@
+-    r = subprocess.run([sys.executable, "-B", str(HERE / "check_bundle.py"), str(pub)] + (["--seal"] + seals if seals else []),
++    r = subprocess.run([sys.executable, "-B", str(HERE / "check_release.py"), str(pub)] + (["--seal"] + seals if seals else []),
+@@ -799,2 +799,2 @@
+-             item("check_bundle", "CHECK_BUNDLE OK", cb[-1] if cb else "", "PASS" if rc_cb == 0 else "FAIL",
+-                  source="check_bundle.py (" + ",".join(c.stages) + " seals)", )]
++             item("check_bundle", "CHECK_RELEASE OK", cb[-1] if cb else "", "PASS" if rc_cb == 0 else "FAIL",
++                  source="check_release.py (" + ",".join(c.stages) + " seals)", )]

@@ -1,0 +1,8 @@
+version,panel,arm,reference,mode,policy,n,missing,status,workers,elapsed_or_max_worker_s,max_worker_kib,device_peak_bytes,new_forward_images
+16.1-870,New472+Tuning48,deep,absolute,GPU,smoke,3,0,OK,1,15.891319,NA,1479778304,855
+16.1-870,New472+Tuning48,deep,absolute,GPU,remaining,517,0,OK,1,2465.782051,NA,3038084096,384122
+16.1-870,U350,ALL17,absolute,CPU,forward+reverse,350,0,OK,1,441.563080,NA,NA,0
+16.1-870,New472+Tuning48,ALL17,absolute,CPU,forward+reverse,520,0,OK,1,384.503028,NA,NA,0
+16.1-870,New472+Tuning48,ALL17,absolute,NONE,native+opt,520,0,OK,9,3094.619162,452808,NA,0
+16.1-870,All870,ALL17,M2,Bi+CAP240,alarm+review,870,0,OK,3,42.532044,583408,NA,0
+16.1-870,All870,CTX+B16+C16,CTX,Bi,independent_review,10440,0,OK,1,17.229548,NA,NA,0

@@ -1,0 +1,17 @@
+{
+  "code": "5dba8ea7612719344759cd404bb8c1cf1c06749c",
+  "exposed": true,
+  "files": 350,
+  "rankings_per_file": 14,
+  "reverse_replays": 350,
+  "gpu": {
+    "new_files": 320,
+    "windows": {"w240": 284723, "w480": 141461},
+    "plan": "3d0ac4b6c69b285ddbea2c29a423e693700f743d7b322297109e23c0cae55330",
+    "seal": "fda43f730a328cb2864967d2ea255aa42497351f3f5a6c04661c7c2856c7ddaf",
+    "transfer": "3606946dca80f8b7197d4f025b764d6bad620ef4001bf5964e7b1d7acb00da50"
+  },
+  "manifest": "d2399079b74faba7a6cd8cdcaa34f254d4a18ba70ae483281f41fbc31b0cb33a",
+  "freeze": "c6543ef9447fcc23c51ea6e725eb46a5ae5a577ebaf3a09e483f4dc1396e3d9b",
+  "predictions": "8ffaaf81fa1ce20beb90709d221adb24bc827d9ca132c62e434b6ade07f22813"
+}

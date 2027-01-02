@@ -1,0 +1,5 @@
+# Exploratory extension after NIGHT04 first opening
+
+The original EDGE final position maximized the contrast in five legal points but used a surrounding 3–8 point band to compute each value. The intended strictly five-point-only localization control is added here. Hold both original seed windows fixed, read the dual heights at exactly the five legal indices and choose the largest (near hint, then earlier). Ink values themselves come from full renders; the five-value limit applies only to the last readout.
+
+Freeze secondary reconstruction on the same 52 files. Keep an EDGE suggestion when the MEM seed is in the same 60 cell (CELL), when a MEM five-point window overlaps (OVERLAP), or when the chosen center agrees to ±2 (NEAR). Repeat with L4, AGREE, RAW, HALF and SHIFT controls. Do not shift points or fill vacancies. Inspect first & second proposals separately, and abstention. A matched subset with no alternative is not evidence of selectivity. Use all subsets to compute event-identity retention bounds after scoring. Keep pre-existing D/alerts unchanged. Not a new confirmation.

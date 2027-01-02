@@ -1,0 +1,13 @@
+test_arms (test_gate.GateTests.test_arms) ... ok
+test_discrimination (test_gate.GateTests.test_discrimination) ... ok
+test_geometry (test_gate.GateTests.test_geometry) ... ok
+test_synthetic (test_gate.GateTests.test_synthetic) ... ok
+test_two_donors (test_gate.GateTests.test_two_donors) ... ok
+test_pair_refusal_and_order (test_views.Views.test_pair_refusal_and_order) ... ok
+test_reject_metadata (test_views.Views.test_reject_metadata) ... ok
+test_small_batch (test_views.Views.test_small_batch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.015s
+
+OK

@@ -1,0 +1,29 @@
+{
+  "run": "vp2-f9c49c6e556e",
+  "protocol": "vit-parallel2.1",
+  "baseline": "M2-P0",
+  "primary": "W1_DONLY_LOCK2",
+  "paired_control": "W1_DONLY_RAW",
+  "verdict": "NO_GO",
+  "broad_gain": false,
+  "external_review": "PENDING",
+  "files_completed_expected": {"REAL":[870,870],"DEV2":[320,320],"CAL2":[1280,1280],"CHECK2":[1280,1280],"SHIFT2":[640,640]},
+  "scored_files": 3110,
+  "formal_files_including_exposed_real": 2790,
+  "jobs": {
+    "W0":{"state":"DONE","decision":"REPLAY_PASS","real":870,"bridge":129},
+    "SYN":{"state":"DONE","decision":"GENERATED","files":3520,"bases":176},
+    "CACHE":{"state":"DONE","decision":"DEVICE_DRIFT","files":4390,"images":1107520},
+    "W1":{"state":"DONE","decision":"STOP_LONG_PROTECTION","short_delta_U350":36,"long_delta_CHECK2":-1,"long_delta_SHIFT2":-2},
+    "W2":{"state":"DONE","decision":"EXPLORATORY_ONLY","D_minus_C_normal_U350":54,"ranking_arm":"W2_L4","U350_NONE":0.6821044428380216,"vs_M2":"RISK_UNCERTAIN"},
+    "W3":{"state":"DONE","decision":"STOP_NO_ADVANTAGE_OVER_LOCK2"},
+    "W4":{"state":"DONE","decision":"STOP_KEEP_MARK"},
+    "W5R":{"state":"DONE","decision":"NO_STABLE_REAL_GAIN"},
+    "W5Q":{"state":"DONE","decision":"REJECT_VISIBLE_LOSS","lost_CHECK2":3499,"lost_SHIFT2":1739},
+    "W6":{"state":"DONE","decision":"STOP_NO_NET_GAIN"},
+    "W7":{"state":"DONE","decision":"INTERFACE_OK","VLM":"NOT_RUN","JOIN":"NOT_RUN"},
+    "CAL":{"state":"DONE","decision":"VALID_X0_ONLY","n":64,"Q":31.488983154296875},
+    "PACK":{"state":"DONE","decision":"REVIEW_REQUIRED"}
+  },
+  "limitations":["REAL_EXPOSED","POST_SEAL_CPU_WORKER_CAP_EXCEEDED","NA_MASK_TIMER","SYNTHETIC_N0_POST_SEAL_NOT_SCORED","DEVICE_DRIFT","NO_MULTIPLICITY_ADJUSTMENT"]
+}

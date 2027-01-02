@@ -1,0 +1,15 @@
+job,host,depends,inputs,output,role
+T0,CPU,none,test17.py,validation,required
+R,CPU,T0,visual+maps+prior,rank_seal,blind
+C,CPU,T0,visual+prior,loc_seal,blind
+G0,CPU,T0,G16_old_raw,ties,explore
+G1,GPU,T0,synthetic_smoke_dev,gpu_freeze,synthetic_only
+G2,GPU,G1,synthetic_holdout,gpu_seal,synthetic_only
+O,CPU,R+C,freeze_and_announce,open,bind_after_announcement
+N,CPU,O,24_curves+870_labels,native,required
+A,CPU,O,24_curves+870_labels,alarm,required
+L,CPU,O,7_methods+870_labels,outside,required
+K,CPU,O,ten_window_pools+870_labels,capacity,diagnostic
+Q,CPU,N+A,paired_file_ledgers,oracle,diagnostic
+V,CPU,N+A+L+Q,public_tables,verified,required
+Z,CPU,V+K+G0+G2,redacted_exports,night17_results_v1.zip,report_missing_explicitly

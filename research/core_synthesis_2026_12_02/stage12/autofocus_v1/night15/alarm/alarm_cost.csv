@@ -1,0 +1,2 @@
+panel,arm,reference,policy,n,status,mode,workers,input_points,elapsed_s,cpu_s,peak_mib,new_forwards,readouts,safe_audit_readouts,baseline_replays,prototype_readouts,issue_evaluations,diagnostic_evaluations,windows_checked
+U350+CLEAN16,ALL13,M2+J14,all,366,PASS,Bi+CAP240,1,18237161,110.62551788240671,110.094572992,846.953125,0,9516,3928,366,26,47580,19032,350

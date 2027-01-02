@@ -1,0 +1,12 @@
+version,panel,arm,reference,mode,policy,n,missing,status,test,reason
+16.1,U350,R16,J14,NONE,native,350,0,FAIL,R16,低於 .70 與 R_FLOOR 且 AP 及 Standard-F1 下降
+16.1,U350,R16,M2,Bi+CAP240,fixed+points,350,0,FAIL,R16_alarm,兩模式長件均有毛失
+16.1,U350,B16,CTX,Bi,K5,350,0,FAIL,B16,可見多二個但原位少一個
+16.1,U350,CTX_C16,CTX,Bi,K5,350,0,FAIL,C16,正常標點增加且原位減少
+16.1,U350,R16,M2,Bi+CAP240,fixed+points,350,0,FAIL,protection,長件與峰毛失
+16.1,U350,R16,M2,Bi+CAP240,all,350,0,FAIL,all,排名與警報未通過
+16.1,U350,R16,J14,NONE,Holm3,350,0,FAIL,stability,主差均未達校正門檻
+16.1,holdout,G16,zero,synthetic,fixed,80,0,FAIL,G16,孤立單點原位零命中
+16.1,new,REL1,D0,none,none,0,NA,NOT_RUN,REL1,缺授權共同新題封卷
+16.1,new,CONF,M2,none,none,0,NA,NOT_RUN,CONF,缺真未見面板
+16.1,U350,ViT4TS,M2,NONE,native,0,350,NOT_RUN,ViT4TS,缺原作同協議收據

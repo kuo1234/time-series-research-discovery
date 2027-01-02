@@ -1,0 +1,17 @@
+job,needs,resource,widths,unit_rss_gib,reserved_gpu_gib,estimate_minutes,artifact
+B32,,CPU,shared,2,0,5-20,baseline
+C32,B32,GPU_probe,shared,4,6,10-45,device
+P32,B32,CPU_isolated,shared,4,0,10-45,capacity
+A0,B32,CPU,60|90|120,2,0,10-45,recut
+V32,B32,CPU,240,3,0,10-45,views
+L32,V32,CPU,240,2,0,10-35,memory
+R32,V32,CPU,60|90|120,2,0,10-45,rank
+K32,R32|L32,CPU,60|90|120,3,0,15-60,exchange
+A32,R32|A0|L32,CPU,60|90|120,2,0,15-60,alarm
+M32,A32|V32,CPU,60|90|120,2,0,15-45,markers
+S3,K32|M32,CPU,60|90|120,2,0,10-30,bundle
+O32,S3|P32,CPU_isolated,60|90|120,6,0,20-120,oracle
+E32,S3,CPU_isolated,60|90|120,4,0,60-360,paired
+Z32_SYN,V32,GPU_optional,60|90|120,4,6,15-60,synthetic
+Z32,O32|Z32_SYN|C32,GPU_conditional,60|90|120,4,6,20-120,zoom
+F32,E32|O32|C32,CPU_isolated,60|90|120,2,0,5-20,final

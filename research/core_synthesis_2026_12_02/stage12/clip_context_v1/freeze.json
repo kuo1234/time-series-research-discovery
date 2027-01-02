@@ -1,0 +1,179 @@
+{
+ "id": "clip-context-v1",
+ "design_version": "v1.1",
+ "written_utc": "2026-12-21T16:25:05Z",
+ "stage": "locked before CONFIRM generation; CONFIRM and U not yet produced",
+ "plan": {
+  "commit": "053502173b7e92c0ac4344900319b5627afefac1",
+  "protocol_sha256": "c871701691fa5f5af83c8255606aa3ee38d758bacb7c21de5bb3d707d18c77d7",
+  "files_sha256": {
+   "EVALUATION.md": "e563e33bd36e119a8200e6b2f5336a0226f7512f1f2c8cbf201f63e6d32f3cfb",
+   "IMPLEMENT.md": "cb4e43f176eca26511e4ad98364565bd91a7b561bec710fbe4136efbc44b4005",
+   "README.md": "f1c9f04de8db1d500b6a8fba5e68bc9083032aff17d3a0d415ce4cc6776180b3",
+   "RETURN.md": "917f558ebf997e099fe138b24d64651e45482ecf24f722e51d7fdd9842404933",
+   "SYNTH.md": "fee19a22359c324a37bc35dd2b8d6e404d2e7723e55836a6f486bb0a3bc401dd",
+   "protocol.json": "c871701691fa5f5af83c8255606aa3ee38d758bacb7c21de5bb3d707d18c77d7"
+  }
+ },
+ "amendments_before_confirm": [
+  {
+   "id": "v1.1-M-gate",
+   "what": "SYNTH §1 M gate: 'accuracy_C > accuracy_G' and 'accuracy_C > accuracy_S' replaced by standardised-margin comparisons; 'accuracy_C > 0.5' kept; D, U and all other rules unchanged.",
+   "definition": "For method m in {ctx_center, ctx_flank, ctx_swap}: s_m = median over all M query rows of the split of z_m(normal bank) (pre-mix new branch); std_delta_m = (z_m(anomalous) - z_m(normal)) / s_m; aggregate as v1 accuracy (within base: equal over 2 backgrounds x 2 widths per direction; then equal over bases). Pass per direction (extra and missing both): acc_C > 0.5, mean(std_delta_C - std_delta_G) > 0, mean(std_delta_C - std_delta_S) > 0. Paired 95% intervals (base within family, PCG64 6122103, 10,000 draws), drop-one-family, per-family/width and the v1 accuracy verdict are reported but not gating.",
+   "why": "On DEV (root 6122101) the accuracy comparisons were saturated: acc C = G = N0 = 100% in both directions (S 86-93%), so C>G could only fail by a tie. Seen on DEV before any CONFIRM data existed; plan README step 2 allows versioned design changes before the first confirmation.",
+   "approved_by": "user, 2026-12-22, before CONFIRM generation",
+   "pr_comment": "https://github.com/kuo1234/time-series-research-discovery/pull/123#issuecomment-7918910388"
+  },
+  {
+   "id": "inputs-location",
+   "what": "Synthetic input arrays live in $WORK/inputs/synth/<split>/ instead of public/ so raw waveforms are never packed. Path-only change; DEV files moved byte-identical."
+  }
+ ],
+ "implementation_decisions": "code/DECISIONS.md (sha256 in code_sha256)",
+ "code_sha256": {
+  "CONTRACT.md": "4188e80698216301cd4e110d4612b07ece723d0cb1016379d6abc1b8f1337999",
+  "DECISIONS.md": "38366ed0820a86f0ee0de23e67a2a0d35a7899af3f43ea4b689a96a28330478a",
+  "FORMATS.md": "47e9eb74fbc52c8a010587ff96b43d1c9e0d4f436c8fd47095671599dcb2becb",
+  "README_TEMPLATE.md": "06f4019c05b2574398cc922b2e7b8ba818584f603d61b81c7d2d4b9b016ac826",
+  "aggregate.py": "e15bae6f9b36ef1af040d6c002f3761fadcc4316a5761d6057477dd85904a774",
+  "check_bundle.py": "52203f8f6a011eb0a5f06a49d0c18463576cd96975eff464903de52a191a9ce9",
+  "claim_u_ctx.py": "589f7e1876876527d7bd7c430be99c7dd714a19a5f6f8fec2dcfb30174947796",
+  "evaluate.py": "7855ad1e3df4552527e562f218cae223a6f0d4d045a3d9349216a8cc3bad2097",
+  "evaluate_u.py": "8e677c200c954d6cf989eda23305433193b7fc636163e23627951d22590674cb",
+  "freeze.py": "de0650cc996530e4948a60ab2098b5d716a5536dff8d98ed0747949337c6e758",
+  "make_synth.py": "b0324b16d27e2ee10774e28352ef0b920a481894d998ab1e6901707712447094",
+  "merge_u_ctx.py": "8254af9902bb70e1d0b230917e38c4859b0e287aad127dd34438f1bc3bb46dca",
+  "pack.sh": "b6125002d226cde548120f847f199b1460863cbf67d1d0b9d48a82f06e16ff04",
+  "predict.py": "03913011f936dfa7e0895bbf8295391a319bae4a559527bd867dddbd9e54912f",
+  "readout.py": "fce92f166dca2bf004f35b571bb5fb203e67b43c6de2fbcef8a1240c2cf64545",
+  "start_scoring_ctx.sh": "7e0f2699a935e002311aba3b33774c9b9ebc0db7b46455c3259ec5fe3ae2c502",
+  "test_eval.py": "8378b282ed03c5e3cb47fac94ffa071a178538b07090f8a1b12458127f2b78f8",
+  "test_predict.py": "0edb5b71be50bffdba19ae9c6fecda8851d480307f64dd523a75ffd07b8480e4",
+  "test_readout.py": "4b7200ab6e8dec1197f58535b1bfa327b76dac07c33191d699caa8a2328f2952",
+  "test_synth.py": "d0d40ffdd7b00bea9744e52cfeb3086a007a1e32f732bfba1a9dc96c202f2bc4",
+  "tsb_ctx.diff": "330038ca106a5966fc0ab6ec616265cf83d3cf272090de75c7a2a6ebb166da61",
+  "tsb_ctx.sha256": "a4a578849bc80e5ae39caf82e0c8a7f09481f40c74b87e18a16d27bdafc88468",
+  "tsb_protocol_ctx.json": "a6181e4195fe3a9cb190e28f16fc281b1f2ced9aa047163ca376403f5da3e4e3",
+  "tsb_score_ctx.py": "f19bcfbf36f77c9a22d57cbfc8707b967a2452be84d8389a3646bbde183599f3",
+  "tsb_worker_ctx.py": "2472545d26a069d2a8ef84f33882fb5c83873b67ce13bd588de1345a43816108"
+ },
+ "pinned_sources": {
+  "tri_driver": "4841f6ead653b90b6573fee5dd7906f076c95838",
+  "nf_driver": "edfcc62793975e5aac13017b3f2fb9ee16e8c808",
+  "tsb_ad": "2d7471eb05d94061bdb5ffbbc38741201124e9e9",
+  "tsb_eva_csv_sha256": "6f4e1d4ddbde195f9687f2c5a951b51faff54dda4b658d85f0c07e3e2879615a"
+ },
+ "encoder": {
+  "model": "ViT-B-16-plus-240",
+  "weights_sha256": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba",
+  "expected": "8fb26589b9a8bab2e7a683d280e48df89b8e742f3a82132707282620b36facba"
+ },
+ "environment": {
+  "python": "3.12.3",
+  "torch": "2.13.0+cu130",
+  "numpy": "1.26.4",
+  "open_clip": "3.2.0",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "gpu_driver": "NVIDIA GB10, 580.178.04",
+  "machine": "aarch64"
+ },
+ "seeds": {
+  "synth_dev_root": 6122101,
+  "synth_confirm_root": 6122102,
+  "synth_bootstrap": 6122103,
+  "u_bootstrap": 4218402
+ },
+ "synth": {
+  "dev_generator_json_sha256": "5514181ec42559c22a1b60c1fef89fd677d47cbe80a340efe8970f1a9a7e6abf",
+  "dev_manifest_sha256": "a6ee484a226c3b7474fb7d754ac4d8ef52101c28f630cfb00371eba3860dec28",
+  "dev_keys_D_sha256": "59c16c4c0c557403b87fd43c44543a52923eba50476af971e5c09ea6f81e21d5",
+  "dev_keys_M_sha256": "31b3fcb6450b8813ee31c7f38c9d460c1e41a7bdedc221a8a4309083f235dad9",
+  "dev_pred_seal_sha256": "922e6180f8936a7771ee8c71237b60f166aac292baf173e3fce6125b40c1813c",
+  "confirm_generator": "code/make_synth.py (sha256 in code_sha256), run once after this file with --split confirm"
+ },
+ "u": {
+  "roster": "Datasets/File_List/TSB-AD-U-Eva.csv",
+  "keys": "u0001..u0350 in roster order",
+  "prev_inputs_csv_sha256": "280519e487d902471c55ebe0f658641ba226f2b0c8d80c69e7519762e36d7156",
+  "prev_freeze_sha256": "607111448d0e4b7438b1b405b8f0734781491814bcdf8fa77540c06ad29e3326",
+  "U279_exclude_count": 71,
+  "U279_exclude_source": "previous public roster.csv overlap == 1 (count checked against previous freeze.json)",
+  "U279_exclude_keys_sha256": "f316e48005dc1f7f067c0619cd11677039eec354d47a87e753a7870c8b9d6623",
+  "run_if": "CONFIRM valid and M (v1.1) and D pass",
+  "rounds": 1
+ },
+ "scorer": {
+  "tsb_score_ctx.py": "f19bcfbf36f77c9a22d57cbfc8707b967a2452be84d8389a3646bbde183599f3",
+  "tsb_protocol_ctx.json": "a6181e4195fe3a9cb190e28f16fc281b1f2ced9aa047163ca376403f5da3e4e3",
+  "diff_vs_old": "330038ca106a5966fc0ab6ec616265cf83d3cf272090de75c7a2a6ebb166da61",
+  "old_tsb_score.py": "e4d7b11749322d60ec13e1f2ac81438286cacea9d70518c2aa578eb4253daa80"
+ },
+ "decision_rules": {
+  "primary": {
+   "candidate": "ctx_flank",
+   "reference": "N0",
+   "direction": "Bi",
+   "alpha": 0.1,
+   "metrics": [
+    "VUS-PR",
+    "author_F1max"
+   ],
+   "scopes": [
+    "U350",
+    "U279"
+   ],
+   "diagnostics_only": [
+    "ctx_center",
+    "ctx_swap"
+   ]
+  },
+  "decision": {
+   "V_and_F1_each_both_scopes": [
+    "delta>0",
+    "paired_ci_low>0",
+    "delete_one_min>0",
+    "complete"
+   ],
+   "R_each_scope": [
+    "delta_FP<0",
+    "delta_outside<=0",
+    "delta_FP_matched<0"
+   ],
+   "L": [
+    "delta_covered_each_bin>=0",
+    "delta_exact_each_bin>=0",
+    "delta_FN<=0",
+    "delta_missed_all<=0"
+   ],
+   "stable_both": "V_and_F1",
+   "adopt": "V_and_F1_and_R_and_L",
+   "states": [
+    "INCOMPLETE",
+    "INSUFFICIENT",
+    "STOP_SYNTH",
+    "NO_STABLE_DOUBLE_WIN",
+    "HOLD_RISK",
+    "ADOPT_C"
+   ]
+  },
+  "synth_sequence_pass_all": [
+   "delta_VUS_PR>0",
+   "delta_FP_matched<0",
+   "delta_FP<=0",
+   "delta_outside<=0",
+   "delta_FN<=0",
+   "delta_missed_all<=0",
+   "delta_D0_pulses_hit<=0",
+   "L"
+  ],
+  "M_gate": "v1.1 (see amendments_before_confirm)"
+ },
+ "exposed_before_lock": [
+  "TSB-AD-U Eva 350: exposed in earlier rounds (s12-tsb-u-detector-v1-8ba1cea: per-file official scores, N0 history, per-dataset results) and in the leaderboard survey 5d54f095.",
+  "Synthetic DEV (root 6122101): generated, predicted and scored with all four methods (D: C Bi vs N0 Bi passed the D rules; M: v1 accuracy saturated). Used for debugging and for the v1.1 decision only.",
+  "Synthetic CONFIRM (root 6122102): generated twice inside the generator unit test in a mode-700 temp dir for structure/determinism assertions only; no values, counts or digests were printed or kept; deleted at test end. Not predicted, not scored.",
+  "U inputs x for 5 keys (u0007, u0030, u0153, u0178, u0311) were encoded for the N0 bit-exact replay test against the previous round's stored scores; no labels read.",
+  "No U truth has been read in this round."
+ ]
+}

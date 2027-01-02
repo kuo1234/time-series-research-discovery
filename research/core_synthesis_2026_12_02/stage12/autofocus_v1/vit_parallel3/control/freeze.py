@@ -1,0 +1,29 @@
+from common import *
+from syn import history
+import csv,platform,scipy
+pin=load('control/pin.json');assert all(sha(p)==h for p,h in pin['paths'].items());assert load(O/'B0.json')['status']=='PASS'
+assert load(O/'DEV3_pred.json')['code']==signature() and load(O/'DEV3_opened.json')['seal']==sha(O/'DEV3_pred.json')
+assert not any((B/s).exists() for s in ['CHECK3','SHIFT3','STRESS3'])
+DEV=load(O/'DEV3_pred.json');glob=load(B/'global3/DEV3.json');maps=load(O/'DEV3_maps.json');gpu=load(B/'gpu3/DEV3.json');assert len(DEV['files'])==len(glob['records'])==len(maps['files'])==320
+assert glob['images']==113+sum(56*r['windows'] for r in glob['records'].values());assert max(v for k,v in glob['blank'].items() if k.startswith('R3'))<1e-4
+costs=[load(B/(a+'.cost.json')) for a in sys.argv[1:]];assert len(costs)==2 and all(c['n']==100 and c['maxdiff']==0 and c['code']==sha('post/cost.py') for c in costs)
+images=sum(r['images'] for r in gpu['records'].values());seconds=sum(r['seconds'] for r in gpu['records'].values());peak=int(max(r['peak'] for r in gpu['records'].values()));assert max(peak,glob['peak'])<7*2**30
+history_set,meta=history();assert len(meta['archives'])>=12 and all(sha(p) in meta['archives'] for p in P('../vit_parallel2/private').glob('*/digests.json'))
+real=load(O/'REAL_input.json');assert real['files']==870 and sha(B/'REAL/blind.json')==real['input']
+roster={k:v['T'] for i in [0,1] for k,v in load(B/f'replay{i}.json')['files'].items()};mapping=load(B/'REAL/mapping.json');assert sha(B/'REAL/mapping.json')==real['mapping'];ordered=sorted(mapping,key=lambda k:-roster[mapping[k]])
+dump(B/'real_shards.json',[sorted(ordered[i::2]) for i in [0,1]])
+views=sum(1+int(np.ceil(max(t-240,0)/120)) for t in roster.values());estimate=views*56*glob['seconds']/glob['images']/3600
+pilot=dict(B0=sha(O/'B0.json'),review=pin['review'],input=sha(O/'DEV3_input.json'),maps=sha(O/'DEV3_maps.json'),cache=sha(B/'gpu3/DEV3.json'),visual=sha(B/'global3/DEV3.json'),pred=sha(O/'DEV3_pred.json'),opened=sha(O/'DEV3_opened.json'),costs=costs,images=images,peak=peak,seconds_per_1000=1000*seconds/images,global_per_1000=1000*glob['seconds']/glob['images'],global_images=glob['images'],global_peak=glob['peak'],real_global_windows=views,estimated_extra_hours_real=estimate,blank=glob['blank'],status='DEV_ONLY',R4='FRAME_CONFOUNDED',global_initial_failure='blank swap nonzero; stopped before first series',time=stamp())
+dump(O/'dev.json',pilot);j=load('plan/freeze.template.json');r=j['required_before_freeze'];scope=dict(REAL=870,DEV3=320,CHECK3=1280,SHIFT3=640,STRESS3=480);key=next(iter(DEV['files']));folder=B/'DEV3/pred'/key;assert sha(folder/'seal.json')==DEV['files'][key];ss=load(folder/'seal.json');assert sha(folder/'views.pkl.gz')==ss['files']['views.pkl.gz'];v=pickle.loads(gzip.decompress((folder/'views.pkl.gz').read_bytes()))
+reg=[]
+for n in ss['arms']+['N0']:
+ scope1='REAL_U350' if n=='N0' else 'DEV3' if n.startswith(('R3','R4')) else 'DEV3|CHECK3' if n.startswith('PERM') else '|'.join(scope)
+ reg.append(['rank',n,scope1,'DIAGNOSTIC_ONLY' if n.startswith('PERM') else 'native', 'primary' if n=='R1' else 'comparison'])
+for (c,s,b),d in v['detail'].items():
+ for arm in d['slots']:reg.append(['local',arm,'|'.join(scope),'/'.join((c,s,b)),'secondary' if (c,s,b,arm)==('M2','Bi','K','L1_SAFE') else 'comparison'])
+for n in v['handoff']['groups']:reg.append(['H',n,'|'.join(scope),'M2/Bi/K','geometry'])
+with (O/'arm_registry.csv').open('x') as f:
+ w=csv.writer(f);w.writerow(['type','arm','scope','mode','role']);w.writerows(reg)
+env=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,scipy=scipy.__version__,torch=gpu['torch'],clip=gpu['clip'],compute='FP16 autocast, frozen eval',score=pin['scoring_env'],blas=1);dump(O/'env.json',env)
+fields=dict(run_id='vp3-'+pin['commit'][:12],utc=stamp(),code_commit=pin['commit'],code_hashes=signature(),plan_hashes={p.name:sha(p) for p in P('plan').iterdir() if p.is_file()},commands=['run.sh syn CHECK3 SHIFT3','run.sh stress','confirmgpu.py coordinator CHECK3 SHIFT3 STRESS3','run.sh confirmmaps SPLIT','run.sh predict SPLIT','run.sh open_batch SPLIT','dispatch.py SPLIT send|event|rank scorer0 scorer1','collect.py SPLIT'],env_sha256=sha(O/'env.json'),weights_sha256='f65b63daa30d38e9c4afe87ebd40140cee700cf0a1091711248f512f48706840',renderer_sha256=['e094cead6ac3a0bba3a764b2433219b34688133d61d85bf688bf9fa83b748bee','a2b4655f92cee59614c4491960c9efd93077384a6776350544e328ce4d548c36','276b3d28a66870ae179373a3cb4f602c1a9fe638b6f2722756e4f4e51a3b4ae9'],upstream_metric_hashes=['1fcddedf5ada1d5221f39ee568c7fddb9e7181bd7e1c19636c2cbecf40c97707','13957d15d3ebb2b743a4bebfa3a68af31e82a58ecc568557b4081ad90e38094d',sha('code/fastvus.py')],generator_sha256={n:sha('code/'+n+'.py') for n in ['syn','stress','mother']},historical_digests_sha256=meta['hash'],real_roster_sha256=real['input'],arm_registry_sha256=sha(O/'arm_registry.csv'),job_scope_and_exclusions=dict(counts=scope,stress_controls=160,shards='descending T then blind key, alternate 0/1',real_shards=sha(B/'real_shards.json'),visual='R3/R4 DEV3 only: forward cost cap and frame artifact; not valid confirmatory arms',PERM='DEV3 CHECK3 only: exchange AP fast250, cost cap',N0='only REAL U350 sealed N0; synthetic NOT_RUN no reserved GPU',VLM='NOT_RUN',JOIN='NOT_RUN'),cost_caps_and_worker_limits=dict(cpu=[8,22,18,1],native=[18,15],event=[4,3],GPU_confirmation_hours=8,DEV_global_hours=1,gpu_allocator_fraction=.81,global_frames_per_window=56),dev_receipt_sha256=sha(O/'dev.json'))
+assert fields.keys()==r.keys() and all(fields.values());r.update(fields);j.update(status='FROZEN',files=pin['paths'],upstream='2d7471eb05d94061bdb5ffbbc38741201124e9e9');dump(O/'freeze.json',j);print('FROZEN',r['run_id'],sha(O/'freeze.json'),pilot['global_per_1000'],estimate,stamp())

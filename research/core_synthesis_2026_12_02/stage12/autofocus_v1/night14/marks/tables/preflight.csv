@@ -1,0 +1,5 @@
+panel,arm,reference,mode,policy,n,status,metric,value,expected
+U350,old_ink3,NIGHT13,P2,context.5,350,ok,new_single,262,262
+U350,S_g2_r0,NIGHT13,P2,context.5,350,ok,new_single,248,248
+U350,old_ink3,NIGHT13,P2,group.5,350,ok,new_single,259,259
+U350,S_g2_r0,NIGHT13,P2,group.5,350,ok,new_single,264,264

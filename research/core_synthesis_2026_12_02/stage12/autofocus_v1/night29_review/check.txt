@@ -1,0 +1,149 @@
+PASS SHA, CRC, 28 member hashes, 19 tables, 30069 rows, plan and host identity
+PASS 49 x 4 pooled means, density bands, score ledger history/shared/fresh, repeated
+[11828, 3556, 35946] 8820
+F29_DIRECT vs W_RX: 20-pool paired CI [-0.555166276,-0.444698951], Holm4 from 23-source counts 0.000399960
+R29_FIELD vs WIDE_RX: 20-pool paired CI [-0.193838939,-0.118385077], Holm4 from 23-source counts 0.000599940
+R29_EDGE vs W_RX: 20-pool paired CI [-0.013047812,-0.000615053], Holm4 from 23-source counts 0.162383762
+R29_MICRO vs S: 20-pool paired CI [+0.000000000,+0.000000000], Holm4 from 23-source counts 1.000000000
+a vs b | 20-pool wins | oracle mean (choose a or b by file) | gains/losses | delta net of jump
+F29_DIRECT W_RX 0 0.706226339 0.8491 -441.6702 -0.364944794
+F_FREQ W_RX 0 0.70638384 0.9861 -423.8367 -0.344758439
+G_TURN W_RX 0 0.705584627 0.2908 -559.775 -0.469533486
+G_E4 W_RX 2 0.711715101 5.6243 -390.52 -0.271230075
+G_E8 W_RX 2 0.711456284 5.3992 -379.5083 -0.260053691
+G_E12 W_RX 2 0.710098881 4.2182 -389.1479 -0.277383105
+G_ENERGY W_RX 2 0.71574587 9.1311 -336.8331 -0.21760243
+G_WIDE_ENERGY W_RX 4 0.717291176 10.4755 -88.9254 -0.051855316
+G_WIDE_ENERGY WIDE_RX 4 0.71740455 9.3161 -89.0241 -0.05363968
+R29_EDGE W_RX 4 0.706387531 0.9893 -5.5839 0.001724853
+PASS event ledgers 7938
+PASS budgets 678
+arm | six-old misses by length | W_RX entrants true/total, displaced true, true% new vs out | dLong dNonlong
+R29_EDGE [6, 2, 8] 2808 12749 3176 22.025 24.912 15 -383
+F29_DIRECT [81, 20, 361] 24293 293412 97994 8.279 33.398 -65175 -8526
+F_FREQ [84, 33, 430] 32209 276395 86175 11.653 31.178 -46220 -7746
+F_SHIFT [233, 56, 263] 7328 334707 118394 2.189 35.372 -100480 -10586
+F_SHUFFLE [84, 30, 378] 31030 278879 89501 11.127 32.093 -50466 -8005
+F_SPAN [99, 24, 213] 10510 324974 113755 3.234 35.004 -92425 -10820
+G_48 [32, 11, 374] 17573 325441 115013 5.400 35.341 -86647 -10793
+G_812 [131, 22, 330] 13601 334021 117707 4.072 35.239 -93192 -10914
+G_E12 [523, 123, 311] 19587 287576 94976 6.811 33.026 -71699 -3690
+G_E4 [654, 241, 351] 19226 287185 94580 6.695 32.933 -72998 -2356
+G_E8 [621, 168, 359] 20677 282843 92231 7.310 32.609 -68817 -2737
+G_ENERGY [671, 177, 354] 19750 285626 93109 6.915 32.598 -70974 -2385
+G_NORM [234, 32, 350] 13581 330241 116789 4.112 35.365 -92575 -10633
+G_SAME [259, 29, 9] 1858 327173 119189 0.568 36.430 -106579 -10752
+G_SHIFT [259, 51, 184] 6479 334149 117941 1.939 35.296 -100914 -10548
+G_TURN [46, 7, 298] 10620 332402 117320 3.195 35.295 -95700 -11000
+G_WIDE [31, 9, 255] 18907 201338 60249 9.391 29.924 -36203 -5139
+G_WIDE_ENERGY [362, 110, 213] 19580 151251 38613 12.945 25.529 -19696 663
+G_WIDE_WRONG [159, 24, 207] 22811 157643 42950 14.470 27.245 -18197 -1942
+G_WRONG [259, 44, 243] 16494 323747 112694 5.095 34.809 -86289 -9911
+R29_FIELD [55, 18, 228] 23953 156886 42672 15.268 27.199 -16682 -2037
+R29_MICRO [0, 0, 0] 4859 13832 3474 35.129 25.116 1063 322
+Exclusive to 11 negative/random controls 1002 of 2510
+G negative controls alone 719
+W_RX missed. strong, no anchor, rank beyond 10%, all as [singleton,short,long]
+F29_DIRECT [81, 20, 361] [79, 15, 61] [48, 6, 80]
+F_FREQ [84, 33, 430] [84, 27, 73] [56, 12, 93]
+G_E4 [654, 241, 351] [649, 227, 44] [524, 168, 97]
+G_E8 [621, 168, 359] [616, 164, 43] [457, 110, 124]
+G_ENERGY [671, 177, 354] [660, 167, 49] [522, 125, 129]
+G_TURN [46, 7, 298] [47, 5, 74] [37, 5, 115]
+G_WIDE_ENERGY [362, 110, 213] [357, 113, 21] [174, 54, 35]
+Overlap within old six misses. first only, shared, second only, union
+F29_DIRECT F_FREQ 131 331 216 678
+F29_DIRECT G_E12 382 80 877 1339
+F29_DIRECT G_E4 366 96 1150 1612
+F29_DIRECT G_E8 364 98 1050 1512
+F29_DIRECT G_ENERGY 366 96 1106 1568
+F29_DIRECT G_TURN 367 95 256 718
+G_E12 F_FREQ 864 93 454 1411
+G_E12 G_ENERGY 342 615 587 1544
+G_E4 F_FREQ 1137 109 438 1684
+G_E4 G_E12 864 382 575 1821
+G_E4 G_E8 590 656 492 1738
+G_E4 G_ENERGY 531 715 487 1733
+G_E8 F_FREQ 1046 102 445 1593
+G_E8 G_E12 684 464 493 1641
+G_E8 G_ENERGY 357 791 411 1559
+G_ENERGY F_FREQ 1095 107 440 1642
+G_TURN F_FREQ 245 106 441 792
+G_TURN G_E12 272 79 878 1229
+G_TURN G_E4 274 77 1169 1520
+G_TURN G_E8 266 85 1063 1414
+G_TURN G_ENERGY 260 91 1111 1462
+G_WIDE_ENERGY vs W_RX: scope, single/other short/long net, normal, runs, long decline
+ceil [164, 69, 255] [19064, 10558, 746]
+double [324, 154, 330] [42865, 22981, 1082]
+floor [163, 62, 255] [19033, 10558, 746]
+half [45, 4, 225] [9727, 4687, 516]
+late_ceil [164, 69, 255] [19064, 10558, 746]
+late_floor [163, 62, 255] [19032, 10558, 746]
+Bounds conditional on 8-arm published margins, NOT a joint paid outcome or confidence interval
+E4+E8 singletons 654 1138
+E4+E8+E12 1987 2231
+E4+E8+E12 singletons 795 1587
+E12 outside E4+E8 249 493
+E4+E8+E12 outside ENERGY 936 1230
+ENERGY outside E4+E8+E12 75 254
+FREQ outside E4+E8+E12+ENERGY 136 438
+FREQ long outside E4+E8+E12+ENERGY 19 430
+F29_DIRECT outside FREQ+SHUFFLE 80 131
+TURN outside E4+E8+E12+ENERGY 24 260
+Synthetic: positive/negative singleton hits, dense touched, long touched, long points/available top slots
+G_E4 [(122, 144), (359, 432), (463, 504)] 6719 68112
+G_E8 [(118, 144), (363, 432), (433, 504)] 6572 68112
+G_E12 [(103, 144), (301, 432), (424, 504)] 5590 68112
+G_TURN [(0, 144), (0, 432), (32, 504)] 290 68112
+G_ENERGY [(117, 144), (314, 432), (443, 504)] 5511 68112
+G_WRONG [(12, 144), (41, 432), (487, 504)] 36976 68112
+F240 [(82, 144), (247, 432), (344, 504)] 42516 68112
+F240_FREQ [(101, 144), (311, 432), (504, 504)] 54022 68112
+F240_SHUFFLE [(95, 144), (279, 432), (500, 504)] 49163 68112
+Layer | mean change across three backgrounds at probe (min,max), minus1 plus1 plus16 plus60 plus120 plus960
+G_E4 0.154..0.488 0.153..0.447 0.154..0.514 -0.500..-0.163 -0.528..-0.170 -0.530..-0.202
+G_ENERGY 0.160..0.489 0.151..0.448 0.165..0.476 -0.251..-0.049 -0.459..-0.089 -0.622..-0.239
+G_TURN -0.476..-0.168 -0.348..-0.083 -0.361..-0.174 0.112..0.403 0.057..0.435 -0.027..0.325
+F240_FREQ 0.214..0.504 0.211..0.461 0.247..0.462 0.255..0.438 0.240..0.432 0.210..0.403
+P_keep 00 centered vs true-boundary 11: exact, other short, long, normal points, runs, duplicate
+v00 [772, 1120, 674] [187661, 60700, 147113]
+v11 [772, 1122, 725] [155015, 64194, 179706]
+PW_keep 00 centered vs true-boundary 11: exact, other short, long, normal points, runs, duplicate
+v00 [755, 1172, 1131] [212819, 24113, 121463]
+v11 [755, 1169, 1142] [205328, 25145, 128946]
+PR_keep 00 centered vs true-boundary 11: exact, other short, long, normal points, runs, duplicate
+v00 [752, 1172, 1143] [210739, 23087, 123534]
+v11 [752, 1169, 1150] [203228, 24123, 131041]
+Common anchors: band, count, centered IoU, directional IoU
+1 116 0.015336 0.015336
+2-15 237 0.203057 0.206041
+16-60 118 0.377923 0.39847
+61-240 707 0.425936 0.355876
+241-960 337 0.407044 0.383867
+961+ 97 0.301632 0.41873
+PASS oracle decomposition and boundary counts 2167 441
+G_WIDE_ENERGY Bi/0.1 20-group author 0.484045 23-source reported 0.4696711
+G_WIDE_ENERGY Bi/points 20-group author 0.4828406 23-source reported 0.4663497
+G_WIDE_ENERGY CAP240/0.1 20-group author 0.4989047 23-source reported 0.4929869
+G_WIDE_ENERGY CAP240/points 20-group author 0.4944104 23-source reported 0.4888227
+PASS pooled F1 and additive alarm reconciliation 314
+G_WIDE_ENERGY Bi/0.1 delta normal/empty, harm vs M2 33084 1048 456
+G_WIDE_ENERGY Bi/points delta normal/empty, harm vs M2 11119 1055 459
+G_WIDE_ENERGY CAP240/0.1 delta normal/empty, harm vs M2 199467 2098 470
+G_WIDE_ENERGY CAP240/points delta normal/empty, harm vs M2 23570 1840 478
+RES_RX Bi/0.1 delta normal/empty, harm vs M2 -3844 -78 325
+RES_RX Bi/points delta normal/empty, harm vs M2 -2585 14 328
+RES_RX CAP240/0.1 delta normal/empty, harm vs M2 22819 -76 343
+RES_RX CAP240/points delta normal/empty, harm vs M2 -636 -9 346
+z15_image exact near2, new/lost vs W60 by band [212, 330] [[99, 9], [8, 12], [1, 2]]
+z30_image exact near2, new/lost vs W60 by band [194, 332] [[91, 19], [13, 7], [0, 2]]
+z60_image exact near2, new/lost vs W60 by band [122, 318] [[0, 0], [0, 0], [0, 0]]
+2 phases regular images per pass {60: 1124409, 240: 280131, 960: 68983} W240 real device seconds incl probe, both orders 4639.832
+W 240 images/pass (30,15 asymptotic) 280131 ratio to W60 0.2491 illustrative hours both orders 1.289
+W 60 images/pass (30,15 asymptotic) 1124409 ratio to W60 1.0 illustrative hours both orders 5.173
+W 30 images/pass (30,15 asymptotic) 2251214 ratio to W60 2.0021 illustrative hours both orders 10.358
+W 15 images/pass (30,15 asymptotic) 4502429 ratio to W60 4.0043 illustrative hours both orders 20.715
+W30 count range (phase0 floor n/30, phase1 15 later): 2249688 2250558
+3430 centers x two local views = 6860 fraction of W60 0.006101
+PASS public checks only. No new detector, private event identity or native rerun.

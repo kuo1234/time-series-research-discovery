@@ -1,0 +1,66 @@
+night18_results_v1 verified 199
+vlm_rel3_results_v1 verified 45
+R18 mean CI p 0.000160762 -0.000010549 0.000366762 0.245575442
+B18 mean CI p -0.050568357 -0.066832593 -0.032396857 0.000099990
+C18 mean CI p -0.002433090 -0.044014585 0.014738484 0.849715028
+B18 Holm 0.00029997
+R18 Holm 0.49115088
+C18 Holm 0.84971503
+R18 fraction of .70 gap filled 0.489133%
+R18 changed fraction / top1% lost fraction 0.602285% 0.096908%
+up / down [normal,single,short2,long] [[92887, 46, 38, 458], [123, 4, 2, 0], [100, 10, 10, 0], [174, 0, 0, 1024]]
+normal to normal 97.903579%
+R18_SMALL changed fraction / top1% lost fraction 1.497251% 0.142980%
+R18_BAND changed fraction / top1% lost fraction 10.663695% 30.359673%
+R18_WRONG changed fraction / top1% lost fraction 7.906336% 8.019890%
+J14 under2640 273 0.76802350 conditional gain needed alone for .70 0.09896119
+J14 middle 424 0.69496626 conditional gain needed alone for .70 0.06371794
+J14 large 125 0.35237986 conditional gain needed alone for .70 0.21613124
+J14 short 451 0.69023261 conditional gain needed alone for .70 0.05990334
+J14 mixed 49 0.75490390 conditional gain needed alone for .70 0.55135522
+J14 long 322 0.62142359 conditional gain needed alone for .70 0.08390188
+protected file oracle increment R18 / BAND / both 0.000007139 0.000304967 0.000312105
+Bi 0.1 J14 vs M2 author/1:1/normal/empty; lost long/less 0.000685 0.003140 4062 -51 7 98
+Bi 0.1 R18 vs M2 author/1:1/normal/empty; lost long/less -0.000072 0.002386 4031 -48 7 99
+Bi 0.1 R18_BAND vs M2 author/1:1/normal/empty; lost long/less 0.010544 0.013023 -19512 -82 12 102
+Bi points J14 vs M2 author/1:1/normal/empty; lost long/less -0.003467 -0.000829 64 -7 5 68
+Bi points R18 vs M2 author/1:1/normal/empty; lost long/less -0.003394 -0.000764 63 -1 5 69
+Bi points R18_BAND vs M2 author/1:1/normal/empty; lost long/less 0.001650 0.004559 -3245 9 4 79
+CAP240 0.1 J14 vs M2 author/1:1/normal/empty; lost long/less 0.003707 0.005927 19549 6 10 247
+CAP240 0.1 R18 vs M2 author/1:1/normal/empty; lost long/less 0.003079 0.005274 19505 8 10 245
+CAP240 0.1 R18_BAND vs M2 author/1:1/normal/empty; lost long/less -0.003983 -0.001047 -32036 -45 21 327
+CAP240 points J14 vs M2 author/1:1/normal/empty; lost long/less -0.002047 0.000701 389 35 9 280
+CAP240 points R18 vs M2 author/1:1/normal/empty; lost long/less -0.001956 0.000746 385 41 9 270
+CAP240 points R18_BAND vs M2 author/1:1/normal/empty; lost long/less -0.003736 -0.000101 -2074 46 13 235
+C3 swap mean CI source_mean 0.000101895 -0.000012372 0.000231561 0.000002094
+C3 swap_max mean CI source_mean 0.000160429 0.000001683 0.000355715 0.000026603
+C3 shift_max mean CI source_mean 0.000014337 0.000000358 0.000022893 0.000002790
+source,n,fixed-window oracle gain,normal,paid [('S17', 18, 83, 105, 450), ('S19', 13, 26, 165, 325), ('S22', 254, 18, 6079, 6350), ('S18', 2, 10, 10, 50), ('S20', 222, 2, 5509, 5550)]
+top three opportunities 285 127
+Full822 CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 139 14 155
+Full_noY CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 121 0 121
+U350 CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 76 0 76
+New472 CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 63 14 79
+New248 CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 45 0 45
+Mixed49 CTX fixedWindow+freePoints / freeFifth+fixedPoints / both, headroom 9 0 9
+new events: stay only/other only/both/neither 24 19 9 571
+short2 + single at each stage, before payment [437, 204, 127, 60, 48]
+H18 da32d89c1b35e64a5d19573e338a6e2f49536ef18ecf2eba4a2deabc20d11def
+smooth not kept single/0/0/1/0 104
+smooth not kept single/0/1/1/0 0
+smooth not kept single/1/0/1/0 0
+smooth not kept single/1/1/1/0 0
+smooth not kept short2/0/0/1/0 36
+smooth not kept short2/0/1/1/0 0
+smooth not kept short2/1/0/1/0 0
+smooth not kept short2/1/1/1/0 0
+smooth not kept long/0/0/1/0 14
+smooth not kept long/0/1/1/0 0
+smooth not kept long/1/0/1/0 0
+smooth not kept long/1/1/1/0 0
+all protected max short / second gain / min normal 105 14 125
+double protected max short / second gain / min normal 88 10 214
+first protected max short / second gain / min normal 57 3 390
+two protected max short / second gain / min normal 48 3 403
+stay protected max short / second gain / min normal 31 0 425
+cross-release 288 intersection cells, 90 capacity rows and 12 window rows checked

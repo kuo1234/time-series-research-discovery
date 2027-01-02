@@ -1,0 +1,46 @@
+audit.json SHA256 6e7fdc123578178c0ed95e5ad6cfc43b9e9907fe738a3f229c944ab3f24719e2
+On-host CLS cache verified: 852 unique normalized signals, 870 receipts
+On-host and independent local verification: 22/22 mutations rejected on each platform
+PASS exploration and stability boundaries
+REJECTED tie below
+REJECTED transfer lost
+REJECTED overlap both
+REJECTED strata headroom
+O19 -0.18293330755025794 -0.23049608020484322 -0.11889318234061091 9.999000099990002e-05 0.00019998000199980003
+S19 -0.11954486344082992 -0.1347941584223584 -0.06363191780836423 9.999000099990002e-05 0.00019998000199980003
+REJECTED native fresh
+REJECTED regression failures
+REJECTED ranking VUS-PR
+REJECTED layers neither
+REJECTED oracle wins_J14
+REJECTED oracle eligible
+REJECTED alarm points
+REJECTED f1_source author
+REJECTED gain_loss lost_contact_single
+REJECTED dense raw_lost
+REJECTED parent_edges edges
+REJECTED cluster total
+REJECTED paired holm2
+REJECTED blind_checks hook_errors
+REJECTED blind_checks rank_changes
+REJECTED blind_checks threshold_changes
+REJECTED cost saved
+REJECTED cost repeat
+NIGHT18 MATCH ranking 300
+NIGHT18 MATCH alarm 200
+NIGHT18 MATCH oracle 50
+O19 -0.18293330755025794 -0.23049608020484322 -0.11889318234061091 9.999000099990002e-05 0.00019998000199980003
+S19 -0.11954486344082992 -0.1347941584223584 -0.06363191780836423 9.999000099990002e-05 0.00019998000199980003
+O19 STOP
+S19 STOP
+O_ONLY STOP
+S_ONLY19 STOP
+add_O STOP
+add_O_only STOP
+add_S HYPOTHESIS
+add_S_only STOP
+add_both HYPOTHESIS
+add_layers HYPOTHESIS
+add_six HYPOTHESIS
+Alarm cells Counter({'FAIL_CELL': 84})
+NIGHT19 PASS: 34800 records, 462 replays, source F1, budgets, edges, strata, rank and Holm2

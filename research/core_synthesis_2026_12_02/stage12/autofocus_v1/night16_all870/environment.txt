@@ -1,0 +1,14 @@
+TSB-AD official repository thedatumorg/TSB-AD at 2d7471eb05d94061bdb5ffbbc38741201124e9e9
+Datasets/File_List raw SHA256 (verified by file_name, distinct rows)
+447fcaf946b1283064aa501e9ce1c14eeb64e4c1aa977cde7399c7367140e66b  TSB-AD-U.csv
+6f4e1d4ddbde195f9687f2c5a951b51faff54dda4b658d85f0c07e3e2879615a  TSB-AD-U-Eva.csv
+5938f8d73f3c5d9ce1a01b619a7683f553b90446402c13e72dbeed85fd481606  TSB-AD-U-Eva-Full.csv
+7bf24d2ef834bb39ddd1c8c2b02c177339921dce694354e258ed2b77d8d5cd1c  TSB-AD-U-Tuning.csv
+Linux aarch64, Python 3.12.3, NumPy 1.26.4, SciPy 1.16.3, scikit-learn 1.7.2.
+Frozen OpenCLIP 3.2.0 ViT-B-16-plus-240, torch 2.13.0+cu130, NVIDIA GB10, FP32 TF32 off.
+One BLAS thread, NUMPY_MADVISE_HUGEPAGE=0, shared host limit 12.
+night10/run.sh 6050e5aea622820e16a427811504bb6b6f3202dbed5114338244a73dbf973815
+SCORECACHE02 f0c31b4201bb88f11f2fb66aa0b1d9eaf83ed770b7a0210aec60ba3a13338ca6
+Commitment f2af3e293158459545a621fcc63b3bf7d523155568dd75fdcd5993136a99d716
+Opening 83ae5d5decbb178b17f1470090cada9623d6c54a0f3447f7b9826c73728b4389
+U350 native ledger a234e02e182619ad03a883b397c148bb52ae0b022c716d7a74c5cdabcc7e5984

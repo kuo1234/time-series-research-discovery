@@ -1,0 +1,44 @@
+NIGHT15 | preflight and scoring gates
+PASS  Downloaded plan SHA-256 and 23 non-directory members matched Git and Linux.
+PASS  8 prototype tests on macOS and Linux. The prototype's artificial two-source
+      trim removes both sources (macOS warning). Full inference uses 23 groups
+      and a separate implementation with explicit empty-denominator handling.
+PASS  5 input/edge, 4 blind control, 2 native-contract, 5 inference tests on both.
+PASS  Four-key rank smoke and no-bank box smoke, each in both file orders.
+PASS  All historical map pins, GPU archives and input manifests verified.
+NOTE  Incomplete first vector export isolated after memory pressure (434.55 s).
+      Its 7 complete files matched the new bank; no prior data or cache overwritten.
+PASS  Rank smoke identical with NUMPY_MADVISE_HUGEPAGE=0, both orders.
+PASS  VP2 union 129+71+150, disjoint; DUAL, ink and W60 alignment 350/350.
+PASS  Four-key bank smoke, supplement smoke, full-run matching digests.
+PASS  Rank, B and supplement reverse order replays 396 each; all main B decisions
+      rebuilt from scratch in the control lane and verified against the main seal.
+PASS  Announcement 2026-12-27 15:17:53 UTC; opening 15:18:07.777206 UTC.
+PASS  30 aliases identical across three lanes. U350 and CLEAN16 separate.
+PASS  Historical full-suite checks for 350 M2, J14, LOCAL receipts each.
+PASS  All D0 centers and windows replayed, M2 mask, P0 and sealed rank parents.
+PASS  Independent fixed-mask event table: 13 x 2 x 350.
+PASS  260 equal-count turnover and 360 post-hoc loss partition rows.
+PASS  Retrieval controls, exact budgets, shifts, 10+6 secondary Holm tests.
+PASS  Synthetic joint-loss partition fixture, macOS and Linux.
+PASS  16 alarm tables, 11 tests, independent loss and readout accounting;
+      see alarm/alarm_tests.log for the corrected synthetic launcher.
+PASS  G engineering, holdout and control gates bound to the original GPU lock.
+PASS  7 synthetic tests and 4 public integrity tests, including mutated tables.
+NOTE  Smoke audit fixture needed a fixed peak height. Corrected before lock.
+      No changes to frozen predictions and no additional forward passes.
+PASS  1276 G1 cases across stages, matched decisions under reverse replay,
+      264192 synthetic images including replay and G2, zero new real images.
+PASS  1422 historical G2 cases, 1418 with complete donors, CPU-only validation.
+PASS  4550/4550 official NONE scores, 1825 cache hits, 2725 recomputed.
+      Separate quick path: 1841 hits, 2709 recomputed, max error 4.45e-16 or less.
+PASS  3905 independent opt-250 computations, max error zero across all arms.
+PASS  Independent fixed alarm comparison, 9100 records x 8 fields; 350 raw
+      curve rosters and all 4550 official receipts matched the original seal.
+PASS  B report replay: 16 tables, 26312 rows. Corrected the status and reason
+      for fully protected candidates; no other fields changed.
+PASS  12 B tests and independent reproduction of 724 paired CIs, 5792 bounds,
+      max absolute difference 5.69e-14 or less.
+PASS  27 central tests, including rejection of invalid native counts and
+      inconsistent per-smoother reconstructions of the shared rollback.
+PASS  Cross-table validation of all 20 decisions and the U350/CLEAN16 budgets.

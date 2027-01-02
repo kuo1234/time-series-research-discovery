@@ -1,0 +1,27 @@
+version,panel,arm,reference,mode,policy,n,missing,status,test,reason
+17.1,All870,ALL24,absolute,NONE,native,20880,0,PASS,coverage,24 臂各 870 檔
+17.1,All870,ALL24,absolute,NONE,uncached,432,0,PASS,repeat,六層各三檔逆序重算最大誤差 2.22e-16
+17.1,All870,ALL24,M2,Bi+CAP240,alarm,626400,0,PASS,alarm_coverage,每檔 720 組
+17.1,All870,ALL7,CTX,Bi,K1+K3+K5,18270,0,PASS,location_coverage,每檔 21 組
+17.1,All870,A17,M2,Bi+CAP240,fixed_points,10440,0,PASS,guards,四格三項長件集合包含成立
+17.1,All870,CTX+B16,CTX,Bi,K1+K3+K5,15660,0,PASS,capacity,兩池三預算三保護約束均得最優解
+17.1,All870,ALL24,M2,Bi+CAP240,fixed_points,34800,0,PASS,oracle,四庫五級兩套條件逐檔核對
+17.1,Full822,R17,J14,NONE,native,822,0,FAIL,R17,主差與 AP 及 Standard-F1 皆負
+17.1,Full822,A17,M2,Bi,points,822,0,FAIL,A17,作者宏 F1 主差負且正常點及空框增加
+17.1,Full822,C17,CTX,Bi,K5,822,0,FAIL,C17,下界為零且失去一個舊單點
+17.1,Full822,ALL24,absolute,NONE,native,822,0,FAIL,Full822_70,全部低於 .70
+17.1,U350,ALL24,absolute,NONE,native,350,0,FAIL,U350_70,全部低於 .70
+17.1,New472,ALL24,absolute,NONE,native,472,0,FAIL,New472_70,全部低於 .70
+17.1,Tuning48,ALL24,absolute,NONE,native,48,0,EXPLORE,tuning,調參資料僅描述
+17.1,All870,ALL24,absolute,NONE,native,870,0,EXPLORE,all,含調參檔僅描述
+17.1,synthetic,G17a,G16,synthetic,plateau,696,0,EXPLORE,G17a,已開標舊案取早回歸與同分規則分析
+17.1,holdout,match,G16,synthetic,L4,1280,0,FAIL,G17b,全拒答且強制送出時單點退步與雙點全中持平
+17.1,New248,ALL24,absolute,NONE,native,248,0,FAIL,New248_70,全部低於 .70
+17.1,New472_Stock,ALL24,absolute,NONE,native,10,0,FAIL,Stock_70,全部低於 .70
+17.1,New472_UCR,ALL24,absolute,NONE,native,152,0,FAIL,UCR_70,全部低於 .70
+17.1,New472_WSD,ALL24,absolute,NONE,native,86,0,FAIL,WSD_70,全部低於 .70
+17.1,New472_YAHOO,R17_SHORT,absolute,NONE,native,224,0,INSUFFICIENT,YAHOO_70,觀察過線但單一來源無整群區間
+17.1,All870,ViT4TS,original,NONE,native,870,870,NOT_RUN,ViT4TS,缺相同資料處理切分與計分協議的原作收據
+17.1,All870,ALL24,absolute,NONE,native,0,NA,NOT_RUN,CONF,無未見確認資料
+17.1,All870,P3,absolute,NONE,disabled,0,NA,NOT_RUN,P3,真實 P3 維持停止
+17.1,All870,VLM,absolute,NONE,disabled,0,NA,NOT_RUN,VLM,未執行 VLM 推論

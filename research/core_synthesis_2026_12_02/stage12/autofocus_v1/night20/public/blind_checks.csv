@@ -1,0 +1,7 @@
+version,panel,arm,reference,mode,policy,n,missing,status,points,unsupported,replays,byte_errors,production_replays,isolation_denials,missing_frames
+20.1,All870,R20,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0
+20.1,All870,C20,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0
+20.1,All870,R_BREAK,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0
+20.1,All870,C_BREAK,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0
+20.1,All870,R_SHIFT,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0
+20.1,All870,C_SHIFT,J14,NONE,replay,870,0,OK,33768217,282,870,0,870,8,0

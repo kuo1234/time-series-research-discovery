@@ -1,0 +1,9 @@
+{
+  "arms": 318,
+  "failures": 0,
+  "files": 350,
+  "freeze_sha256": "4b919cacb15778b7d876cba5b1bff93ecf1e2a03b082418e76dba5823c44875d",
+  "replays": 350,
+  "seal_sha256": "9ea7784a292d8cda62a98aa1724d531c66ef9bcc3245d04db1cb57e70c8e4d18",
+  "utc": "2026-12-26T16:58:20.247179+00:00"
+}

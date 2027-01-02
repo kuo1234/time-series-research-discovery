@@ -1,0 +1,5 @@
+panel,family,scope,source,outside,quota,lock,domains,protection,selection,missed,UK_minus_U1,actual_minus_U1,residual,protection_failed
+U350,DONLY,panel,ALL,11733,1195,102,185,0,9,13224,287,-9,0,0
+U350,L4,panel,ALL,11733,1195,102,145,0,16,13191,287,24,0,0
+U279,DONLY,panel,ALL,11731,1194,90,171,0,9,13195,277,7,0,0
+U279,L4,panel,ALL,11731,1194,90,132,0,16,13163,277,39,0,0

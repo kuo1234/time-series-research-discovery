@@ -1,0 +1,10 @@
+id,device,depends,task,output
+T0,CPU,none,private pins and regression plus smoke,freeze.json
+R,CPU,T0,six blind tracks using rank18.py,sealed_rank.json
+C,CPU,T0,CTX selectors and marks using outside18.py,sealed_ctx.json
+H,CPU,T0,protected slates using bridge18.py,sealed_h18.json
+A,CPU,R,Bi and CAP240 readouts and graph geometry,sealed_alarm.json
+G,synthetic_GPU,T0,occlusion and matched controls,sealed_g18.json
+O,CPU,R+C+H+A,independent opening and native evaluation,cluster.csv
+OG,CPU,G,synthetic opening only,synthetic.csv
+Q,CPU,O,public checks and release with optional OG,night18_results_v1.zip
